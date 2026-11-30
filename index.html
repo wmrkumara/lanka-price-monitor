@@ -422,7 +422,84 @@ html[lang="ta"] .om-ta,html[lang="en"] .om-en{display:inline}
   <div class="kp-si"><div class="kq">ඔබට විකුණන්න හෝ මිලදී ගන්න යමක් තිබේද?</div><span class="kb">🛒 කෘෂි පොළ →</span><div class="kd">පැළ, බීජ, අස්වැන්න — ගැනුම්කරුවන් හා විකුණුම්කරුවන් සොයන්න. දැන්වීම් දැමීම නොමිලේ.</div></div>
   <div class="kp-ta"><div class="kq">விற்க அல்லது வாங்க ஏதாவது உள்ளதா?</div><span class="kb">🛒 க்ருஷி பொல சந்தை →</span><div class="kd">நாற்றுகள், விதைகள், அறுவடை — வாங்குபவர்களையும் விற்பவர்களையும் கண்டுபிடியுங்கள். விளம்பரம் இலவசம்.</div></div>
   <div class="kp-en"><div class="kq">Have something to sell or buy?</div><span class="kb">🛒 Krushi Pola market →</span><div class="kd">Plants, seeds, harvest — find buyers and sellers. Listing is free.</div></div>
-</a><!--/KP-PROMO-->
+</a><style>
+#kpLive{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 4px}
+@media(min-width:600px){#kpLive{grid-template-columns:1fr 1fr}}
+#kpLive[hidden]{display:none}
+#kpLive .kpH{font-weight:800;font-size:15px;color:#7a5a12;margin:0 2px 6px}
+#kpLive .kpC{display:block;text-decoration:none;background:#fff;border:1px solid #e6dcc4;border-radius:12px;padding:9px 12px;margin-bottom:7px;color:#2b2b2b;box-sizing:border-box}
+#kpLive .kpC:hover{background:#fff8e6}
+#kpLive .kpC b{display:block;font-size:15px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kpLive .kpP{display:block;font-weight:800;color:#a9802a;font-size:14px;margin-top:2px}
+#kpLive .kpP small{font-weight:600;color:#7a7264;font-size:12px}
+#kpLive .kpPl{display:block;font-size:12.5px;color:#7a7264;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#kpLive .kpE{display:block;text-decoration:none;border:1px dashed #c9992e;border-radius:12px;padding:10px 12px;color:#7a5a12;font-size:13.5px;line-height:1.4;text-align:center}
+</style>
+<div id="kpLive" hidden></div>
+<script>
+(function(){
+try{
+var API="https://script.google.com/macros/s/AKfycbwhHKyrLRjkd_SOz9lMp0fL3csimK_3MIXJjPQFrEvV2lO1Lfmgi-mPUAA8w1AyBb92/exec";
+var KEY="kp_home_v1",TTL=10*60*1000,MAXN=2,box=document.getElementById("kpLive"),data=null;
+var D={CO:["කොළඹ","கொழும்பு","Colombo"],GQ:["ගම්පහ","கம்பஹா","Gampaha"],KT:["කළුතර","களுத்துறை","Kalutara"],KY:["මහනුවර","கண்டி","Kandy"],MT:["මාතලේ","மாத்தளை","Matale"],NW:["නුවරඑළිය","நுவரெலியா","Nuwara Eliya"],GL:["ගාල්ල","காலி","Galle"],MH:["මාතර","மாத்தறை","Matara"],HB:["හම්බන්තොට","அம்பாந்தோட்டை","Hambantota"],JA:["යාපනය","யாழ்ப்பாணம்","Jaffna"],KO:["කිලිනොච්චිය","கிளிநொச்சி","Kilinochchi"],MB:["මන්නාරම","மன்னார்","Mannar"],VA:["වවුනියාව","வவுனியா","Vavuniya"],MP:["මුලතිව්","முல்லைத்தீவு","Mullaitivu"],BC:["මඩකලපුව","மட்டக்களப்பு","Batticaloa"],AP:["අම්පාර","அம்பாறை","Ampara"],TC:["ත්‍රිකුණාමලය","திருகோணமலை","Trincomalee"],KG:["කුරුණෑගල","குருநாகல்","Kurunegala"],PX:["පුත්තලම","புத்தளம்","Puttalam"],AD:["අනුරාධපුරය","அனுராதபுரம்","Anuradhapura"],PR:["පොළොන්නරුව","பொலன்னறுவை","Polonnaruwa"],BD:["බදුල්ල","பதுளை","Badulla"],MJ:["මොණරාගල","மொனராகலை","Monaragala"],RN:["රත්නපුරය","இரத்தினபுரி","Ratnapura"],KE:["කෑගල්ල","கேகாலை","Kegalle"]};
+var U={plant:["පැළයකට","ஒரு நாற்றுக்கு","per plant"],kg:["කිලෝවකට","ஒரு கிலோவுக்கு","per kg"],packet:["පැකට්ටුවකට","ஒரு பாக்கெட்டுக்கு","per packet"],hundred:["පැළ 100කට","100 நாற்றுகளுக்கு","per 100 plants"],thousand:["1,000කට","1,000க்கு","per 1,000"]};
+var T={si:{s:"🌱 විකිණීමට ඇත",w:"🔍 මිලදී ගන්න සොයනවා",ask:"මිල විමසන්න",es:"විකුණන්න තියෙනවද? නොමිලේ දැන්වීමක් දාන්න →",ew:"ඔබට යමක් ඕනද? නොමිලේ දැන්වීමක් දාන්න →"},
+ta:{s:"🌱 விற்பனைக்கு",w:"🔍 வாங்கத் தேடுகிறார்கள்",ask:"விலை கேளுங்கள்",es:"விற்க உள்ளதா? இலவச விளம்பரம் இடுங்கள் →",ew:"ஏதாவது தேவையா? இலவச விளம்பரம் இடுங்கள் →"},
+en:{s:"🌱 For sale",w:"🔍 Wanted",ask:"Ask for price",es:"Have something to sell? Post a free ad →",ew:"Need something? Post a free want-to-buy ad →"}};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function LG(){var l=document.documentElement.lang||"si";return T[l]?l:"si";}
+function LI(l){return l==="si"?0:l==="ta"?1:2;}
+function card(x,l){
+  var i=LI(l),tx=T[l];
+  var p=x.price?'Rs. '+esc(x.price)+(x.unit&&U[x.unit]?' <small>'+esc(U[x.unit][i])+'</small>':''):esc(tx.ask);
+  var dn=D[x.district]?D[x.district][i]:x.district;
+  var place=[x.town,dn].filter(Boolean).join(", ");
+  var as=x.type==="Want"?"seller":"buyer";
+  var href="krushi-pola.html?lang="+l+"&as="+as+"&i="+encodeURIComponent(String(x.item).slice(0,60))+(x.category?"&c="+encodeURIComponent(x.category):"");
+  return '<a class="kpC" href="'+href+'" data-kpc="'+esc(x.ref||"")+'"><b>'+esc(x.item)+'</b><span class="kpP">'+p+'</span>'+(place?'<span class="kpPl">📍 '+esc(place)+'</span>':'')+'</a>';
+}
+function col(list,head,empty,l){
+  var h='<div><div class="kpH">'+esc(head)+'</div>';
+  if(list.length){h+=list.map(function(x){return card(x,l);}).join("");}
+  else{h+='<a class="kpE" href="krushi-pola.html?lang='+l+'#add">'+esc(empty)+'</a>';}
+  return h+'</div>';
+}
+function render(){
+  if(!data||(!data.s.length&&!data.w.length)){box.hidden=true;return;}
+  var l=LG(),tx=T[l];
+  box.innerHTML=col(data.s,tx.s,tx.es,l)+col(data.w,tx.w,tx.ew,l);
+  box.hidden=false;
+}
+function pick(all){
+  var s=[],w=[];
+  for(var k=0;k<all.length;k++){var x=all[k];
+    if(!x||!x.item)continue;
+    if(x.type==="Sell"&&s.length<MAXN)s.push(x);
+    else if(x.type==="Want"&&w.length<MAXN)w.push(x);
+  }
+  return{s:s,w:w};
+}
+function keep(x){return{type:x.type,item:x.item,price:x.price,unit:x.unit,district:x.district,town:x.town,category:x.category,ref:x.ref};}
+function load(){
+  try{var c=JSON.parse(sessionStorage.getItem(KEY)||"null");
+    if(c&&Date.now()-c.t<TTL){data=c.d;render();return;}}catch(e){}
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort();},8000);
+  fetch(API+"?t="+Date.now(),ctl?{signal:ctl.signal}:{}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){
+    clearTimeout(tm);
+    if(!j||!Array.isArray(j.listings))throw 0;
+    var p=pick(j.listings);data={s:p.s.map(keep),w:p.w.map(keep)};
+    try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),d:data}));}catch(e){}
+    render();
+  }).catch(function(){box.hidden=true;});
+}
+box.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-kpc]");if(!a)return;try{gtag("event","pola_home_card",{ref:a.getAttribute("data-kpc"),language:LG()});}catch(x){}});
+try{new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});}catch(e){}
+function go(){setTimeout(load,600);}
+if(document.readyState==="complete")go();else window.addEventListener("load",go);
+}catch(e){}
+})();
+</script>
+<!--/KP-PROMO-->
 
 <h2 id="tAll"></h2>
 <div class="tools">
