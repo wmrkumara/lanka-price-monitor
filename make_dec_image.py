@@ -6,7 +6,8 @@ when someone shares the Dambulla page link. It shows today's DEC wholesale price
 range for 8 popular items, with the change vs the previous report.
 
 Also updates the og:image address inside dambulla.html (?v=date) so Facebook and
-WhatsApp show the new picture instead of an old saved copy.
+WhatsApp show the new picture instead of an old saved copy, and refreshes the
+built-in price copy (const EMBEDDED) inside index.html.
 
   python make_dec_image.py --check   prints need=yes / need=no (for the robot)
   python make_dec_image.py           makes the image
@@ -164,7 +165,9 @@ def seo_today_html(db, last):
           + ' <a href="en/dambulla-market-price-today.html">Dambulla market price today in English →</a></p>')
     return ("<p><b>දඹුල්ල එලවලු මිල අද — " + si_date(last) + "</b> (දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානය, තොග මිල, අවම–උපරිම): "
             + " · ".join(parts) + " — භාණ්ඩ " + str(len(day)) + " ක සම්පූර්ණ ලැයිස්තුව ඉහත.</p>" + en
-            + '<p>🍍 <a href="dambulla-fruit-price.html">දඹුල්ල පලතුරු මිල අද</a> (Dambulla fruit price today)</p>')
+            + '<p>🍍 <a href="dambulla-fruit-price.html">දඹුල්ල පලතුරු මිල අද</a> (Dambulla fruit price today)</p>'
+            + (f'<p>📄 <a href="{PDF_URL}?v={last}">දඹුල්ල එලවලු මිල ලැයිස්තුව PDF — {si_date(last)}</a>'
+               f' (Dambulla market price list today PDF, Sinhala &amp; English)</p>' if os.path.exists(PDF) else ""))
 
 
 def refresh_pages(last, db=None):
@@ -173,6 +176,9 @@ def refresh_pages(last, db=None):
             continue
         s = open(p, encoding="utf-8").read()
         s2 = re.sub(r"(share/dambulla-wide\.png\?v=)[0-9-]+", r"\g<1>" + last, s)
+        s2 = re.sub(r"(share/dambulla-price-list\.pdf\?v=)[0-9-]+", r"\g<1>" + last, s2)
+        if p == "index.html" and os.path.exists(PDF) and 'id="pdfDl"' not in s2:
+            s2 = s2.replace(PDF_ANCHOR, PDF_ANCHOR + "\n    " + PDF_PILL.format(url=PDF_URL, v=last), 1)
         d = date.fromisoformat(last)
         new_title = f"දඹුල්ල එලවලු මිල අද {d.year}.{d.month:02d}.{d.day:02d} | Dambulla Market Price Today | TopGoviya"
         s2 = re.sub(r"<title>[^<]*</title>", "<title>" + new_title + "</title>", s2, count=1)
@@ -186,6 +192,188 @@ def refresh_pages(last, db=None):
         if s2 != s:
             open(p, "w", encoding="utf-8").write(s2)
             print(f"Updated preview address in {p}")
+
+
+# ---------------------------------------------------------------- daily PDF price list (all items)
+# share/dambulla-price-list.pdf - one A4 file, replaced every new day (people search for
+# "dambulla market price list today pdf"). A "📄 PDF" button is added next to the date on
+# the home page the first time the PDF exists.
+PDF = os.path.join(OUT_DIR, "dambulla-price-list.pdf")
+PDF_URL = "share/dambulla-price-list.pdf"
+PDF_ANCHOR = '<span class="pill" id="updTime" hidden></span>'
+PDF_PILL = ('<a class="pill" id="pdfDl" href="{url}?v={v}" target="_blank" rel="noopener" '
+            'style="text-decoration:none;color:inherit;font-weight:600" '
+            'title="දඹුල්ල මිල ලැයිස්තුව PDF / Dambulla price list PDF">📄 PDF</a>')
+PDF_CATS = [("v", "එළවළු", "Vegetables"), ("l", "පලා වර්ග", "Leafy vegetables"),
+            ("r", "අල වර්ග", "Roots & tubers"), ("g", "ධාන්‍ය", "Grains & pulses"),
+            ("f", "පලතුරු", "Fruits")]
+PDF_TYPE2CAT = {"vegetable": "v", "leaf vegetable": "l", "potatoes": "r", "rice": "g", "fruit": "f"}
+PDF_UNIT = {"kg": "කි.ග්‍රෑ.", "nut": "ගෙඩිය", "bundle": "මිටිය"}
+PDF_UNIT_EN = {"kg": "kg", "nut": "nut", "bundle": "bundle"}
+
+PDF_CSS = """
+@page{size:A4;margin:12mm 11mm 14mm}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans Sinhala','Noto Sans',sans-serif;color:#191d1a;font-size:10.5pt}
+.top{background:#0e4f4a;color:#fff;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-end}
+.brand{color:#d4ad55;font-weight:700;font-size:12pt}
+h1{font-size:20pt;line-height:1.2;margin-top:2px}
+.en{font-size:11pt;opacity:.9}
+.date{white-space:nowrap;flex:0 0 auto;margin-left:12px;background:#d4ad55;color:#0a3a36;font-weight:800;font-size:12pt;padding:6px 12px;border-radius:7px;text-align:center;line-height:1.3}
+.date small{display:block;font-size:8.5pt;font-weight:600}
+.note{font-size:8.5pt;color:#6f675a;margin:7px 2px 6px}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:8.5pt;color:#6f675a;font-weight:600;text-align:left;border-bottom:2px solid #a9802a;padding:3px 5px}
+thead th.num{text-align:right}
+td{padding:2.6px 5px;border-bottom:1px solid #eee5d3;vertical-align:baseline}
+tr{page-break-inside:avoid}
+tbody tr:nth-child(even) td{background:#faf6ec}
+td.n b{font-weight:600}
+td.n span{color:#6f675a;font-size:8.5pt;margin-left:5px}
+td.u{color:#6f675a;font-size:8.5pt;white-space:nowrap}
+td.num{text-align:right;font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
+td.avg{color:#3d4a40;font-weight:500}
+td.c{font-size:8.5pt}
+.up{color:#b23a2e}.down{color:#2c7a52}.flat{color:#8a8170}
+tr.cat td{background:#e9f0ec !important;color:#0e4f4a;font-weight:700;font-size:10pt;padding:5px 5px 3px;border-bottom:1px solid #c9d9d0}
+tr.cat td span{font-weight:500;font-size:8.5pt;color:#4d6b60;margin-left:6px}
+.foot{margin-top:9px;font-size:8.5pt;color:#6f675a;line-height:1.5}
+.foot b{color:#0e4f4a}
+"""
+
+
+def esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def pdf_html(db, last):
+    """Full Dambulla price list for one day, as an A4 HTML page (printed to PDF by Chrome)."""
+    try:
+        names = json.load(open("dambulla_items.json", encoding="utf-8"))["items"]
+    except Exception:
+        names = {}
+    days = sorted(db["days"])
+    i = days.index(last)
+    prev = days[i - 1] if i > 0 else None
+    day = db["days"][last]
+    pday = db["days"].get(prev, {}) if prev else {}
+    products = db.get("products", {})
+
+    groups = {c[0]: [] for c in PDF_CATS}
+    for pid, v in day.items():
+        if not v or len(v) < 2 or v[0] is None or v[1] is None:
+            continue
+        nm = names.get(pid)
+        if nm:
+            si_n, en_n, cat, unit, order = nm["si"], nm["en"], nm.get("cat", "v"), nm.get("unit", "kg"), nm.get("pop_cat", 999)
+        else:
+            pr = products.get(pid, {})
+            en_n = pr.get("name", pid)
+            si_n, cat, unit, order = en_n, PDF_TYPE2CAT.get(pr.get("type", ""), "v"), "kg", 999
+        lo, hi = v[0], v[1]
+        avg = (lo + hi) / 2
+        chg = None
+        pv = pday.get(pid)
+        if pv and len(pv) >= 2 and pv[0] is not None and pv[1] is not None:
+            pm = (pv[0] + pv[1]) / 2
+            chg = (avg - pm) / pm * 100 if pm else None
+        groups.setdefault(cat if cat in groups else "v", []).append((order, en_n, si_n, unit, lo, hi, avg, chg))
+
+    body = []
+    count = 0
+    for key, si_c, en_c in PDF_CATS:
+        rows = sorted(groups.get(key) or [], key=lambda r: (r[0], r[1]))
+        if not rows:
+            continue
+        body.append(f'<tr class="cat"><td colspan="5">{esc(si_c)}<span>{esc(en_c)} · {len(rows)}</span></td></tr>')
+        for order, en_n, si_n, unit, lo, hi, avg, chg in rows:
+            count += 1
+            if chg is None:
+                c = '<span class="flat">—</span>'
+            elif abs(chg) < 0.5:
+                c = '<span class="flat">■ 0%</span>'
+            elif chg > 0:
+                c = f'<span class="up">▲ {chg:.0f}%</span>'
+            else:
+                c = f'<span class="down">▼ {abs(chg):.0f}%</span>'
+            body.append(f'<tr><td class="n"><b>{esc(si_n)}</b><span>{esc(en_n)}</span></td>'
+                        f'<td class="u">{PDF_UNIT.get(unit, unit)} / {PDF_UNIT_EN.get(unit, unit)}</td>'
+                        f'<td class="num">{money(lo)} – {money(hi)}</td>'
+                        f'<td class="num avg">{money(avg)}</td><td class="num c">{c}</td></tr>')
+
+    d = date.fromisoformat(last)
+    en_date = f"{d.day} {d.strftime('%B')} {d.year}"
+    prev_txt = ""
+    if prev:
+        pd_ = date.fromisoformat(prev)
+        prev_txt = f" · වෙනස = පෙර වාර්තාවට ({pd_.day} {MONTHS[pd_.month - 1]}) සාපේක්ෂව සාමාන්‍ය මිලේ වෙනස / change vs previous report"
+    title = (f"දඹුල්ල එලවලු මිල ලැයිස්තුව {d.year}.{d.month:02d}.{d.day:02d} PDF | "
+             f"Dambulla Market Price List {en_date} | TopGoviya.lk")
+    return ("<!doctype html><html lang=\"si\"><head><meta charset=\"utf-8\"><title>" + esc(title) + "</title>"
+            "<style>" + PDF_CSS + "</style></head><body>"
+            "<div class=\"top\"><div><div class=\"brand\">TopGoviya.lk</div>"
+            "<h1>දඹුල්ල එලවලු මිල ලැයිස්තුව</h1>"
+            "<div class=\"en\">Dambulla Market Price List Today · Dambulla DEC</div></div>"
+            f"<div class=\"date\">{si_date(last)}<small>{en_date}</small></div></div>"
+            "<p class=\"note\">තොග මිල, රුපියල් (අවම – උපරිම) සහ සාමාන්‍ය මිල · Wholesale price in Rs. (min – max) and average"
+            + prev_txt + "</p>"
+            "<table><thead><tr><th>භාණ්ඩය / Item</th><th>ඒකකය / Unit</th>"
+            "<th class=\"num\">අවම – උපරිම (රු.)</th><th class=\"num\">සාමාන්‍ය</th><th class=\"num\">වෙනස</th></tr></thead>"
+            "<tbody>" + "".join(body) + "</tbody></table>"
+            f"<p class=\"foot\">භාණ්ඩ {count} · මූලාශ්‍රය: දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානය (DEC) · Source: Dambulla DEC daily price list<br>"
+            "<b>දිනපතා නවතම මිල: topgoviya.lk</b> · Daily updated prices, charts &amp; 10 markets at <b>topgoviya.lk</b></p>"
+            "</body></html>")
+
+
+def make_pdf(browser, db, last):
+    """Print the full price list to share/dambulla-price-list.pdf. Never stops the robot if it fails."""
+    try:
+        pg = browser.new_page()
+        pg.set_content(pdf_html(db, last))
+        pg.wait_for_timeout(400)
+        pg.pdf(path=PDF, format="A4", print_background=True, prefer_css_page_size=True,
+               display_header_footer=True, header_template="<div></div>",
+               footer_template='<div style="font-size:7px;width:100%;text-align:center;color:#6f675a;'
+                               'font-family:sans-serif">topgoviya.lk · Dambulla market price list · '
+                               '<span class="pageNumber"></span>/<span class="totalPages"></span></div>')
+        pg.close()
+        print(f"Made {PDF} for {last}")
+    except Exception as ex:
+        print(f"WARNING: PDF not made: {ex}")
+
+
+# ---------------------------------------------------------------- built-in price copy in index.html
+EMBED_DAYS = 40          # days kept in index.html's built-in copy (covers the 1-month view)
+
+
+def refresh_embedded(db, page="index.html"):
+    """Rewrite 'const EMBEDDED={...};' in index.html with the latest days.
+
+    The page shows this copy first and then swaps in the live dambulla_dec.json.
+    If the live file is slow or blocked, visitors keep seeing this copy, so it must
+    move forward every day (until Dec 2026 it was frozen at 23 Oct)."""
+    if not os.path.exists(page) or not db.get("days"):
+        return
+    keep = sorted(db["days"])[-EMBED_DAYS:]
+    small = {k: db[k] for k in ("source", "source_url", "unit_note", "products") if k in db}
+    small["days"] = {d: db["days"][d] for d in keep}
+    for k in ("arrived", "empty_days"):
+        if isinstance(db.get(k), dict):
+            small[k] = {d: v for d, v in db[k].items() if d >= keep[0]}
+    small["latest_date"] = keep[-1]
+    small["oldest_date"] = keep[0]
+    if db.get("updated_sl"):
+        small["updated_sl"] = db["updated_sl"]
+    js = json.dumps(small, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    s = open(page, encoding="utf-8").read()
+    s2, n = re.subn(r"const EMBEDDED=\{.*?\};\n(?=const LIVE=)",
+                    lambda m: "const EMBEDDED=" + js + ";\n", s, count=1, flags=re.S)
+    if n != 1:
+        print(f"WARNING: built-in price copy not found in {page} - not updated")
+        return
+    if s2 != s:
+        open(page, "w", encoding="utf-8").write(s2)
+        print(f"Updated built-in prices in {page}: {keep[0]} to {keep[-1]} ({len(keep)} days)")
 
 
 # ---------------------------------------------------------------- category pages (plain HTML, for Google)
@@ -534,8 +722,10 @@ def main():
         pg.set_content(page_html(rows, last))
         pg.wait_for_timeout(400)
         pg.screenshot(path=WIDE)
+        make_pdf(b, db, last)
         b.close()
     refresh_pages(last, db)
+    refresh_embedded(db)
     write_cat_pages(db, last)
     write_en_page(db, last)
     with open(STATE, "w", encoding="utf-8") as f:
