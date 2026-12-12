@@ -1,7 +1,7 @@
 /* ===== TopGoviya.lk — shared top menu =====
    One file builds the top bar + the "සියලු පිටු" app-style page grid on every page.
    To add / remove / rename a page: edit ONLY this file (TABS and GROUPS below).
-   Version 1 | 27 Nov 2026 | Built in Gampola */
+   Version 1.1 | 12 Dec 2026 | Built in Gampola (added Market Pulse) */
 (function () {
   'use strict';
   var host = document.getElementById('tgNav');
@@ -25,6 +25,7 @@
     { si: 'වෙළඳපොළ මිල', ta: 'சந்தை விலைகள்', en: 'Market prices', items: [
       { h: '/index.html',               i: '🥬', si: 'දඹුල්ල',        ta: 'தம்புள்ள',                en: 'Dambulla' },
       { h: '/market/keppetipola.html',  i: '🥕', si: 'කැප්පෙටිපොළ',   ta: 'கெப்பெட்டிபொல',          en: 'Keppetipola' },
+      { h: '/market-pulse.html',        i: '📈', si: 'වෙළඳපොළ ස්පන්දනය', ta: 'சந்தை துடிப்பு',        en: 'Market Pulse', n: 1 },
       { h: '/retail.html',              i: '📊', si: 'සිල්ලර මිල',    ta: 'சில்லறை விலை',            en: 'Retail prices' },
       { h: '/wholesale.html',           i: '📦', si: 'තොග මිල',       ta: 'மொத்த விலை',              en: 'Wholesale' },
       { h: '/spices.html',              i: '🌶️', si: 'කුළුබඩු මිල',   ta: 'வாசனைப் பொருள் விலை',    en: 'Spice prices' },
