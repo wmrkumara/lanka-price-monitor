@@ -1,91 +1,91 @@
 {
  "source": "Department of Export Agriculture (DEA), Sri Lanka",
  "type": "National average farm gate price (Rs.)",
- "date": "2026-11-25",
- "prev_date": "2026-11-17",
+ "date": "2026-12-08",
+ "prev_date": "2026-11-25",
  "items": [
   {
    "id": "pepper",
    "grade": "GR-1",
-   "price": 2129.07,
-   "prev": 2110.29,
+   "price": 2135.64,
+   "prev": 2129.07,
    "unit": "kg"
   },
   {
    "id": "cinnamon",
    "grade": "C-5",
-   "price": 5703.13,
-   "prev": 5624.0,
+   "price": 5850.0,
+   "prev": 5703.13,
    "unit": "kg"
   },
   {
    "id": "clove",
    "grade": "CLOVE",
-   "price": 2556.86,
-   "prev": 2555.07,
+   "price": 2618.0,
+   "prev": 2556.86,
    "unit": "kg"
   },
   {
    "id": "cardamom",
    "grade": "LG",
-   "price": 16583.33,
-   "prev": 14666.67,
+   "price": 14916.5,
+   "prev": 16583.33,
    "unit": "kg"
   },
   {
    "id": "nutmeg",
    "grade": "NUTMEG No.1",
-   "price": 978.8,
-   "prev": 988.6,
+   "price": 971.6,
+   "prev": 978.8,
    "unit": "kg"
   },
   {
    "id": "mace",
    "grade": "MACE No.1",
-   "price": 5543.2,
-   "prev": 5581.6,
+   "price": 5646.0,
+   "prev": 5543.2,
    "unit": "kg"
   },
   {
    "id": "coffee",
    "grade": "GR 1",
-   "price": 1418.5,
-   "prev": 1449.93,
+   "price": 1443.5,
+   "prev": 1418.5,
    "unit": "kg"
   },
   {
    "id": "cocoa",
    "grade": "GR 1",
-   "price": 1017.33,
-   "prev": 1008.83,
+   "price": 1074.6,
+   "prev": 1017.33,
    "unit": "kg"
   },
   {
    "id": "arecanut",
    "grade": "Dried",
-   "price": 757.36,
-   "prev": 760.64,
+   "price": 746.0,
+   "prev": 757.36,
    "unit": "kg"
   },
   {
    "id": "goraka",
    "grade": "Goraka",
-   "price": 303.5,
-   "prev": 298.36,
+   "price": 294.43,
+   "prev": 303.5,
    "unit": "kg"
   },
   {
    "id": "ginger",
    "grade": "Ginger",
-   "price": 497.27,
-   "prev": 491.55,
+   "price": 463.0,
+   "prev": 497.27,
    "unit": "kg"
   },
   {
    "id": "turmeric",
    "grade": "Turmeric",
-   "price": 222.42,
-   "prev": 224.5,
+   "price": 217.75,
+   "prev": 222.42,
    "unit": "kg"
   }
  ]
