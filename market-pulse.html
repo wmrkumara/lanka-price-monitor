@@ -64,7 +64,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
 
 /* mood banner */
-.mood{border-radius:var(--r);padding:18px 20px;border:1px solid var(--line-strong);box-shadow:var(--shadow);background:var(--card);
+.mood{margin-top:6px;border-radius:var(--r);padding:18px 20px;border:1px solid var(--line-strong);box-shadow:var(--shadow);background:var(--card);
   border-left:8px solid var(--flat)}
 .mood.rising{border-left-color:var(--up);background:linear-gradient(90deg,var(--up-bg),var(--card) 60%)}
 .mood.falling{border-left-color:var(--down);background:linear-gradient(90deg,var(--down-bg),var(--card) 60%)}
@@ -121,9 +121,20 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 .trend{font-size:17px;font-weight:700}
 .trend.u{color:var(--up)}.trend.d{color:var(--down)}.trend.f{color:var(--flat)}
 @media(max-width:620px){
-  .th,.tr{grid-template-columns:minmax(120px,2fr) 70px 96px 36px;gap:8px;padding:10px 12px}
-  .th span:nth-child(3),.tr>span:nth-child(3){display:none}
+  .lead{font-size:14px;margin:14px 0 16px}
+  .th{display:none}
+  .tr{grid-template-columns:1fr auto;grid-template-areas:"nm cur" "tg tr";gap:6px 10px;padding:12px 14px;align-items:start}
+  .tr>.nm{grid-area:nm;text-align:left!important}
+  .tr>.cur{grid-area:cur;text-align:right!important;font-size:17px;white-space:nowrap}
+  .tr>.avg{display:none}
+  .tr>.tg{grid-area:tg;text-align:left!important;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tr>.trend{grid-area:tr;text-align:right!important;align-self:center}
+  .avgm{display:inline!important}
+  .grow{grid-template-columns:92px 1fr 58px;gap:8px}
+  .mood{padding:16px 16px}
+  .mv-row{padding:9px 12px;gap:8px}
 }
+.avgm{display:none;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
 .more{padding:12px;text-align:center;border-top:1px solid var(--line)}
 .more button{font:inherit;font-size:13px;font-weight:700;padding:8px 18px;border-radius:999px;border:1px solid var(--petrol);background:var(--card);color:var(--petrol);cursor:pointer}
 .empty{padding:30px 16px;text-align:center;color:var(--muted);font-style:italic}
@@ -198,8 +209,8 @@ si:{
  hTable:'අද මිල, සාමාන්‍ය මිලට සාපේක්ෂව', hTableHint:'අද මිල පසුගිය දින 30 සාමාන්‍යය සමඟ සසඳයි. ±10% ඇතුළත "සාමාන්‍යයි".',
  all:'සියල්ල', cheap:'සාමාන්‍යයට අඩු', exp:'සාමාන්‍යයට වැඩි', norm:'සාමාන්‍යයි',
  sPop:'ජනප්‍රිය අනුව', sCheap:'වඩාත්ම අඩු (සාමාන්‍යයට)', sExp:'වඩාත්ම වැඩි (සාමාන්‍යයට)', sRise:'සතියේ වැඩිම ඉහළ යාම', sFall:'සතියේ වැඩිම පහළ යාම',
- cItem:'බෝගය', cToday:'අද මිල', cAvg:'දින 30 සාමා.', cVs:'සාමාන්‍යයට', cTr:'ප්‍රවණතාව',
- swing:'මිල උච්චාවචනය', sw_h:'ඉහළ', sw_m:'මධ්‍යම', sw_l:'අඩු', range:'වසරේ පරාසයේ', rangeT:'(0% = වසරේ අඩුම, 100% = වසරේ වැඩිම)',
+ avgShort:'සාමා.', cItem:'බෝගය', cToday:'අද මිල', cAvg:'දින 30 සාමා.', cVs:'සාමාන්‍යයට', cTr:'ප්‍රවණතාව',
+ swing:'මිල උච්චාවචනය', sw_h:'ඉහළ', sw_m:'මධ්‍යම', sw_l:'අඩු', range:'වසර පරාසය', rangeT:'(0% = වසරේ අඩුම, 100% = වසරේ වැඩිම)',
  g:{v:'එළවළු',r:'අල සහ මූල',l:'කොළ වර්ග',g:'ධාන්‍ය / ඇට',f:'පලතුරු'},
  none:'මෙම තේරීමට දත්ත නැත.', err:'දත්ත පූරණය කළ නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.',
  seasonLink:'📅 <b>මාස අනුව මිල වෙනස</b> — වසර 4 ක දත්ත සමඟ, ඔබේ බෝගය සාමාන්‍යයෙන් වැඩි මිලට විකිණෙන මාස බලන්න →',
@@ -229,7 +240,7 @@ en:{
  hTable:'Today\'s price vs the usual', hTableHint:'Today\'s price compared with the last-30-day average. Within ±10% counts as "normal".',
  all:'All', cheap:'Below usual', exp:'Above usual', norm:'Normal',
  sPop:'Most popular', sCheap:'Cheapest vs usual', sExp:'Dearest vs usual', sRise:'Biggest weekly rise', sFall:'Biggest weekly fall',
- cItem:'Item', cToday:'Today', cAvg:'30-day avg', cVs:'vs usual', cTr:'Trend',
+ avgShort:'avg', cItem:'Item', cToday:'Today', cAvg:'30-day avg', cVs:'vs usual', cTr:'Trend',
  swing:'Price swings', sw_h:'High', sw_m:'Medium', sw_l:'Low', range:'12-month range position', rangeT:'(0% = lowest of the year, 100% = highest)',
  g:{v:'Vegetables',r:'Roots & tubers',l:'Leafy greens',g:'Grains & pulses',f:'Fruits'},
  none:'No data for this selection.', err:'Could not load the data. Please try again later.',
@@ -351,8 +362,8 @@ function rows(){
     const tl=x.sig==='cheap'?t.cheap:(x.sig==='exp'?t.exp:t.norm);
     const arrow=x.dir==='u'?'↑':(x.dir==='d'?'↓':'→');
     return `<div class="tr"><span class="nm">${x.e} ${nmOf(x)}${small?`<small>${small}</small>`:''}</span>
-      <span class="num">${fmtP(x.cur)}</span><span class="num soft">${fmtP(x.a30)}</span>
-      <span><span class="tag ${tag}" title="${fmtPct(x.vs)}">${tl}</span></span><span class="trend ${x.dir}">${arrow}</span></div>`;
+      <span class="num cur">${fmtP(x.cur)}</span><span class="num soft avg">${fmtP(x.a30)}</span>
+      <span class="tg"><span class="tag ${tag}" title="${fmtPct(x.vs)}">${tl}</span><span class="avgm">${t.avgShort} ${fmtP(x.a30)}</span></span><span class="trend ${x.dir}">${arrow}</span></div>`;
   }).join('')+(total>LIM?`<div class="more"><button id="moreBtn">${showAllRows?t.showLess:t.showAll(total)}</button></div>`:'');
   const mb=document.getElementById('moreBtn'); if(mb) mb.onclick=()=>{showAllRows=!showAllRows;rows();};
 }
