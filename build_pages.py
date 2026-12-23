@@ -890,9 +890,8 @@ def hub_page(items, dates, latest_idx):
     body += '<p class="asof" style="margin-top:10px">මිල රුපියල් වලින් / Prices in Rs. · — = එදින වාර්තා නොවීය / not reported that day</p>'
     body += '<a class="cta" href="/">සම්පූර්ණ ප්‍රස්ථාර හා ගණක බලන්න</a>'
     url = f"{SITE}/{OUT_DIR}/"
-    title = "අද එළවළු මිල (Elawalu Mila Ada) – තොග හා සිල්ලර | Vegetable Prices Today Sri Lanka – TopGoviya.lk"
-    desc = (f"Today's wholesale and retail prices for {len(items)} vegetables, fruits, rice and fish in Sri Lanka "
-            f"({fdate(dates[latest_idx],'en')}). Daily from CBSL reports. අද එලවලු මිල, තොග හා සිල්ලර. elawalu mila ada, thakkali mila, dehi mila.")
+    title = "අද එළවළු මිල (Elawalu Mila Today) – Sri Lanka | TopGoviya"
+    desc = f"අද එලවලු මිල, තොග හා සිල්ලර: එළවළු, පළතුරු, සහල්, මාළු වර්ග {len(items)}ක් ({dates[latest_idx].strftime('%Y.%m.%d')}, CBSL). Vegetable prices in Sri Lanka today."
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "url": url}
     return shell(title, desc, url, body, jsonld)
 

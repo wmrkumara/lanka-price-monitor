@@ -573,7 +573,8 @@ EN_PAGES = {
  "cinnamon": {
   "file": "ceylon-cinnamon-price", "name": "Ceylon cinnamon", "emo": "🪵",
   "h1": "Ceylon Cinnamon Price Today",
-  "title": "Ceylon Cinnamon Price Today – Sri Lanka Farm Gate Price per kg (LKR & USD) | TopGoviya",
+  "title": "Cinnamon Price in Sri Lanka Today (Kurudu Mila) | TopGoviya",
+  "desc": "Ceylon cinnamon {main}: Rs. {price}/kg farm gate, week of {week} (DEA). අද කුරුඳු මිල, all grades and districts.",
   "grades": [("Alba", "Alba", "the thinnest, finest quills — the top grade"),
              ("C-5 Sp", "C-5 Special", "fine Continental quills"),
              ("C-5", "C-5", "Continental — the most widely quoted grade"),
@@ -781,6 +782,8 @@ def spice_page_en(dea, sp, cfg, dei):
 """
     desc = (f"{cfg['h1']}: {main_name} Rs. {money(g1)}/kg (≈ {usd(g1, rate)}) farm gate, week of {fdate(d,'en')} (DEA). "
             f"All grades, districts and weekly trend since {hist[0][0].year}.")
+    if cfg.get("desc"):
+        desc = cfg["desc"].format(main=main_name, price=money(g1), week=fdate(d, "en"))
     first = hist[0][0]
     jsonld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
