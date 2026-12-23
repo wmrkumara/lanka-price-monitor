@@ -906,7 +906,7 @@ def update_sitemap(slugs, lastmod):
     # remove old /price/ entries, keep every other page exactly as it was
     xml = re.sub(r"\s*<url>\s*<loc>[^<]*/" + OUT_DIR + r"/[^<]*</loc>.*?</url>", "", xml, flags=re.S)
     new = f"  <url>\n    <loc>{SITE}/{OUT_DIR}/</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.9</priority>\n  </url>\n"
-    for s in slugs:
+    for s in dict.fromkeys(slugs):  # one sitemap entry per page
         new += f"  <url>\n    <loc>{SITE}/{OUT_DIR}/{s}.html</loc>\n    <lastmod>{lastmod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n"
     xml = xml.replace("</urlset>", new + "</urlset>")
     open(path, "w", encoding="utf-8").write(xml)
