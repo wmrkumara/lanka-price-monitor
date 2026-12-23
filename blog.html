@@ -103,7 +103,22 @@ footer{padding:22px 0;text-align:center;border-top:1px solid var(--line-strong);
 
     <div class="articles">
 
-      <!-- Article 7 — Farmer income (newest) -->
+      <!-- Article 8 — AI for farming (newest) -->
+      <div class="article-card">
+        <div>
+          <div class="tag" id="a8tag">🤖 AI ගොවිතැන</div>
+        </div>
+        <h3 id="a8h">ගොවිතැනට AI පාවිච්චි කරන්නේ කොහොමද?</h3>
+        <p id="a8p">රෝග හඳුනාගැනීම, වගා කාලසටහන, ලාභ ගණනය — ෆෝන් එකෙන් අදම කරන්න පුළුවන් දේවල් 5ක්, copy කරලා අහන්න පුළුවන් ප්‍රශ්න සමඟ.</p>
+        <div class="meta">
+          <span>✍️ TopGoviya.lk</span>
+          <span>·</span>
+          <span id="a8date">දෙසැම්බර් 2026</span>
+        </div>
+        <a href="ai-for-farming-sri-lanka.html" class="read-btn" id="a8btn">කියවන්න →</a>
+      </div>
+
+      <!-- Article 7 — Farmer income -->
       <div class="article-card">
         <div>
           <div class="tag" id="a7tag">🌾 ගොවි ආදායම</div>
@@ -252,6 +267,7 @@ footer{padding:22px 0;text-align:center;border-top:1px solid var(--line-strong);
 <script>
 const L = {
   si:{
+    a8tag:"🤖 AI ගොවිතැන",a8h:"ගොවිතැනට AI පාවිච්චි කරන්නේ කොහොමද?",a8p:"රෝග හඳුනාගැනීම, වගා කාලසටහන, ලාභ ගණනය — ෆෝන් එකෙන් අදම කරන්න පුළුවන් දේවල් 5ක්, copy කරලා අහන්න පුළුවන් ප්‍රශ්න සමඟ.",a8date:"දෙසැම්බර් 2026",a8btn:"කියවන්න →",
     nLive:"← සජීවී මිල",nInsights:"Insights",nAbout:"අප ගැන",
     kicker:"ගොවි පුවත් | TopGoviya.lk",
     h1:"ගොවි <em>පුවත්</em>",
@@ -273,6 +289,7 @@ const L = {
     fLive:"← සජීවී මිල",fAbout:"අප ගැන",a1speak:"🔊 ශ්‍රවණය",a1speakLabel:"ශ්‍රවණය",
   },
   en:{
+    a8tag:"🤖 AI for farming",a8h:"How to use AI for farming",a8p:"Find a plant disease, plan a season, work out profit: 5 things to try on your phone today, with questions you can copy.",a8date:"December 2026",a8btn:"Read →",
     nLive:"← Live Prices",nInsights:"Insights",nAbout:"About Us",
     kicker:"Govi Puwath | TopGoviya.lk Blog",
     h1:"Govi <em>Puwath</em>",
@@ -294,6 +311,7 @@ const L = {
     fLive:"← Live Prices",fAbout:"About Us",
   },
   ta:{
+    a8tag:"🤖 விவசாயத்தில் AI",a8h:"விவசாயத்தில் AI-ஐ எப்படிப் பயன்படுத்துவது?",a8p:"பயிர் நோய், சாகுபடி அட்டவணை, லாபக் கணக்கு: இன்றே உங்கள் போனில் முயற்சிக்க 5 வழிகள் (கட்டுரை சிங்களம் / ஆங்கிலத்தில்).",a8date:"டிசம்பர் 2026",a8btn:"படிக்க →",
     nLive:"← நேரடி விலைகள்",nInsights:"Insights",nAbout:"எங்களை பற்றி",
     kicker:"கோவி புவத் | TopGoviya.lk",
     h1:"கோவி <em>புவத்</em>",
@@ -325,6 +343,7 @@ function setLang(l){
   s('kicker',d.kicker);s('h1',d.h1);s('sub',d.sub);
   s('latestH',d.latestH);
   s('a1tag',d.a1tag);s('a1h',d.a1h);s('a1p',d.a1p);s('a1date',d.a1date);s('a1btn',d.a1btn);
+  s('a8tag',d.a8tag);s('a8h',d.a8h);s('a8p',d.a8p);s('a8date',d.a8date);s('a8btn',d.a8btn);
   s('a7tag',d.a7tag);s('a7h',d.a7h);s('a7p',d.a7p);s('a7date',d.a7date);s('a7btn',d.a7btn);
   s('a6tag',d.a6tag);s('a6h',d.a6h);s('a6p',d.a6p);s('a6date',d.a6date);s('a6btn',d.a6btn);
   s('a5tag',d.a5tag);s('a5h',d.a5h);s('a5p',d.a5p);s('a5date',d.a5date);s('a5btn',d.a5btn);
