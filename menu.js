@@ -26,6 +26,7 @@
       { h: '/index.html',               i: '🥬', si: 'දඹුල්ල',        ta: 'தம்புள்ள',                en: 'Dambulla' },
       { h: '/market/keppetipola.html',  i: '🥕', si: 'කැප්පෙටිපොළ',   ta: 'கெப்பெட்டிபொல',          en: 'Keppetipola' },
       { h: '/market-pulse.html',        i: '📈', si: 'වෙළඳපොළ ස්පන්දනය', ta: 'சந்தை துடிப்பு',        en: 'Market Pulse', n: 1 },
+      { h: '/retail-pulse.html',        i: '🛒', si: 'සිල්ලර ස්පන්දනය',  ta: 'சில்லறை துடிப்பு',        en: 'Retail Pulse', n: 1 },
       { h: '/retail.html',              i: '📊', si: 'සිල්ලර මිල',    ta: 'சில்லறை விலை',            en: 'Retail prices' },
       { h: '/wholesale.html',           i: '📦', si: 'තොග මිල',       ta: 'மொத்த விலை',              en: 'Wholesale' },
       { h: '/spices.html',              i: '🌶️', si: 'කුළුබඩු මිල',   ta: 'வாசனைப் பொருள் விலை',    en: 'Spice prices' },
