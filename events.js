@@ -26,7 +26,7 @@
     } else if (/tgPdf|tgImage|download|downloadCard|saveImage/i.test(oc) || /\.(pdf|png|jpe?g|csv)(\?|#|$)/i.test(href) || /බාගන්න|download/i.test(txt)) {
       var kind = /pdf/i.test(all) ? "pdf" : (/csv/i.test(all) ? "csv" : "image");
       ev("price_download", { file_type: kind, item: txt || href.split("/").pop() });
-    } else if (/wa\.me|api\.whatsapp|whatsapp:\/\/|facebook\.com\/sharer|tgShare|share/i.test(href + " " + oc + " " + id) || /WhatsApp|Share|බෙදාගන්න/i.test(txt)) {
+    } else if (!/whatsapp\.com\/channel/i.test(href) && (/wa\.me|api\.whatsapp|whatsapp:\/\/|facebook\.com\/sharer|tgShare|share/i.test(href + " " + oc + " " + id) || /WhatsApp|Share|බෙදාගන්න/i.test(txt))) {
       ev("share", { method: /wa\.me|whatsapp/i.test(all) ? "whatsapp" : (/facebook/i.test(all) ? "facebook" : "share"), content_type: location.pathname.split("/")[1] || "home", item_id: txt });
     }
   }, true);
@@ -138,21 +138,21 @@
   setTimeout(show, visits >= 2 ? 4000 : 15000);
 })();
 
-/* Follow box — YouTube Subscribe + Facebook Follow. Never blocks the page.
+/* Follow box — WhatsApp Channel + YouTube Subscribe + Facebook Follow. Never blocks the page.
    Shows after the visitor has read part of the page (scrolled 45%) or after 40 s,
    never at the same time as the "Add to home screen" banner.
    "Later" / × = hidden 7 days; Subscribe / Follow tapped = hidden 60 days.
    Counted in GA: follow_box_shown, follow_click (platform), follow_dismiss. */
 (function () {
-  var K = "tgFollowHideUntil", DAY = 864e5;
+  var K = "tgFollowHideUntil2", DAY = 864e5;
   function get() { try { return +localStorage.getItem(K) || 0; } catch (e) { return 0; } }
   function put(d) { try { localStorage.setItem(K, Date.now() + d * DAY); } catch (e) {} }
   function ev(n, p) { if (window.tgEvent) window.tgEvent(n, p); }
   if (Date.now() < get() || document.getElementById("tg-follow")) return;
   var L = {
-    si: ["📺 දිනපතා එළවළු මිල — නොමිලේ", "සෑම උදෑසනකම දඹුල්ල මිල YouTube Short එකක් සහ Facebook පෝස්ට් එකක්. මිල අහිමි නොවෙන්න.", "පසුව"],
-    ta: ["📺 தினசரி காய்கறி விலை — இலவசம்", "ஒவ்வொரு காலையிலும் தம்புள்ள விலை YouTube Short மற்றும் Facebook பதிவு.", "பின்னர்"],
-    en: ["📺 Daily vegetable prices — free", "A Dambulla price Short on YouTube and a Facebook post every morning.", "Later"]
+    si: ["📺 දිනපතා එළවළු මිල — නොමිලේ", "දඹුල්ල මිල WhatsApp Channel, YouTube සහ Facebook වලින්. මිල අහිමි නොවෙන්න.", "පසුව"],
+    ta: ["📺 தினசரி காய்கறி விலை — இலவசம்", "தம்புள்ள விலைகள் WhatsApp Channel, YouTube மற்றும் Facebook இல்.", "பின்னர்"],
+    en: ["📺 Daily vegetable prices — free", "Dambulla prices on our WhatsApp Channel, YouTube and Facebook.", "Later"]
   };
   var shown = false, box = null;
   function lang() { var l = (document.documentElement.lang || "si").slice(0, 2); return L[l] ? l : "si"; }
@@ -175,21 +175,22 @@
       "padding:14px 14px 10px;font-size:14px;color:#191d1a;transform:translateY(140%);transition:transform .35s ease;font-family:inherit}" +
       "#tg-follow .ft{display:block;font-size:15.5px;font-weight:700;margin:0 28px 4px 0;line-height:1.4}" +
       "#tg-follow .fs{margin:0 0 10px;color:#5d574c;line-height:1.5}" +
-      "#tg-follow .fr{display:flex;gap:8px}" +
+      "#tg-follow .fr{display:flex;flex-wrap:wrap;gap:8px}" +
       "#tg-follow a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 8px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none;font-size:14px}" +
-      "#tg-follow .yt{background:#d62e1f}#tg-follow .fb{background:#1b6fd8}" +
+      "#tg-follow a.wa{flex-basis:100%;background:#0b7a3b}#tg-follow .yt{background:#d62e1f}#tg-follow .fb{background:#1b6fd8}" +
       "#tg-follow .fl{display:block;margin:8px auto 0;background:none;border:0;color:#5d574c;font-size:14.5px;font-weight:600;padding:6px 18px;cursor:pointer;text-decoration:underline;font-family:inherit}" +
       "#tg-follow .fx{position:absolute;top:6px;right:8px;background:none;border:0;font-size:22px;line-height:1;color:#7a7264;cursor:pointer;padding:4px 8px}";
     document.head.appendChild(css);
     box = document.createElement("div"); box.id = "tg-follow"; box.setAttribute("role", "dialog");
     box.innerHTML = '<button class="fx" type="button" aria-label="close">×</button><span class="ft"></span><p class="fs"></p>' +
-      '<div class="fr"><a class="yt" href="https://www.youtube.com/@TopGoviyaLK?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>' +
+      '<div class="fr"><a class="wa" href="https://whatsapp.com/channel/0029VbDbCAd8feworfjnbB2K" target="_blank" rel="noopener">WhatsApp Channel</a><a class="yt" href="https://www.youtube.com/@TopGoviyaLK?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>' +
       '<a class="fb" href="https://www.facebook.com/TopGoviyaLK" target="_blank" rel="noopener">f Follow</a></div><button class="fl" type="button"></button>';
     document.body.appendChild(box); fill();
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.style.transform = "none"; }); });
     ev("follow_box_shown");
     box.querySelector(".fx").onclick = function () { hide(7, 1); };
     box.querySelector(".fl").onclick = function () { hide(7, 1); };
+    box.querySelector(".wa").addEventListener("click", function () { ev("follow_click", { platform: "whatsapp_channel" }); hide(60); });
     box.querySelector(".yt").addEventListener("click", function () { ev("follow_click", { platform: "youtube" }); hide(60); });
     box.querySelector(".fb").addEventListener("click", function () { ev("follow_click", { platform: "facebook" }); hide(60); });
   }
@@ -273,4 +274,25 @@
     if (method === "qr") box(QR + "<p>" + L().qr + "</p>");
     else box("<p>" + (method === "ios" ? L().ios : L().menu) + "</p>");
   };
+})();
+
+/* ===== WhatsApp Channel strip under the header, on every page (25 Dec 2026) =====
+   GA: follow_click (platform: whatsapp_channel_strip). */
+(function () {
+  if (/studio|recorder/i.test(location.pathname) || document.getElementById("tg-channel")) return;
+  var URL_ = "https://whatsapp.com/channel/0029VbDbCAd8feworfjnbB2K";
+  var T = {
+    si: "📲 දඹුල්ල මිල WhatsApp එකට — Channel එකට එන්න",
+    ta: "📲 தம்புள்ள விலை WhatsApp இல் — Channel இல் இணையுங்கள்",
+    en: "📲 Dambulla prices on WhatsApp — Follow our Channel"
+  };
+  function text() { return T[(document.documentElement.lang || "si").slice(0, 2)] || T.si; }
+  var a = document.createElement("a");
+  a.id = "tg-channel"; a.href = URL_; a.target = "_blank"; a.rel = "noopener"; a.textContent = text();
+  a.style.cssText = "display:block;max-width:900px;margin:10px auto;padding:11px 14px;box-sizing:border-box;width:calc(100% - 20px);" +
+    "background:#0b7a3b;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-align:center;text-decoration:none;border-radius:10px";
+  a.addEventListener("click", function () { if (window.tgEvent) window.tgEvent("follow_click", { platform: "whatsapp_channel_strip" }); });
+  var h = document.querySelector("header");
+  if (h) h.parentNode.insertBefore(a, h.nextSibling); else document.body.insertBefore(a, document.body.firstChild);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".lang button")) setTimeout(function () { a.textContent = text(); }, 50); });
 })();
