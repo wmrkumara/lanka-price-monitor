@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>WhatsApp Post | TopGoviya</title>
+<style>
+body{margin:0;padding:16px;font-family:system-ui,sans-serif;background:#f4f0e4;color:#191d1a}
+main{max-width:520px;margin:0 auto}
+h1{font-size:20px;color:#0e4f4a}
+textarea{width:100%;box-sizing:border-box;height:340px;font:16px/1.6 system-ui,sans-serif;padding:12px;border:1px solid #d9cfb8;border-radius:12px;background:#fff}
+button,a.btn{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:15px;border:0;border-radius:12px;font-size:17px;font-weight:700;color:#fff;background:#0b7a3b;text-align:center;text-decoration:none;cursor:pointer}
+a.btn{background:#0e4f4a}
+#note{margin:0 0 10px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+<h1>📲 අද WhatsApp post එක</h1>
+<p id="note">මිල load වෙනවා…</p>
+<textarea id="t" aria-label="post"></textarea>
+<button id="copy" type="button">📋 Copy කරන්න</button>
+<a class="btn" href="https://whatsapp.com/channel/0029VbDbCAd8feworfjnbB2K" target="_blank" rel="noopener">Channel එක open කරන්න</a>
+</main>
+<script>
+(async function () {
+  var note = document.getElementById("note"), box = document.getElementById("t"), btn = document.getElementById("copy");
+  async function get(f) {
+    try { var r = await fetch(f + "?t=" + Date.now(), { cache: "no-store" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  }
+  var db = await get("dambulla_dec.json"), early = await get("dambulla_early.json"), it = await get("dambulla_items.json");
+  if (!db || !db.days || !it) { note.textContent = "⚠️ මිල load වුණේ නැහැ. Page එක ආයෙ open කරන්න."; return; }
+  var days = db.days;
+  if (early && early.date && !days[early.date] && early.date > Object.keys(days).sort().pop()) days[early.date] = early.prices;
+  var keys = Object.keys(days).sort(), day = keys[keys.length - 1], now = days[day], prev = days[keys[keys.length - 2]] || {};
+  var items = it.items;
+  /* most popular items first (pop = 1 is the most popular) */
+  var ids = Object.keys(now).filter(function (id) { return items[id] && now[id]; })
+    .sort(function (a, b) { return items[a].pop - items[b].pop; }).slice(0, 8);
+  function rs(n) { return n.toLocaleString("en-US"); }
+  var lines = ids.map(function (id) {
+    var p = now[id], q = prev[id], m = items[id], mark = "";
+    if (q) { var d = (p[0] + p[1]) - (q[0] + q[1]); mark = d > 0 ? " 🔺" : d < 0 ? " 🔻" : ""; }
+    return m.e + " " + m.si + ": රු. " + (p[0] === p[1] ? rs(p[0]) : rs(p[0]) + "–" + rs(p[1])) + mark;
+  });
+  box.value = "📅 " + day + " | දඹුල්ල තොග මිල (kg)\n\n" + lines.join("\n") +
+    "\n\n🔺 වැඩියි  🔻 අඩුයි (කලින් වාර්තාවට වඩා)\n\n👉 අනිත් මිල: https://topgoviya.lk/?utm_source=whatsapp&utm_medium=channel";
+  var d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  note.textContent = day === today ? "✅ අද මිල ඇවිත්." : "⏳ අද මිල තාම නැහැ. මේ " + day + " මිල.";
+  btn.onclick = async function () {
+    try { await navigator.clipboard.writeText(box.value); }
+    catch (e) { box.select(); document.execCommand("copy"); }
+    btn.textContent = "✅ Copy වුණා";
+    setTimeout(function () { btn.textContent = "📋 Copy කරන්න"; }, 2500);
+  };
+})();
+</script>
+</body>
+</html>
