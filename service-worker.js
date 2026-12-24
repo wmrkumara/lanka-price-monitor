@@ -9,8 +9,8 @@
 
 /* Updated: 27 Nov 2026 — v19: shared menu file /menu.js (network-first, so menu changes show at once) */
 
-const CACHE_NAME = 'topgoviya-v19';
-const DATA_CACHE = 'topgoviya-data-v19';
+const CACHE_NAME = 'topgoviya-v20';
+const DATA_CACHE = 'topgoviya-data-v20';
 
 /* ── Static files to cache for offline use ── */
 const STATIC_ASSETS = [
@@ -144,7 +144,7 @@ self.addEventListener('fetch', event => {
   }
 
   /* Shared top menu file — network first, so a menu change shows on every page at once */
-  if (url.origin === self.location.origin && url.pathname === '/menu.js') {
+  if (url.origin === self.location.origin && (url.pathname === '/menu.js' || url.pathname === '/events.js')) {
     event.respondWith(
       freshFetch(event.request)
         .then(response => {
