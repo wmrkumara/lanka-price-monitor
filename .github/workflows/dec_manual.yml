@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
     paths: ["dec_manual_prices.json", "keppetipola_dec.json"]
+  # The PDF robot saves keppetipola_dec.json with GitHub's built-in key, and GitHub
+  # does not start other robots from such a save. So start here when that robot finishes.
+  workflow_run:
+    workflows: ["Keppetipola PDF update"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write

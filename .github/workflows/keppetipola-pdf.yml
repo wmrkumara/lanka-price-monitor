@@ -1,11 +1,13 @@
 name: Keppetipola PDF update
 
 # Runs by itself when a PDF is uploaded to the folder keppetipola_pdfs/
+# When it finishes, "Apply manual DEC prices" (dec_manual.yml) rebuilds all Keppetipola pages.
 # (you can also run it by hand: Actions -> Keppetipola PDF update -> Run workflow)
 on:
   push:
     paths:
       - "keppetipola_pdfs/**"
+      - ".github/workflows/keppetipola-pdf.yml"
   workflow_dispatch:
 
 permissions:
