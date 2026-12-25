@@ -117,6 +117,18 @@ NAME_TO_NO = {
 }
 
 
+# Prices that are clearly typing mistakes in the official PDF. They are hidden, never "corrected".
+# (day, item "no") -> the wrong price exactly as printed. If a corrected PDF with another price
+# is uploaded for that day, the new price is entered as normal.
+SKIP = {
+    ("2026-12-03", 61): (1, 1),        # Kiri ala: Rs. 1
+    ("2026-12-18", 24): (60, 650),     # Celery: 500-700 on the other days
+    ("2026-12-21", 29): (100, 1200),   # Pumpkin (Malaysian): 80-130 on the other days
+    ("2026-12-21", 73): (700, 850),    # Chickpea: the cowpea price printed one line too low
+    ("2026-12-21", 74): (400, 415),    # Dried chilli: the chickpea price printed one line too low
+}
+
+
 def key(name):
     """Loose name key: lower case, only letters/digits, single spaces."""
     return re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
@@ -203,7 +215,7 @@ def main():
             failed = True
             continue
 
-        block, unknown, no_price = {}, [], []
+        block, unknown, no_price, hidden = {}, [], [], []
         for pdf_no, name, lo, hi in rows:
             no = NAME_TO_NO.get(key(name))
             if no is None or no not in valid_no:
@@ -211,6 +223,9 @@ def main():
                 continue
             if lo is None:
                 no_price.append(name)
+                continue
+            if SKIP.get((day, no)) == (lo, hi):
+                hidden.append(f"{name} {clean(lo)}-{clean(hi)}")
                 continue
             block[str(no)] = [clean(lo), clean(hi)]
 
@@ -227,6 +242,8 @@ def main():
             same = sum(1 for k, v in block.items() if prev.get(k) == v)
             if block and same >= 0.9 * len(block):
                 report.append(f"   ⚠️ Almost all prices are the same as {max(prev_days)} — old sheet? Please check")
+        if hidden:
+            report.append("   🙈 Hidden (typing mistake in the PDF, see SKIP list): " + "; ".join(hidden))
         if unknown:
             report.append("   ⚠️ Left out (name not in master list): " + "; ".join(unknown))
 
