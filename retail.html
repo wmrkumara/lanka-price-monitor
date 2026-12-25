@@ -66,17 +66,17 @@
   "@type": "FAQPage",
   "mainEntity": [
     {"@type":"Question","name":"Is Lanka Price Monitor free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, completely free. No login, no registration, no subscription required. Lanka Price Monitor is 100% free for farmers, traders, and consumers."}},
-    {"@type":"Question","name":"How often is the price data updated?","acceptedAnswer":{"@type":"Answer","text":"Price data is updated daily at 5:00 PM Sri Lanka time, automatically extracted from the Central Bank of Sri Lanka Daily Price Report."}},
+    {"@type":"Question","name":"How often is the price data updated?","acceptedAnswer":{"@type":"Answer","text":"Price data is updated every working day, usually in the evening, automatically extracted from the Central Bank of Sri Lanka Daily Price Report. The report date is shown beside the prices."}},
     {"@type":"Question","name":"Where does the price data come from?","acceptedAnswer":{"@type":"Answer","text":"All price data is sourced from the Central Bank of Sri Lanka (CBSL) Daily Price Reports — official publicly available government publications."}},
     {"@type":"Question","name":"How do I use the Farmer Profit Calculator?","acceptedAnswer":{"@type":"Answer","text":"Click any commodity card, tap the Calculator button, select Farmer mode, enter your harvest kg, transport cost, and optional production cost. The calculator shows net profit for each market."}},
     {"@type":"Question","name":"What is the difference between Retail and Wholesale prices?","acceptedAnswer":{"@type":"Answer","text":"Retail price is what consumers pay. Wholesale price is the bulk price traders pay. The difference is the trader's potential profit margin."}},
-    {"@type":"Question","name":"Which markets are tracked?","acceptedAnswer":{"@type":"Answer","text":"Lanka Price Monitor tracks Dambulla Economic Centre, Pettah (Colombo), Narahenpita, Negombo, and Peliyagoda markets."}},
+    {"@type":"Question","name":"Which markets are tracked?","acceptedAnswer":{"@type":"Answer","text":"Dambulla, Pettah (Colombo) and Narahenpita for vegetables and rice, with Marandagahamula for wholesale rice. Peliyagoda, Negombo and Narahenpita for fish."}},
     {"@type":"Question","name":"Can I use this on my mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes! Lanka Price Monitor is fully mobile-optimized. Open topgoviya.lk in any mobile browser. No app download required."}},
     {"@type":"Question","name":"Is the data available in Sinhala and Tamil?","acceptedAnswer":{"@type":"Answer","text":"Yes! Full platform in Sinhala, Tamil, and English. Use language toggle buttons at top right to switch instantly."}},
-    {"@type":"Question","name":"What is the current vegetable price in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"According to TopGoviya.lk CBSL data as of June 2026: Tomato Rs.455/kg, Lime Rs.418/kg, Brinjal Rs.230/kg at Dambulla market. Updated daily at 5PM Sri Lanka time."}},
-    {"@type":"Question","name":"Is Dambulla market cheaper than Pettah?","acceptedAnswer":{"@type":"Answer","text":"Yes. Dambulla Economic Centre has lower wholesale prices while Pettah has higher retail prices. TopGoviya.lk Gap chart shows exact price differences."}},
-    {"@type":"Question","name":"What is the rice price in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Current rice prices: Samba Rs.245/kg, Nadu Rs.235/kg, Kekulu Rs.225/kg at Dambulla market per Central Bank of Sri Lanka data."}},
-    {"@type":"Question","name":"Why is lime price high in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Lime is seasonal. June-July sees peak demand with low supply pushing prices high. January-March is cheapest. TopGoviya.lk YoY chart shows the full 4-year seasonal pattern."}}
+    {"@type":"Question","name":"What is the current vegetable price in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Vegetable prices change with every report. See the latest Central Bank retail and wholesale prices, with the report date, at https://topgoviya.lk/price/"}},
+    {"@type":"Question","name":"Is Dambulla market cheaper than Pettah?","acceptedAnswer":{"@type":"Answer","text":"Usually, but not always. In the Central Bank reports most vegetables cost less at Dambulla than at Pettah, but some items on some days cost more. Compare both markets for each item on TopGoviya.lk."}},
+    {"@type":"Question","name":"What is the rice price in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Rice prices change with every report. See the latest Samba, Nadu and Kekulu prices from the Central Bank report, with the report date, at https://topgoviya.lk/price/"}},
+    {"@type":"Question","name":"Why is lime price high in Sri Lanka?","acceptedAnswer":{"@type":"Answer","text":"Lime is a seasonal crop. In three of the four years from 2023 to 2026, Dambulla retail prices were highest around September to November. They were lowest around January to March."}}
   ]
 }
 </script>
@@ -951,45 +951,61 @@ function tEmoji(n){return EMOJIS[n]||"🌿";}
 const FAQ={
   si:[
     {q:"Lanka Price Monitor නිදහස් ද?",a:"ඔව්, සම්පූර්ණයෙන්ම නිදහස්. Login, registration, subscription නැහැ. ගොවීන්ට, වෙළෙන්දන්ට, පාරිභෝගිකයන්ට 100% නිදහසේ."},
-    {q:"දත්ත කොපමණ කාලයකට වරක් update වෙනවාද?",a:"දිනපතා සවස 5:00 ට — ශ්‍රී ලංකා මහ බැංකු Daily Price Report එකෙන් ස්වයංක්‍රීයව extract කරනවා. Weekend සහ රජයේ නිවාඩු දිනවල data නොලැබිය හැකිය."},
+    {q:"දත්ත කොපමණ කාලයකට වරක් update වෙනවාද?",a:"වැඩ කරන දිනවල, සාමාන්‍යයෙන් සවස් වරුවේ — ශ්‍රී ලංකා මහ බැංකු Daily Price Report එකෙන් ස්වයංක්‍රීයව ලබා ගන්නවා. වාර්තාවේ දිනය මිල අසල තියෙනවා. සති අන්තයේ සහ රජයේ නිවාඩු දිනවල දත්ත නොලැබිය හැකියි."},
     {q:"දත්ත ලැබෙන්නේ කොහෙන්ද?",a:"සියලු මිල දත්ත <strong>ශ්‍රී ලංකා මහා බැංකු (CBSL) Daily Price Reports</strong> — official publicly available government publications — වලින් ලබා ගනී. TopGoviya.lk ස්වාධීන platform එකක් — CBSL සමඟ affiliated නොවේ."},
     {q:"ගොවි Profit Calculator use කරන්නේ කොහොමද?",a:"ඕනෑම commodity card click කරන්න → <strong>🧮 Calculator</strong> button tap කරන්න → <strong>🌾 Farmer</strong> mode select කරන්න → harvest kg, transport cost, production cost (optional) enter කරන්න. Calculator ස්වයංක්‍රීයව හොඳම market recommend කරනවා."},
     {q:"Retail සහ Wholesale මිල අතර වෙනස කුමක්ද?",a:"<strong>Retail මිල</strong> = පාරිභෝගිකයා ගෙවන මිල. <strong>Wholesale මිල</strong> = trader ලා bulk ගෙනෙන මිල. ඒ වෙනස = trader ගේ ලාභය. 💡 Gap button click කළාම visually දකිනවා."},
-    {q:"කොයි වෙළඳපොළවල් track කරනවාද?",a:"<strong>දඹුල්ල ආර්ථික මධ්‍යස්ථානය</strong>, <strong>පිටකොටුව (කොළඹ)</strong>, <strong>නාරාහේන්පිට</strong> — එළවළු, සහල්. <strong>මීගමුව</strong>, <strong>Peliyagoda</strong> — මාළු."},
+    {q:"කොයි වෙළඳපොළවල් track කරනවාද?",a:"<strong>දඹුල්ල</strong>, <strong>පිටකොටුව (කොළඹ)</strong>, <strong>නාරාහේන්පිට</strong> — එළවළු, සහල්. සහල් තොග මිලට <strong>මාරන්දගහමුල</strong>. <strong>පෑලියගොඩ</strong>, <strong>මීගමුව</strong>, <strong>නාරාහේන්පිට</strong> — මාළු."},
     {q:"Mobile phone එකෙන් use කරන්න පුළුවන්ද?",a:"ඔව්! Lanka Price Monitor සම්පූර්ණයෙන් mobile-optimized. <strong>topgoviya.lk</strong> mobile browser එකෙන් open කරන්න — app download ඕනේ නැහැ. Android සහ iOS — සියලු devices."},
     {q:"සිංහල සහ தமிழ் භාෂාවලින් available ද?",a:"ඔව්! සම්පූර්ණ platform — <strong>සිංහල</strong>, <strong>தமிழ்</strong>, <strong>English</strong> — top right corner language buttons use කරන්න."},
-    {q:"අද ශ්‍රී ලංකාවේ එළවළු මිල කීයද?",a:"TopGoviya.lk CBSL දත්ත අනුව: තක්කාලි රු.455/kg, දෙහි රු.418/kg, වම්බටු රු.230/kg, බෝංචි රු.455/kg — Dambulla සිල්ලර මිල."},
-    {q:"දඹුල්ල සහ පිටකොටුව — කොයි ලාභද?",a:"ගොවීන්ට දඹුල්ල wholesale market හොඳයි. Pettah retail market. Gap chart click කළාම දෙකේ වෙනස clear!"},
-    {q:"දෙහි මිල ඉහළ ඇත්තේ ඇයි?",a:"දෙහි seasonal crop. ජූනි-ජූලි = peak demand, low supply. ජනවාරි-මාර්තු = cheapest. YoY chart click කළාම seasonal pattern දිස් වේ."},
-    {q:"සහල් මිල කීයද?",a:"Samba රු.245/kg, Nadu රු.235/kg, Kekulu රු.225/kg, Ponni Samba රු.240/kg — Dambulla."},
+    {q:"අද ශ්‍රී ලංකාවේ එළවළු මිල කීයද?",a:"{{Tomato|Lime|Brinjal|Beans}}එළවළු මිල හැම වාර්තාවකම වෙනස් වෙනවා. <a href='price/' style='color:var(--petrol);font-weight:600'>සියලු මිල බලන්න →</a>"},
+    {q:"දඹුල්ල සහ පිටකොටුව — කොයි ලාභද?",a:"බොහෝ විට දඹුල්ල ලාභයි, ඒත් හැමදාම නෙවෙයි. මහ බැංකු වාර්තා අනුව එළවළු වැඩි හරියක් පිටකොටුවට වඩා දඹුල්ලේ අඩුයි, සමහර දවස්වල සමහර එළවළු වැඩියි. Gap chart එකෙන් එක එක භාණ්ඩයේ වෙනස බලන්න."},
+    {q:"දෙහි මිල ඉහළ ඇත්තේ ඇයි?",a:"දෙහි වාරයට අනුව මිල වෙනස් වෙන බෝගයක්. 2023–2026 අවුරුදු හතරෙන් තුනකම දඹුල්ල සිල්ලර මිල වැඩිම වුණේ සැප්තැම්බර්–නොවැම්බර් කාලයේ. අඩුම වුණේ ජනවාරි–මාර්තු කාලයේ. <a href='price/lime.html' style='color:var(--petrol);font-weight:600'>දෙහි මිල බලන්න →</a>"},
+    {q:"සහල් මිල කීයද?",a:"{{Samba|Nadu|Kekulu (White)|Kekulu (Red)}}සහල් මිල හැම වාර්තාවකම වෙනස් වෙනවා. <a href='price/' style='color:var(--petrol);font-weight:600'>සියලු මිල බලන්න →</a>"},
   ],
   en:[
     {q:"Is Lanka Price Monitor free to use?",a:"Yes, completely free. No login, no registration, no subscription required. Lanka Price Monitor is 100% free for farmers, traders, and consumers."},
-    {q:"How often is the price data updated?",a:"Price data is updated daily at 5:00 PM Sri Lanka time, automatically extracted from the Central Bank of Sri Lanka Daily Price Report. Weekend and public holiday data may not be available."},
+    {q:"How often is the price data updated?",a:"Every working day, usually in the evening, automatically extracted from the Central Bank of Sri Lanka Daily Price Report. The report date is shown beside the prices. Weekend and public holiday data may not be available."},
     {q:"Where does the price data come from?",a:"All price data is sourced from the <strong>Central Bank of Sri Lanka (CBSL) Daily Price Reports</strong> — official publicly available government publications. TopGoviya.lk is independent and not affiliated with CBSL."},
     {q:"How do I use the Farmer Profit Calculator?",a:"Click any commodity card → tap <strong>🧮 Calculator</strong> → select <strong>🌾 Farmer</strong> mode → enter harvest kg, transport cost, and optional production cost. The calculator automatically recommends the best market."},
     {q:"What is the difference between Retail and Wholesale prices?",a:"<strong>Retail price</strong> is what consumers pay. <strong>Wholesale price</strong> is the bulk price traders pay. The difference is the trader's potential profit margin. Use the 💡 Gap button to see visual analysis."},
-    {q:"Which markets are tracked?",a:"<strong>Dambulla Economic Centre</strong>, <strong>Pettah (Colombo)</strong>, and <strong>Narahenpita</strong> for vegetables and rice. <strong>Negombo</strong> and <strong>Peliyagoda</strong> for fish prices."},
+    {q:"Which markets are tracked?",a:"<strong>Dambulla</strong>, <strong>Pettah (Colombo)</strong> and <strong>Narahenpita</strong> for vegetables and rice, with <strong>Marandagahamula</strong> for wholesale rice. <strong>Peliyagoda</strong>, <strong>Negombo</strong> and <strong>Narahenpita</strong> for fish."},
     {q:"Can I use this on my mobile phone?",a:"Yes! Fully mobile-optimized. Open <strong>topgoviya.lk</strong> in any mobile browser — no app download required. Works on all Android and iOS devices."},
     {q:"Is the data available in Sinhala and Tamil?",a:"Yes! Full platform in <strong>සිංහල</strong>, <strong>தமிழ்</strong>, and <strong>English</strong>. Use the language toggle buttons at the top right corner."},
-    {q:"What is the current vegetable price in Sri Lanka?",a:"According to TopGoviya.lk CBSL data: Tomato Rs.455/kg, Lime Rs.418/kg, Brinjal Rs.230/kg, Beans Rs.455/kg at Dambulla market as of June 2026."},
-    {q:"Is Dambulla cheaper than Pettah market?",a:"Yes! Dambulla Economic Centre has lower wholesale prices. Pettah has higher retail prices. The Gap chart shows the exact difference for each commodity."},
-    {q:"What is the rice price in Sri Lanka today?",a:"Samba Rs.245/kg, Nadu Rs.235/kg, Kekulu Rs.225/kg, Ponni Samba Rs.240/kg at Dambulla market."},
-    {q:"Why is lime price high in Sri Lanka?",a:"Lime is seasonal. June-July sees peak demand with low supply. January-March is cheapest. Check the YoY chart on TopGoviya.lk for the full seasonal pattern."},
-    {q:"What is the fish price in Sri Lanka today?",a:"Kelawalla Rs.2,480/kg, Thalapath Rs.2,400/kg, Salaya Rs.690/kg, Hurulla Rs.1,500/kg at Negombo market."},
+    {q:"What is the current vegetable price in Sri Lanka?",a:"{{Tomato|Lime|Brinjal|Beans}}Vegetable prices change with every report. <a href='price/' style='color:var(--petrol);font-weight:600'>See all prices →</a>"},
+    {q:"Is Dambulla cheaper than Pettah market?",a:"Usually, but not always. In the Central Bank reports most vegetables cost less at Dambulla than at Pettah, but some items on some days cost more. The Gap chart shows the difference for each item."},
+    {q:"What is the rice price in Sri Lanka today?",a:"{{Samba|Nadu|Kekulu (White)|Kekulu (Red)}}Rice prices change with every report. <a href='price/' style='color:var(--petrol);font-weight:600'>See all prices →</a>"},
+    {q:"Why is lime price high in Sri Lanka?",a:"Lime is a seasonal crop. In three of the four years from 2023 to 2026, Dambulla retail prices were highest around September to November. They were lowest around January to March. <a href='price/lime.html' style='color:var(--petrol);font-weight:600'>See the lime price →</a>"},
+    {q:"What is the fish price in Sri Lanka today?",a:"{{Kelawalla|Thalapath|Salaya|Hurulla}}Fish prices change with every report. <a href='market/peliyagoda-fish.html' style='color:var(--petrol);font-weight:600'>See the full fish price list →</a>"},
   ],
   ta:[
     {q:"Lanka Price Monitor இலவசமா?",a:"ஆம், முற்றிலும் இலவசம். உள்நுழைவு, பதிவு, சந்தா தேவையில்லை. விவசாயிகள், வியாபாரிகள், நுகர்வோருக்கு 100% இலவசம்."},
-    {q:"தரவு எவ்வளவு அடிக்கடி புதுப்பிக்கப்படுகிறது?",a:"இலங்கை நேரம் மாலை 5:00 மணிக்கு தினசரி — இலங்கை மத்திய வங்கி Daily Price Report இலிருந்து தானாக பிரித்தெடுக்கப்படுகிறது. வார இறுதி மற்றும் பொது விடுமுறை நாட்களில் தரவு கிடைக்காமல் போகலாம்."},
+    {q:"தரவு எவ்வளவு அடிக்கடி புதுப்பிக்கப்படுகிறது?",a:"வேலை நாட்களில், பொதுவாக மாலையில் — இலங்கை மத்திய வங்கி Daily Price Report இலிருந்து தானாக பிரித்தெடுக்கப்படுகிறது. அறிக்கை தேதி விலைகளுக்கு அருகில் உள்ளது. வார இறுதி மற்றும் பொது விடுமுறை நாட்களில் தரவு கிடைக்காமல் போகலாம்."},
     {q:"தரவு எங்கிருந்து வருகிறது?",a:"அனைத்து விலை தரவும் <strong>இலங்கை மத்திய வங்கி (CBSL) Daily Price Reports</strong> இலிருந்து பெறப்படுகிறது. TopGoviya.lk சுயாதீன தளம் — CBSL உடன் தொடர்புடையதல்ல."},
     {q:"விவசாயி லாப கணிப்பியை எவ்வாறு பயன்படுத்துவது?",a:"எந்த commodity card ஐயும் click செய்யுங்கள் → <strong>🧮 Calculator</strong> தட்டவும் → <strong>🌾 Farmer</strong> mode தேர்ந்தெடுக்கவும் → மகசூல் kg, போக்குவரத்து செலவு உள்ளிடவும். சிறந்த சந்தை தானாக பரிந்துரைக்கப்படும்."},
     {q:"சில்லறை மற்றும் மொத்த விலைகளுக்கு என்ன வித்தியாசம்?",a:"<strong>சில்லறை விலை</strong> = நுகர்வோர் செலுத்தும் விலை. <strong>மொத்த விலை</strong> = வியாபாரிகள் வாங்கும் விலை. வித்தியாசம் = வியாபாரியின் லாபம். 💡 Gap பொத்தானை பயன்படுத்தி காண்க."},
-    {q:"எந்த சந்தைகள் கண்காணிக்கப்படுகின்றன?",a:"<strong>தம்புள்ள பொருளாதார மையம்</strong>, <strong>பேட்டை (கொழும்பு)</strong>, <strong>நாரஹேன்பிட்ட</strong> — காய்கறிகள், அரிசி. <strong>நீர்கொழும்பு</strong>, <strong>Peliyagoda</strong> — மீன்."},
+    {q:"எந்த சந்தைகள் கண்காணிக்கப்படுகின்றன?",a:"<strong>தம்புள்ள</strong>, <strong>பேட்டை (கொழும்பு)</strong>, <strong>நாரஹேன்பிட்ட</strong> — காய்கறிகள், அரிசி. மொத்த அரிசிக்கு <strong>மரந்தகஹமுல</strong>. <strong>பேலியகோட</strong>, <strong>நீர்கொழும்பு</strong>, <strong>நாரஹேன்பிட்ட</strong> — மீன்."},
     {q:"மொபைல் போனில் பயன்படுத்த முடியுமா?",a:"ஆம்! முழுவதும் மொபைல் உகந்தது. <strong>topgoviya.lk</strong> எந்த மொபைல் உலாவியிலும் திறக்கவும் — பயன்பாடு தேவையில்லை. Android மற்றும் iOS அனைத்து சாதனங்களிலும்."},
     {q:"சிங்களம் மற்றும் தமிழில் கிடைக்கிறதா?",a:"ஆம்! முழு தளமும் <strong>සිංහල</strong>, <strong>தமிழ்</strong>, <strong>English</strong> மூன்று மொழிகளில். மேல் வலது மூலையில் உள்ள மொழி பொத்தான்களைப் பயன்படுத்தவும்."},
   ]
 };
 
+/* {{Item|Item}} in an answer = retail prices of the latest report, never typed by hand */
+function faqFill(a,l){
+  return a.replace(/\{\{(.+?)\}\}/g,(_,s)=>{
+    const li=DB.dates.length-1, out=[];
+    s.split("|").forEach(n=>{
+      const d=DB.commodities.find(c=>c.name===n), v=d&&d.series[li];
+      if(v==null)return;                       /* not in this report: leave it out */
+      const nm=(NAMES[n]&&NAMES[n][l])||n, mk=(MARKETS[d.primaryMarket]&&MARKETS[d.primaryMarket][l])||d.primaryMarket;
+      out.push("<strong>"+nm+"</strong> "+(l==="si"?"රු. ":l==="ta"?"ரூ. ":"Rs. ")+fmt(v)+" ("+mk+")");
+    });
+    if(!out.length)return "";
+    const t=new Date(DB.dates[li]+"T00:00:00"), m=(MONTHS[l]||MONTHS.en)[t.getMonth()], dd=t.getDate(), y=t.getFullYear();
+    const head=l==="si"?y+" "+m+" "+dd+" වාර්තාවේ සිල්ලර මිල, කිලෝවකට: ":l==="ta"?dd+" "+m+" "+y+" அறிக்கையின் சில்லறை விலை, கிலோவுக்கு: ":"Retail prices per kg in the "+dd+" "+m+" "+y+" report: ";
+    return head+out.join(", ")+".<br>";
+  });
+}
 function renderFAQ(l){
   const qs=FAQ[l]||FAQ.en;
   const title={si:"නිතර අසන ප්‍රශ්න",en:"Frequently Asked Questions",ta:"அடிக்கடி கேட்கப்படும் கேள்விகள்"};
@@ -1002,7 +1018,7 @@ function renderFAQ(l){
       <summary style="padding:14px 18px;cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center">
         ${q} &nbsp;<span style="color:var(--petrol);font-size:18px;flex-shrink:0">+</span>
       </summary>
-      <div style="padding:0 18px 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.6;border-top:1px solid var(--line);margin-top:0">${a}</div>
+      <div style="padding:0 18px 14px;font-size:13.5px;color:var(--ink-soft);line-height:1.6;border-top:1px solid var(--line);margin-top:0">${faqFill(a,l)}</div>
     </details>`).join("");
 }
 
