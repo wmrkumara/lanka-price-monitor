@@ -941,6 +941,8 @@ def market_page(market, hm, harti, cats, cbsl):
                          f'Central Bank of Sri Lanka daily price report, Peliyagoda fish market.</p>'
                          f'<div class="scroll"><table><thead><tr><th>මාළු / Fish</th><th class="n">තොග<br>Wholesale</th></tr></thead>'
                          f'<tbody>{trs}</tbody></table></div>')
+        if os.path.exists(os.path.join(OUT_DIR, "peliyagoda-fish.html")):
+            parts.append('<a class="cta" style="margin:14px 0 0" href="peliyagoda-fish.html">🐟 පෑලියගොඩ මාලු මිල සම්පූර්ණ ලැයිස්තුව / Full fish price list →</a>')
         if pettah:
             trs = "".join(f'<tr><td>{nm(c)}</td><td class="n w">{money(w) if w is not None else "—"}</td>'
                           f'<td class="n">{money(r) if r is not None else "—"}</td></tr>' for c, w, r in pettah)
@@ -1119,6 +1121,15 @@ def main():
     hm = update_history(harti)
     os.makedirs(OUT_DIR, exist_ok=True)
     summary, made = {}, []
+    # Peliyagoda fish page (first, so the Peliyagoda page can link to it).
+    # If it can't be made, the last good page is kept.
+    try:
+        import build_fish_page
+        build_fish_page.make()
+    except Exception as ex:
+        print(f"WARN: fish page not rebuilt ({ex})")
+    if os.path.exists(os.path.join(OUT_DIR, "peliyagoda-fish.html")):
+        made.append("peliyagoda-fish")
     for m in MKT:
         page, last, n = market_page(m, hm, harti, cats, cbsl)
         summary[m] = (last, n)
