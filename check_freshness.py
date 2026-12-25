@@ -78,7 +78,7 @@ def check(today, fake=None, pages=True):
         rows.append((name, last, f"OLD: {n} {unit}"))
         if name == "HARTI wholesale": harti_old = True
         if name.startswith("HARTI wholesale: ") and harti_old: continue
-        if started_today or today.weekday() == 0:
+        if started_today or today.weekday() == 0 or name in fake:      # a test always reports
             now.append(f"{name}: last report {last}, {n} {unit}. {todo}")
     for page, name in PAGES if pages else []:
         if name not in newest or name in fake: continue
