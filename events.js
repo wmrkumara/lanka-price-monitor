@@ -279,7 +279,8 @@
 /* ===== WhatsApp Channel strip under the header, on every page (25 Dec 2026) =====
    GA: follow_click (platform: whatsapp_channel_strip). */
 (function () {
-  if (/studio|recorder/i.test(location.pathname) || document.getElementById("tg-channel")) return;
+  if (/studio|recorder/i.test(location.pathname)) return;
+  var ready = document.getElementById("tg-channel");   // the home page already has the strip, so it does not jump
   var URL_ = "https://whatsapp.com/channel/0029VbDbCAd8feworfjnbB2K";
   var T = {
     si: "📲 දඹුල්ල මිල WhatsApp එකට — Channel එකට එන්න",
@@ -287,12 +288,13 @@
     en: "📲 Dambulla prices on WhatsApp — Follow our Channel"
   };
   function text() { return T[(document.documentElement.lang || "si").slice(0, 2)] || T.si; }
-  var a = document.createElement("a");
+  var a = ready || document.createElement("a");
   a.id = "tg-channel"; a.href = URL_; a.target = "_blank"; a.rel = "noopener"; a.textContent = text();
   a.style.cssText = "display:block;max-width:900px;margin:10px auto;padding:11px 14px;box-sizing:border-box;width:calc(100% - 20px);" +
     "background:#0b7a3b;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-align:center;text-decoration:none;border-radius:10px";
   a.addEventListener("click", function () { if (window.tgEvent) window.tgEvent("follow_click", { platform: "whatsapp_channel_strip" }); });
   var h = document.querySelector("header");
-  if (h) h.parentNode.insertBefore(a, h.nextSibling); else document.body.insertBefore(a, document.body.firstChild);
+  if (ready) { /* already in its place */ }
+  else if (h) h.parentNode.insertBefore(a, h.nextSibling); else document.body.insertBefore(a, document.body.firstChild);
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".lang button")) setTimeout(function () { a.textContent = text(); }, 50); });
 })();
