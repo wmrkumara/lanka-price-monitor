@@ -239,7 +239,7 @@ footer a{color:var(--petrol);font-weight:600}
 /* ══ SPICE PRICE TICKER (DEA weekly) ══ */
 .spice-ticker{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px;
   background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.12);border-radius:10px;
-  padding:6px 8px 6px 10px;min-width:0}
+  padding:6px 8px 6px 10px;min-width:0;min-height:56px} /* min-height keeps the space, so the page does not jump */
 .spice-ticker[hidden]{display:none}
 .stk-date{flex-shrink:0;font-size:10.5px;line-height:1.3;color:#9fd4c8;font-weight:700;max-width:150px}
 .stk-date b{display:block;color:#ffd98a;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
@@ -265,7 +265,7 @@ footer a{color:var(--petrol);font-weight:600}
 .stk-pause:hover{background:rgba(255,255,255,.18)}
 .stk-pause:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
 @media(max-width:600px){
-  .spice-ticker{padding:5px 6px 5px 8px;gap:8px}
+  .spice-ticker{padding:5px 6px 5px 8px;gap:8px;min-height:40px}
   .stk-date{font-size:9.5px;max-width:92px}
   .stk-date b{font-size:10px}
   .stk-h{display:none}
@@ -280,8 +280,8 @@ footer a{color:var(--petrol);font-weight:600}
 .stk-strip[hidden]{display:none}
 .stk-strip{background:linear-gradient(135deg,#0e4f4a,#0a3a36);padding:8px 14px;border-bottom:2px solid #a9802a}
 </style>
-<div class="stk-strip" hidden>
-<div class="spice-ticker" id="sb-ticker" role="region" aria-label="DEA spice farm gate prices" hidden>
+<div class="stk-strip">
+<div class="spice-ticker" id="sb-ticker" role="region" aria-label="DEA spice farm gate prices">
   <div class="stk-date" id="stk-date"></div>
   <div class="stk-view"><div class="stk-track" id="stk-track"></div></div>
   <button type="button" class="stk-pause" id="stk-pause" aria-pressed="false" aria-label="Pause">⏸</button>
@@ -332,8 +332,8 @@ footer a{color:var(--petrol);font-weight:600}
     var p=box.classList.toggle('paused');btn.textContent=p?'▶':'⏸';btn.setAttribute('aria-pressed',p?'true':'false');render();});
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   fetch('/dea_ticker_data.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})
-    .then(function(j){if(!j||!j.items||!j.items.length)return;DATA=j;box.hidden=false;if(box.parentNode)box.parentNode.hidden=false;render();})
-    .catch(function(){/* keep ticker hidden; rest of page unaffected */});
+    .then(function(j){if(!j||!j.items||!j.items.length)throw 0;DATA=j;box.hidden=false;if(box.parentNode)box.parentNode.hidden=false;render();})
+    .catch(function(){if(!DATA&&box.parentNode)box.parentNode.hidden=true;/* no prices: hide the bar */});
 })();
 </script>
 <div class="wrap">
@@ -355,7 +355,8 @@ footer a{color:var(--petrol);font-weight:600}
     <a class="pill" id="pdfDl" href="share/dambulla-price-list.pdf?v=2026-12-23" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;font-weight:600" title="දඹුල්ල මිල ලැයිස්තුව PDF / Dambulla price list PDF">📄 PDF</a>
   </div>
 </header>
-  <!-- Dinapala Avurudu sponsored banner (delete this line to remove) --><div style="text-align:center;margin:14px auto;max-width:728px"><a href="https://dinapalagroup.lk/product-category/avurudu-deals/?sld=4091" target="_blank" rel="noopener sponsored"><img src="https://dinapalagroup.lk/wp-content/uploads/2025/04/Awrudu-Post.png" alt="Dinapala Group Avurudu Deals" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a><div style="font-size:11px;color:#888;margin-top:4px">Sponsored</div></div>
+<a id="tg-channel" href="https://whatsapp.com/channel/0029VbDbCAd8feworfjnbB2K" target="_blank" rel="noopener" style="display:block;max-width:900px;margin:10px auto;padding:11px 14px;box-sizing:border-box;width:calc(100% - 20px);background:#0b7a3b;color:#fff;font-weight:700;font-size:14.5px;line-height:1.5;text-align:center;text-decoration:none;border-radius:10px">📲 දඹුල්ල මිල WhatsApp එකට — Channel එකට එන්න</a>
+  <!-- Dinapala Avurudu sponsored banner (delete this line to remove) --><div style="text-align:center;margin:14px auto;max-width:728px"><a href="https://dinapalagroup.lk/product-category/avurudu-deals/?sld=4091" target="_blank" rel="noopener sponsored"><img src="https://dinapalagroup.lk/wp-content/uploads/2025/04/Awrudu-Post.png" alt="Dinapala Group Avurudu Deals" width="800" height="800" loading="lazy" style="width:100%;height:auto;border-radius:8px"></a><div style="font-size:11px;color:#888;margin-top:4px">Sponsored</div></div>
 <!-- Price Chatbot promo banner (remove this block, or its <style>, to take it off the home page) -->
 <style>
 .tgb{margin:14px 0 4px;background:var(--card);border:1px solid var(--line2);border-left:5px solid var(--petrol);border-radius:14px;padding:14px 16px}
@@ -420,7 +421,7 @@ html[lang="ta"] .om-ta,html[lang="en"] .om-en{display:inline}
 <section class="omk" aria-label="Other market prices">
   <h2>🏪 <span class="om-si">වෙනත් වෙළඳපොළ මිල</span><span class="om-ta">பிற சந்தை விலைகள்</span><span class="om-en">Other market prices</span></h2>
   <p class="oms"><span class="om-si">පෑලියගොඩ, මීගොඩ, මහනුවර ඇතුළු තොග වෙළඳපොළ — HARTI දත්ත</span><span class="om-ta">பெலியகொட, மீகொட, கண்டி உட்பட மொத்த சந்தைகள் — HARTI தரவு</span><span class="om-en">Wholesale markets incl. Peliyagoda, Meegoda, Kandy — HARTI data</span></p>
-  <div class="om-list"><a class="om-chip hot" href="market/peliyagoda.html"><span class="om-si">පෑලියගොඩ</span><span class="om-ta">பெலியகொட</span><span class="om-en">Peliyagoda</span></a><a class="om-chip" href="market/keppetipola.html"><span class="om-si">කැප්පෙටිපොල</span><span class="om-ta">கப்பெட்டிபொல</span><span class="om-en">Keppetipola</span></a><a class="om-chip" href="market/meegoda.html"><span class="om-si">මීගොඩ</span><span class="om-ta">மீகொட</span><span class="om-en">Meegoda</span></a><a class="om-chip" href="market/kandy.html"><span class="om-si">මහනුවර</span><span class="om-ta">கண்டி</span><span class="om-en">Kandy</span></a><a class="om-chip" href="market/thambuththegama.html"><span class="om-si">තඹුත්තේගම</span><span class="om-ta">தம்புத்தேகம</span><span class="om-en">Thambuththegama</span></a><a class="om-chip" href="market/nuwara-eliya.html"><span class="om-si">නුවරඑළිය</span><span class="om-ta">நுவரெலியா</span><span class="om-en">Nuwara Eliya</span></a><a class="om-chip" href="market/bandarawela.html"><span class="om-si">බණ්ඩාරවෙල</span><span class="om-ta">பண்டாரவளை</span><span class="om-en">Bandarawela</span></a><a class="om-chip" href="market/veyangoda.html"><span class="om-si">වේයන්ගොඩ</span><span class="om-ta">வேயங்கொடை</span><span class="om-en">Veyangoda</span></a><a class="om-chip" href="market/norochchole.html"><span class="om-si">නොරොච්චෝල</span><span class="om-ta">நொரோச்சோலை</span><span class="om-en">Norochchole</span></a><a class="om-chip all" href="wholesale.html">📦 <span class="om-si">සියලු තොග මිල</span><span class="om-ta">அனைத்து மொத்த விலை</span><span class="om-en">All wholesale prices</span></a></div>
+  <div class="om-list"><a class="om-chip hot" href="market/peliyagoda.html"><span class="om-si">පෑලියගොඩ</span><span class="om-ta">பெலியகொட</span><span class="om-en">Peliyagoda</span></a><a class="om-chip" href="market/peliyagoda-fish.html">🐟 <span class="om-si">මාලු මිල</span><span class="om-ta">மீன் விலை</span><span class="om-en">Fish prices</span></a><a class="om-chip" href="market/keppetipola.html"><span class="om-si">කැප්පෙටිපොල</span><span class="om-ta">கப்பெட்டிபொல</span><span class="om-en">Keppetipola</span></a><a class="om-chip" href="market/meegoda.html"><span class="om-si">මීගොඩ</span><span class="om-ta">மீகொட</span><span class="om-en">Meegoda</span></a><a class="om-chip" href="market/kandy.html"><span class="om-si">මහනුවර</span><span class="om-ta">கண்டி</span><span class="om-en">Kandy</span></a><a class="om-chip" href="market/thambuththegama.html"><span class="om-si">තඹුත්තේගම</span><span class="om-ta">தம்புத்தேகம</span><span class="om-en">Thambuththegama</span></a><a class="om-chip" href="market/nuwara-eliya.html"><span class="om-si">නුවරඑළිය</span><span class="om-ta">நுவரெலியா</span><span class="om-en">Nuwara Eliya</span></a><a class="om-chip" href="market/bandarawela.html"><span class="om-si">බණ්ඩාරවෙල</span><span class="om-ta">பண்டாரவளை</span><span class="om-en">Bandarawela</span></a><a class="om-chip" href="market/veyangoda.html"><span class="om-si">වේයන්ගොඩ</span><span class="om-ta">வேயங்கொடை</span><span class="om-en">Veyangoda</span></a><a class="om-chip" href="market/norochchole.html"><span class="om-si">නොරොච්චෝල</span><span class="om-ta">நொரோச்சோலை</span><span class="om-en">Norochchole</span></a><a class="om-chip all" href="wholesale.html">📦 <span class="om-si">සියලු තොග මිල</span><span class="om-ta">அனைத்து மொத்த விலை</span><span class="om-en">All wholesale prices</span></a></div>
 </section><!--/OTHER-MARKETS-->
 <!--KP-PROMO--><style>
 .kpHome{display:block;text-decoration:none;text-align:center;margin:22px 0 4px;padding:16px 18px 14px;border-radius:16px;background:linear-gradient(135deg,#c9992e,#a9802a);color:#fff;border:1px solid #a9802a;animation:kpGlow 2.6s ease-in-out infinite;box-sizing:border-box}
