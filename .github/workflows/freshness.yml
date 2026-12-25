@@ -1,0 +1,30 @@
+# Warns by email when a price list or page gets too old. It only reads files.
+# To switch it off: Actions > Freshness check > ... > Disable workflow.
+name: Freshness check
+
+on:
+  schedule:
+    - cron: "45 4 * * *"    # 10:15 AM Sri Lanka, after the night and morning robots
+  workflow_dispatch:
+    inputs:
+      fake:
+        description: 'Test email. Example: Central Bank prices=2026-12-01'
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Are all prices fresh?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Check the dates
+        env:
+          FAKE: ${{ github.event.inputs.fake }}
+        run: python3 check_freshness.py --fake "$FAKE"
