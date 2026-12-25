@@ -1,9 +1,9 @@
 {
  "source": "Rubber Research Institute of Sri Lanka (RRISL) - Colombo rubber auction prices",
- "source_url": "https://www.rrisl.gov.lk/price_e.php?last=3",
+ "source_url": "https://www.rrisl.gov.lk/rubber-prices",
  "unit": "Rs./kg",
  "format": "prices[grade] = [low, high, average]; high may be 'Flat' (all lots same price) or 'Nom' (nominal, one price); null = Unq (not sold / unquoted)",
- "updated": "2026-10-20",
+ "updated": "2026-12-25",
  "grades": [
   {
    "code": "LC1X",
@@ -2462,6 +2462,573 @@
    "lots": {
     "crepe_sccr_skim": 111,
     "rss": 1
+   }
+  },
+  {
+   "date": "2026-10-13",
+   "prices": {
+    "LC1X": [
+     1175,
+     "Nom",
+     1175
+    ],
+    "LC1": [
+     1175,
+     1180,
+     1177
+    ],
+    "LC2": [
+     1100,
+     1140,
+     1125
+    ],
+    "LC3": [
+     1060,
+     1075,
+     1070
+    ],
+    "LC4": [
+     1040,
+     1065,
+     1060
+    ],
+    "SC1X": null,
+    "SC2X": null,
+    "SC3X": [
+     930,
+     943,
+     938
+    ],
+    "SC4X": [
+     927,
+     930,
+     928
+    ],
+    "FB": [
+     930,
+     "Nom",
+     930
+    ],
+    "SKIM": null,
+    "RSS1": [
+     1000,
+     1005,
+     1003
+    ],
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 45950,
+    "sccr": 10375,
+    "skim": 7500,
+    "rss": 1594
+   },
+   "lots": {
+    "crepe_sccr_skim": 142,
+    "rss": 6
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "prices": {
+    "LC1X": null,
+    "LC1": null,
+    "LC2": [
+     1090,
+     1120,
+     1095
+    ],
+    "LC3": [
+     1060,
+     1075,
+     1065
+    ],
+    "LC4": [
+     1035,
+     1065,
+     1055
+    ],
+    "SC1X": [
+     1000,
+     "Flat",
+     1000
+    ],
+    "SC2X": [
+     954,
+     "Nom",
+     954
+    ],
+    "SC3X": [
+     930,
+     938,
+     935
+    ],
+    "SC4X": [
+     925,
+     930,
+     928
+    ],
+    "FB": null,
+    "SKIM": null,
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 49225,
+    "sccr": 6075,
+    "skim": 9425,
+    "rss": 0
+   },
+   "lots": {
+    "crepe_sccr_skim": 116,
+    "rss": 0
+   }
+  },
+  {
+   "date": "2026-10-27",
+   "prices": {
+    "LC1X": [
+     1200,
+     "Flat",
+     1200
+    ],
+    "LC1": [
+     1185,
+     1200,
+     1195
+    ],
+    "LC2": [
+     1085,
+     1095,
+     1090
+    ],
+    "LC3": [
+     1065,
+     1075,
+     1070
+    ],
+    "LC4": [
+     1050,
+     1075,
+     1068
+    ],
+    "SC1X": [
+     990,
+     1000,
+     995
+    ],
+    "SC2X": null,
+    "SC3X": [
+     950,
+     958.3,
+     954.5
+    ],
+    "SC4X": [
+     949,
+     954,
+     952
+    ],
+    "FB": null,
+    "SKIM": [
+     944,
+     957,
+     952
+    ],
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 81250,
+    "sccr": 10300,
+    "skim": 17650,
+    "rss": 0
+   },
+   "lots": {
+    "crepe_sccr_skim": 211,
+    "rss": 0
+   }
+  },
+  {
+   "date": "2026-11-03",
+   "prices": {
+    "LC1X": null,
+    "LC1": [
+     1200,
+     1225,
+     1215
+    ],
+    "LC2": [
+     1100,
+     1125,
+     1115
+    ],
+    "LC3": [
+     1060,
+     1085,
+     1070
+    ],
+    "LC4": [
+     1060,
+     1080,
+     1068
+    ],
+    "SC1X": [
+     975,
+     1000,
+     985
+    ],
+    "SC2X": [
+     975,
+     "Flat",
+     975
+    ],
+    "SC3X": [
+     976,
+     "Nom",
+     976
+    ],
+    "SC4X": [
+     960,
+     970,
+     965
+    ],
+    "FB": null,
+    "SKIM": null,
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 45650,
+    "sccr": 5575,
+    "skim": 21100,
+    "rss": 822
+   },
+   "lots": {
+    "crepe_sccr_skim": 135,
+    "rss": 3
+   }
+  },
+  {
+   "date": "2026-11-10",
+   "prices": {
+    "LC1X": null,
+    "LC1": null,
+    "LC2": null,
+    "LC3": [
+     1060,
+     1080,
+     1070
+    ],
+    "LC4": [
+     1040,
+     1060,
+     1055
+    ],
+    "SC1X": [
+     975,
+     "Nom",
+     975
+    ],
+    "SC2X": null,
+    "SC3X": null,
+    "SC4X": null,
+    "FB": null,
+    "SKIM": [
+     950,
+     951,
+     950.5
+    ],
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 34025,
+    "sccr": 2825,
+    "skim": 6825,
+    "rss": 800
+   },
+   "lots": {
+    "crepe_sccr_skim": 88,
+    "rss": 4
+   }
+  },
+  {
+   "date": "2026-11-25",
+   "prices": {
+    "LC1X": [
+     1150,
+     "Nom",
+     1150
+    ],
+    "LC1": [
+     1140,
+     1150,
+     1145
+    ],
+    "LC2": [
+     1075,
+     1100,
+     1085
+    ],
+    "LC3": [
+     1020,
+     1030,
+     1025
+    ],
+    "LC4": [
+     990,
+     1010,
+     1000
+    ],
+    "SC1X": [
+     975,
+     991,
+     980
+    ],
+    "SC2X": null,
+    "SC3X": [
+     920,
+     925,
+     923
+    ],
+    "SC4X": [
+     910,
+     920,
+     915
+    ],
+    "FB": null,
+    "SKIM": [
+     925,
+     "Nom",
+     925
+    ],
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 68350,
+    "sccr": 11550,
+    "skim": 17700,
+    "rss": 0
+   },
+   "lots": {
+    "crepe_sccr_skim": 200,
+    "rss": 0
+   }
+  },
+  {
+   "date": "2026-12-01",
+   "prices": {
+    "LC1X": null,
+    "LC1": [
+     1125,
+     1150,
+     1140
+    ],
+    "LC2": [
+     1050,
+     "Nom",
+     1050
+    ],
+    "LC3": [
+     980,
+     1010,
+     990
+    ],
+    "LC4": [
+     960,
+     980,
+     970
+    ],
+    "SC1X": [
+     960,
+     "Flat",
+     960
+    ],
+    "SC2X": null,
+    "SC3X": [
+     910,
+     "Flat",
+     910
+    ],
+    "SC4X": [
+     910,
+     "Nom",
+     910
+    ],
+    "FB": null,
+    "SKIM": null,
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 44795,
+    "sccr": 6225,
+    "skim": 0,
+    "rss": 0
+   },
+   "lots": {
+    "crepe_sccr_skim": 125,
+    "rss": 0
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "prices": {
+    "LC1X": [
+     1125,
+     "Nom",
+     1125
+    ],
+    "LC1": [
+     1100,
+     1125,
+     1115
+    ],
+    "LC2": [
+     950,
+     1000,
+     970
+    ],
+    "LC3": [
+     930,
+     945,
+     940
+    ],
+    "LC4": [
+     925,
+     970,
+     935
+    ],
+    "SC1X": null,
+    "SC2X": [
+     900,
+     "Nom",
+     900
+    ],
+    "SC3X": [
+     870,
+     880,
+     875
+    ],
+    "SC4X": [
+     870,
+     "Flat",
+     870
+    ],
+    "FB": null,
+    "SKIM": [
+     870,
+     875,
+     873
+    ],
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 71025,
+    "sccr": 10900,
+    "skim": 11500,
+    "rss": 1896
+   },
+   "lots": {
+    "crepe_sccr_skim": 167,
+    "rss": 3
+   }
+  },
+  {
+   "date": "2026-12-15",
+   "prices": {
+    "LC1X": [
+     1125,
+     "Flat",
+     1125
+    ],
+    "LC1": [
+     1115,
+     1125,
+     1120
+    ],
+    "LC2": [
+     950,
+     975,
+     960
+    ],
+    "LC3": [
+     925,
+     935,
+     930
+    ],
+    "LC4": [
+     900,
+     930,
+     925
+    ],
+    "SC1X": [
+     880,
+     "Flat",
+     880
+    ],
+    "SC2X": [
+     870,
+     "Nom",
+     870
+    ],
+    "SC3X": [
+     870,
+     "Flat",
+     870
+    ],
+    "SC4X": [
+     850,
+     "Flat",
+     850
+    ],
+    "FB": null,
+    "SKIM": [
+     860,
+     875,
+     870
+    ],
+    "RSS1": null,
+    "RSS2": null,
+    "RSS3": null,
+    "RSS4": null,
+    "RSS5": null
+   },
+   "kg": {
+    "crepe": 73800,
+    "sccr": 2325,
+    "skim": 9250,
+    "rss": 125
+   },
+   "lots": {
+    "crepe_sccr_skim": 145,
+    "rss": 2
    }
   }
  ]
