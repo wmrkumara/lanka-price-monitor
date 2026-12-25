@@ -454,6 +454,9 @@ def wholesale_latest(c, latest_idx):
         return None
     price = v[-1][1]
     wm = c.get("wholesaleMarkets") or {}
+    own = c.get("wholesaleMarket")            # the market this price history belongs to
+    if wm.get(own) == price:
+        return price, own, v
     mkt = c["primaryMarket"] if wm.get(c["primaryMarket"]) == price else next((k for k, x in wm.items() if x == price), c["primaryMarket"])
     return price, mkt, v
 

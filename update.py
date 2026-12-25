@@ -19,8 +19,11 @@ PRIMARY = {"Vegetables": "Dambulla", "Other": "Dambulla", "Fruits": "Dambulla",
            "Rice": "Dambulla", "Fish": "Negombo"}
 
 WHOLESALE_PRIMARY = {"Vegetables": "Dambulla", "Other": "Dambulla", "Fruits": "Dambulla",
-                     "Rice": "Dambulla", "Fish": "Negombo"}
+                     "Rice": "Marandagahamula", "Fish": "Negombo"}
 
+# Column names in the CBSL table (checked on reports from Jan 2023 to Dec 2026):
+#   Rice: the 2nd wholesale column is Marandagahamula (its own small heading), not Dambulla.
+#   Fish: the last retail column is Narahenpita (the name is only at the top of the table).
 PDF_BASE = "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/statistics/pricerpt/"
 BROWSER_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -173,7 +176,7 @@ def extract_prices(cat, v, name=""):
                 out["retail"] = {"Narahenpita": v[1]}
         elif cat == "Rice":
             if len(v) >= 8:
-                out["wholesale"] = {"Pettah": v[1], "Dambulla": v[3]}
+                out["wholesale"] = {"Pettah": v[1], "Marandagahamula": v[3]}
                 out["retail"]    = {"Pettah": v[5], "Dambulla": v[7]}
                 if len(v) >= 10:
                     out["retail"]["Narahenpita"] = v[9]
@@ -182,7 +185,7 @@ def extract_prices(cat, v, name=""):
         elif cat == "Fish":
             if len(v) >= 8:
                 out["wholesale"] = {"Peliyagoda": v[1], "Negombo": v[3]}
-                out["retail"]    = {"Negombo": v[5], "Marandagahamula": v[7]}
+                out["retail"]    = {"Negombo": v[5], "Narahenpita": v[7]}
             elif len(v) >= 6:
                 out["wholesale"] = {"Peliyagoda": v[1], "Negombo": v[3]}
                 out["retail"]    = {"Negombo": v[5]}

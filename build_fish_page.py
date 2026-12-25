@@ -37,7 +37,7 @@ def read_reports(pdf_dir="pdfs", n=REPORTS):
                if r["category"] == "Fish" or k in FISH_IN_OTHER}
         # The report's last retail column is Narahenpita (its name is only at the top of the table).
         for k, p in day.items():
-            if "Marandagahamula" in p["retail"]:
+            if "Marandagahamula" in p["retail"]:      # (older copy of update.py)
                 p["retail"]["Narahenpita"] = p["retail"].pop("Marandagahamula")
         if day:
             out[date_from(f)] = day
