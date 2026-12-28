@@ -603,6 +603,29 @@ if(document.readyState==="complete")go();else window.addEventListener("load",go)
     <li><a href="privacy.html">🔒 රහස්‍යතා ප්‍රතිපත්තිය | Privacy Policy</a></li>
   </ul>
 </section>
+<!--MEDIA-CARD: Business Advisor podcast (remove this block to take it off the page)--><style>
+.mdHome{display:grid;grid-template-columns:minmax(0,300px) 1fr;margin:26px 0 4px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;box-sizing:border-box}
+.mdHome .md-pic{position:relative;display:block;aspect-ratio:16/9}
+.mdHome img{display:block;width:100%;height:100%;object-fit:cover}
+.mdHome .md-play{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#ffd98a;color:#0a3a36;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px rgba(0,0,0,.4)}
+.mdHome .md-play svg{width:22px;height:22px;margin-left:3px}
+.mdHome .md-txt{display:block;padding:14px 18px;align-self:center;line-height:1.5}
+.mdHome .md-txt b{display:block;font-size:17px}
+.mdHome .md-txt i{display:block;font-style:normal;font-size:14px;margin:4px 0 8px}
+.mdHome .md-txt u{color:var(--petrol);font-weight:700;font-size:15px}
+.mdHome .md-ta,.mdHome .md-en{display:none}html[lang="ta"] .mdHome .md-si,html[lang="en"] .mdHome .md-si{display:none}html[lang="ta"] .mdHome .md-ta,html[lang="en"] .mdHome .md-en{display:block}
+.mdHome:hover{border-color:var(--petrol)}.mdHome:focus-visible{outline:3px solid #a9802a;outline-offset:2px}
+@media(max-width:560px){.mdHome{grid-template-columns:1fr}}
+</style>
+<a class="mdHome" href="/media.html" onclick="this.href='/media.html?lang='+(document.documentElement.lang||'si');try{gtag('event','media_link_click',{place:'home'})}catch(e){}">
+  <span class="md-pic"><img src="/media-photos/business-advisor-card.webp" width="640" height="360" loading="lazy" decoding="async" alt="රත්න කුමාර, Founder at TopGoviya.lk — Business Advisor podcast"><span class="md-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></span></span>
+  <span class="md-txt">
+    <span class="md-si"><b>Business Advisor podcast එකේ අපි</b><i>TopGoviya.lk නිර්මාණය කළ හැටි සහ එය ප්‍රයෝජනවත් වන්නේ කාටද?</i><u>වීඩියෝව නරඹන්න →</u></span>
+    <span class="md-ta"><b>Business Advisor podcast இல் நாங்கள்</b><i>TopGoviya.lk எப்படி உருவாக்கப்பட்டது, யாருக்குப் பயன்படும்? (சிங்களம்)</i><u>வீடியோவைப் பாருங்கள் →</u></span>
+    <span class="md-en"><b>On the Business Advisor podcast</b><i>How TopGoviya.lk was created and who it is useful for (in Sinhala)</i><u>Watch the video →</u></span>
+  </span>
+</a>
+<!--/MEDIA-CARD-->
 <footer>
   <p id="tFoot1"></p>
   <p id="tFoot2"></p>
