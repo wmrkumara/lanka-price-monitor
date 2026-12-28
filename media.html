@@ -62,8 +62,9 @@
   .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .cover .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 2px 14px rgba(0,0,0,.45)}
   .cover:hover .play{background:#fff}
-  .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:56px 14px 14px;
-       background:linear-gradient(to top,rgba(6,28,26,.94) 0%,rgba(6,28,26,.82) 55%,rgba(6,28,26,0) 100%)}
+  /* the picture already shows the name banner (right side), so only a small label sits bottom-left */
+  .cap{position:absolute;left:14px;bottom:14px;max-width:42%;padding:5px 11px;border-radius:10px;background:rgba(6,28,26,.88);text-align:left;line-height:1.35}
+  .cap b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .cover:focus-visible{outline-offset:-5px}
   .play{width:68px;height:68px;border-radius:50%;background:#ffd98a;color:#0a3a36;display:flex;align-items:center;justify-content:center;flex:none}
   .play svg{width:30px;height:30px;margin-left:4px}
@@ -73,8 +74,8 @@
     .play{width:54px;height:54px}
     .play svg{width:24px;height:24px}
     .cover .play{top:40%}
-    .cap{padding:34px 10px 9px;gap:0}
-    .cover small{font-size:13px}
+    .cap{left:8px;bottom:8px;padding:3px 8px;line-height:1.25}
+    .cover small{font-size:12.5px}
   }
   .info{padding:16px 18px 18px}
   .info h3{margin:0 0 4px;font-size:18px;line-height:1.45}
@@ -118,10 +119,10 @@
 <article class="card">
   <div class="player" id="player">
     <button type="button" class="cover" id="cover">
-      <img id="coverImg" src="/media-photos/business-advisor-cover.webp" width="1280" height="720" decoding="async" alt="Business Advisor podcast එකේදී TopGoviya.lk ගැන කතා කරන දෙදෙනෙක්">
+      <img id="coverImg" src="/media-photos/business-advisor-cover-2.webp" width="1280" height="720" decoding="async" alt="Business Advisor podcast එකේදී TopGoviya.lk නිර්මාතෘ රත්න කුමාර">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.5v17l14-8.5z"/></svg></span>
       <span class="cap"><b data-t="cover">රත්න කුමාර · TopGoviya.lk</b>
-      <small data-t="coverS">Business Advisor · විනාඩි 20ක් පමණ</small></span>
+      <small data-t="coverS">විනාඩි 20ක් පමණ</small></span>
     </button>
   </div>
   <div class="info">
@@ -162,17 +163,17 @@ var PHOTOS = [
 
 var T = {
  si: { title:"මාධ්‍ය | TopGoviya.lk in the Media — Business Advisor Podcast", h1:"මාධ්‍යයේ TopGoviya.lk", lead:"TopGoviya.lk ගැන කතා කළ podcast සහ වීඩියෝ මෙතැනින් නරඹන්න.",
-   vH:"Business Advisor podcast එකේ අපි", cover:"රත්න කුමාර · TopGoviya.lk", coverS:"Business Advisor · විනාඩි 20ක් පමණ", coverAlt:"Business Advisor podcast එකේදී TopGoviya.lk ගැන කතා කරන දෙදෙනෙක්", date:"2026 අගෝස්තු 14",
+   vH:"Business Advisor podcast එකේ අපි", cover:"රත්න කුමාර · TopGoviya.lk", coverS:"විනාඩි 20ක් පමණ", coverAlt:"Business Advisor podcast එකේදී TopGoviya.lk නිර්මාතෘ රත්න කුමාර", date:"2026 අගෝස්තු 14",
    desc:"මෙම වැඩසටහනේ TopGoviya.lk නිර්මාණය කළ හැටි සහ එය ප්‍රයෝජනවත් වන්නේ කාටද යන්න ගැන කතා කරනවා. වීඩියෝව කෙළින්ම ඒ කොටසින් පටන් ගන්නවා.",
    j1:"TopGoviya.lk හැඳින්වීම", j2:"පාවිච්චි කරන්න ඕනේ කවුද?", yt:"YouTube එකේ නරඹන්න →", pH:"ඡායාරූප",
    cH:"මාධ්‍ය සහ සහයෝගිතා", cP:"ඔබේ වැඩසටහනට, ලිපියකට හෝ වීඩියෝවකට TopGoviya.lk ගැන කතා කරන්න කැමතිද? අපට පණිවිඩයක් එවන්න.", cB:"අප අමතන්න" },
  ta: { title:"ஊடகங்களில் TopGoviya.lk", h1:"ஊடகங்களில் TopGoviya.lk", lead:"TopGoviya.lk பற்றிப் பேசிய podcast மற்றும் வீடியோக்களை இங்கே பாருங்கள்.",
-   vH:"Business Advisor podcast இல் நாங்கள்", cover:"ரத்ன குமார · TopGoviya.lk", coverS:"Business Advisor · சுமார் 20 நிமிடங்கள் · சிங்களம்", coverAlt:"Business Advisor podcast இல் TopGoviya.lk பற்றிப் பேசும் இருவர்", date:"14 ஆகஸ்ட் 2026",
+   vH:"Business Advisor podcast இல் நாங்கள்", cover:"ரத்ன குமார · TopGoviya.lk", coverS:"20 நிமி. · சிங்களம்", coverAlt:"Business Advisor podcast இல் TopGoviya.lk நிறுவனர் ரத்ன குமார", date:"14 ஆகஸ்ட் 2026",
    desc:"TopGoviya.lk எப்படி உருவாக்கப்பட்டது, யாருக்குப் பயன்படும் என்பது பற்றி இந்த நிகழ்ச்சியில் பேசப்படுகிறது. வீடியோ நேரடியாக அந்தப் பகுதியிலிருந்து தொடங்கும்.",
    j1:"TopGoviya.lk அறிமுகம்", j2:"யார் பயன்படுத்த வேண்டும்?", yt:"YouTube இல் பார்க்க →", pH:"புகைப்படங்கள்",
    cH:"ஊடகம் மற்றும் கூட்டாண்மை", cP:"உங்கள் நிகழ்ச்சி, கட்டுரை அல்லது வீடியோவில் TopGoviya.lk பற்றிப் பேச விரும்புகிறீர்களா? எங்களுக்குச் செய்தி அனுப்புங்கள்.", cB:"தொடர்பு கொள்ள" },
  en: { title:"TopGoviya.lk in the Media — Business Advisor Podcast", h1:"TopGoviya.lk in the media", lead:"Watch podcasts and videos that talk about TopGoviya.lk.",
-   vH:"On the Business Advisor podcast", cover:"Rathna Kumara · TopGoviya.lk", coverS:"Business Advisor · about 20 minutes · in Sinhala", coverAlt:"Two people talking about TopGoviya.lk on the Business Advisor podcast", date:"14 August 2026",
+   vH:"On the Business Advisor podcast", cover:"Rathna Kumara · TopGoviya.lk", coverS:"20 min · in Sinhala", coverAlt:"Rathna Kumara, founder of TopGoviya.lk, on the Business Advisor podcast", date:"14 August 2026",
    desc:"This episode covers how TopGoviya.lk was created and who it is useful for. The video starts right at that part.",
    j1:"Introducing TopGoviya.lk", j2:"Who should use it?", yt:"Watch on YouTube →", pH:"Photos",
    cH:"Media and partnerships", cP:"Would you like to feature TopGoviya.lk in your programme, article or video? Send us a message.", cB:"Contact us" }
