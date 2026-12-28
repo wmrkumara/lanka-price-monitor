@@ -639,7 +639,8 @@ def chg_badge(now, old):
 
 # ---------------------------------------------------------------- one market page
 def harti_delay_notice(latest_all):
-    """Yellow notice when no new HARTI report for more than 3 working days (Sri Lanka time)."""
+    """Yellow notice when our newest HARTI report is more than 3 working days old (Sri Lanka time).
+    The words must stay true in both cases: HARTI is late, or we cannot reach the HARTI website."""
     if not latest_all:
         return ""
     today = (datetime.utcnow() + timedelta(hours=5, minutes=30)).date()
@@ -653,12 +654,12 @@ def harti_delay_notice(latest_all):
     ld = d_(latest_all)
     return (f'<div style="background:#fff3d6;border:1px solid #e6c46a;border-left:5px solid #a9802a;border-radius:10px;'
             f'padding:10px 14px;margin:12px 0;color:#5a4a1a;font-size:14px;line-height:1.6">'
-            f'<b>⚠️ HARTI වෙතින් {fdate(ld, "si")} න් පසු නව තොග මිල වාර්තාවක් ලැබී නැත.</b> '
-            f'මෙහි පෙන්වන්නේ අවසන් වරට ලැබුණු මිලයි. නව වාර්තාව ලැබුණු විට මෙම පිටුව යාවත්කාලීන වේ.<br>'
-            f'<span lang="en">No new HARTI wholesale price report since {fdate(ld, "en")}. The prices below are from the last report. '
-            f'This page updates when a new report is published.</span><br>'
-            f'<span lang="ta">{fdate(ld, "ta")} முதல் HARTI புதிய மொத்த விலை அறிக்கை கிடைக்கவில்லை. '
-            f'கீழே உள்ள விலைகள் கடைசி அறிக்கையிலிருந்து. புதிய அறிக்கை வந்ததும் இந்தப் பக்கம் புதுப்பிக்கப்படும்.</span></div>')
+            f'<b>⚠️ {fdate(ld, "si")} ට පසු HARTI තොග මිල වාර්තාවක් ලබා ගැනීමට අපට තවම නොහැකි විය.</b> '
+            f'මෙහි පෙන්වන්නේ අවසන් වරට ලැබුණු මිලයි. <a href="{HARTI_URL}" target="_blank" rel="noopener">HARTI වෙබ් අඩවියේ</a> අලුත් වාර්තාවක් තිබිය හැක.<br>'
+            f'<span lang="en">We have not been able to get a HARTI wholesale price report newer than {fdate(ld, "en")}. The prices below are from the last report we have. '
+            f'HARTI may have a newer report on its website.</span><br>'
+            f'<span lang="ta">{fdate(ld, "ta")}க்குப் பிந்தைய HARTI மொத்த விலை அறிக்கையை எங்களால் இன்னும் பெற முடியவில்லை. '
+            f'கீழே உள்ள விலைகள் கடைசி அறிக்கையிலிருந்து. HARTI இணையதளத்தில் புதிய அறிக்கை இருக்கலாம்.</span></div>')
 
 
 def dec_notice(market, last, latest_all):

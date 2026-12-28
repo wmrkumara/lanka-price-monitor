@@ -981,9 +981,9 @@ function hartiDelay(){
       ta:["ஜனவரி","பெப்ரவரி","மார்ச்","ஏப்ரல்","மே","ஜூன்","ஜூலை","ஆகஸ்ட்","செப்டம்பர்","அக்டோபர்","நவம்பர்","டிசம்பர்"],
       en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
     var y=ld.getFullYear(),m=ld.getMonth(),dd=ld.getDate();
-    var txt={si:"⚠️ HARTI වෙතින් "+y+" "+MS.si[m]+" "+dd+" න් පසු නව තොග මිල වාර්තාවක් ලැබී නැත. මෙහි පෙන්වන්නේ අවසන් වරට ලැබුණු මිලයි.",
-      ta:"⚠️ "+dd+" "+MS.ta[m]+" "+y+" முதல் HARTI புதிய மொத்த விலை அறிக்கை கிடைக்கவில்லை. காட்டப்படுவது கடைசி அறிக்கையின் விலைகள்.",
-      en:"⚠️ No new HARTI wholesale price report since "+dd+" "+MS.en[m]+" "+y+". The prices shown are from the last report."};
+    var txt={si:"⚠️ "+y+" "+MS.si[m]+" "+dd+" ට පසු HARTI තොග මිල වාර්තාවක් ලබා ගැනීමට අපට තවම නොහැකි විය. මෙහි පෙන්වන්නේ අවසන් වරට ලැබුණු මිලයි.",
+      ta:"⚠️ "+dd+" "+MS.ta[m]+" "+y+"க்குப் பிந்தைய HARTI மொத்த விலை அறிக்கையை எங்களால் இன்னும் பெற முடியவில்லை. காட்டப்படுவது கடைசி அறிக்கையின் விலைகள்.",
+      en:"⚠️ We have not been able to get a HARTI wholesale price report newer than "+dd+" "+MS.en[m]+" "+y+". The prices shown are from the last report we have."};
     box.textContent=txt[lang]||txt.en;box.style.display="block";
   }catch(e){}
 }

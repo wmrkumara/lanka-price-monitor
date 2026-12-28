@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T03:20:09",
+ "generated": "2026-12-29T03:57:36",
  "source": "Hector Kobbekaduwa Agrarian Research and Training Institute — Daily Wholesale Price Report",
  "sourceUrl": "https://www.harti.gov.lk/daily-price.php",
  "dates": [
@@ -1338,7 +1338,8 @@
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "dateLabels": [
   "2 Jan",
@@ -2676,7 +2677,8 @@
   "18 Dec",
   "19 Dec",
   "20 Dec",
-  "21 Dec"
+  "21 Dec",
+  "22 Dec"
  ],
  "markets": [
   "Peliyagoda",
@@ -2691,14 +2693,14 @@
   "Veyangoda"
  ],
  "marketDates": {
-  "Peliyagoda": "2026-12-21",
-  "Kandy": "2026-12-21",
-  "Dambulla": "2026-12-21",
-  "Meegoda": "2026-12-20",
-  "Norochchole": "2026-12-21",
-  "Nuwaraeliya": "2026-12-21",
-  "Bandarawela": "2026-12-21",
-  "Veyangoda": "2026-12-20"
+  "Peliyagoda": "2026-12-22",
+  "Kandy": "2026-12-22",
+  "Dambulla": "2026-12-22",
+  "Meegoda": "2026-12-21",
+  "Norochchole": "2026-12-22",
+  "Nuwaraeliya": "2026-12-22",
+  "Bandarawela": "2026-12-22",
+  "Veyangoda": "2026-12-21"
  },
  "commodities": [
   {
@@ -2710,29 +2712,29 @@
    "markets": {
     "Peliyagoda": {
      "min": 1000,
-     "max": 1200,
-     "mid": 1100
+     "max": 1100,
+     "mid": 1050
     },
     "Kandy": {
-     "min": 900,
-     "max": 1000,
-     "mid": 950
+     "min": 1100,
+     "max": 1200,
+     "mid": 1150
     },
     "Dambulla": {
      "min": 900,
-     "max": 1100,
-     "mid": 1000
+     "max": 1200,
+     "mid": 1050
     },
     "Meegoda": {
-     "min": 1150,
-     "max": 1300,
-     "mid": 1225
+     "min": 1400,
+     "max": 1550,
+     "mid": 1475
     },
     "Norochchole": null,
     "Thambuththegama": {
      "min": 800,
-     "max": 880,
-     "mid": 840
+     "max": 850,
+     "mid": 825
     },
     "Keppetipola": {
      "min": 1000,
@@ -2740,15 +2742,19 @@
      "mid": 1050
     },
     "Nuwaraeliya": {
-     "min": 1000,
-     "max": 1100,
-     "mid": 1050
-    },
-    "Bandarawela": null,
-    "Veyangoda": {
      "min": 1100,
      "max": 1200,
      "mid": 1150
+    },
+    "Bandarawela": {
+     "min": 900,
+     "max": 1000,
+     "mid": 950
+    },
+    "Veyangoda": {
+     "min": 1150,
+     "max": 1300,
+     "mid": 1225
     }
    },
    "series": [
@@ -4087,7 +4093,8 @@
     750,
     1150,
     1150,
-    1100
+    1100,
+    1050
    ]
   },
   {
@@ -4103,9 +4110,9 @@
      "mid": 625
     },
     "Kandy": {
-     "min": 580,
-     "max": 620,
-     "mid": 600
+     "min": 620,
+     "max": 650,
+     "mid": 635
     },
     "Dambulla": {
      "min": 550,
@@ -4113,31 +4120,35 @@
      "mid": 600
     },
     "Meegoda": {
-     "min": 640,
-     "max": 670,
-     "mid": 655
+     "min": 650,
+     "max": 700,
+     "mid": 675
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 600,
-     "max": 650,
-     "mid": 625
+     "min": 630,
+     "max": 680,
+     "mid": 655
     },
     "Keppetipola": {
-     "min": 600,
+     "min": 550,
      "max": 650,
-     "mid": 625
+     "mid": 600
     },
     "Nuwaraeliya": {
-     "min": 610,
-     "max": 630,
-     "mid": 620
-    },
-    "Bandarawela": null,
-    "Veyangoda": {
      "min": 660,
      "max": 680,
      "mid": 670
+    },
+    "Bandarawela": {
+     "min": 570,
+     "max": 650,
+     "mid": 610
+    },
+    "Veyangoda": {
+     "min": 660,
+     "max": 700,
+     "mid": 680
     }
    },
    "series": [
@@ -5476,6 +5487,7 @@
     525,
     525,
     575,
+    625,
     625
    ]
   },
@@ -5487,46 +5499,50 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 350,
-     "max": 380,
-     "mid": 365
+     "min": 450,
+     "max": 500,
+     "mid": 475
     },
     "Kandy": {
-     "min": 400,
-     "max": 420,
-     "mid": 410
+     "min": 430,
+     "max": 450,
+     "mid": 440
     },
     "Dambulla": {
-     "min": 400,
-     "max": 450,
-     "mid": 425
+     "min": 450,
+     "max": 500,
+     "mid": 475
     },
     "Meegoda": {
-     "min": 340,
-     "max": 360,
-     "mid": 350
+     "min": 350,
+     "max": 400,
+     "mid": 375
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 300,
-     "max": 360,
-     "mid": 330
+     "min": 320,
+     "max": 380,
+     "mid": 350
     },
     "Keppetipola": {
-     "min": 300,
-     "max": 350,
-     "mid": 325
+     "min": 350,
+     "max": 420,
+     "mid": 385
     },
     "Nuwaraeliya": {
-     "min": 330,
-     "max": 350,
-     "mid": 340
+     "min": 360,
+     "max": 380,
+     "mid": 370
     },
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 360,
+     "max": 380,
+     "mid": 370
+    },
     "Veyangoda": {
-     "min": 350,
-     "max": 370,
-     "mid": 360
+     "min": 360,
+     "max": 380,
+     "mid": 370
     }
    },
    "series": [
@@ -6865,7 +6881,8 @@
     325,
     310,
     375,
-    365
+    365,
+    475
    ]
   },
   {
@@ -6876,30 +6893,30 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 600,
-     "max": 650,
-     "mid": 625
+     "min": 500,
+     "max": 550,
+     "mid": 525
     },
     "Kandy": {
-     "min": 500,
-     "max": 530,
-     "mid": 515
-    },
-    "Dambulla": {
-     "min": 500,
-     "max": 580,
+     "min": 530,
+     "max": 550,
      "mid": 540
     },
-    "Meegoda": {
-     "min": 470,
-     "max": 500,
-     "mid": 485
+    "Dambulla": {
+     "min": 450,
+     "max": 550,
+     "mid": 500
     },
-    "Norochchole": null,
-    "Thambuththegama": {
+    "Meegoda": {
      "min": 480,
      "max": 520,
      "mid": 500
+    },
+    "Norochchole": null,
+    "Thambuththegama": {
+     "min": 450,
+     "max": 520,
+     "mid": 485
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
@@ -8246,7 +8263,8 @@
     515,
     525,
     525,
-    625
+    625,
+    525
    ]
   },
   {
@@ -8257,9 +8275,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 350,
-     "max": 400,
-     "mid": 375
+     "min": 400,
+     "max": 450,
+     "mid": 425
     },
     "Kandy": {
      "min": 350,
@@ -8268,31 +8286,35 @@
     },
     "Dambulla": {
      "min": 400,
-     "max": 450,
-     "mid": 425
+     "max": 430,
+     "mid": 415
     },
     "Meegoda": {
-     "min": 430,
-     "max": 450,
-     "mid": 440
+     "min": 330,
+     "max": 350,
+     "mid": 340
     },
     "Norochchole": null,
     "Thambuththegama": null,
     "Keppetipola": {
-     "min": 400,
-     "max": 420,
-     "mid": 410
-    },
-    "Nuwaraeliya": {
-     "min": 340,
-     "max": 360,
+     "min": 300,
+     "max": 400,
      "mid": 350
     },
-    "Bandarawela": null,
+    "Nuwaraeliya": {
+     "min": 350,
+     "max": 380,
+     "mid": 365
+    },
+    "Bandarawela": {
+     "min": 420,
+     "max": 430,
+     "mid": 425
+    },
     "Veyangoda": {
-     "min": 430,
-     "max": 460,
-     "mid": 445
+     "min": 380,
+     "max": 420,
+     "mid": 400
     }
    },
    "series": [
@@ -9631,7 +9653,8 @@
     425,
     425,
     425,
-    375
+    375,
+    425
    ]
   },
   {
@@ -9642,9 +9665,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 80,
-     "max": 120,
-     "mid": 100
+     "min": 100,
+     "max": 150,
+     "mid": 125
     },
     "Kandy": {
      "min": 130,
@@ -9652,32 +9675,36 @@
      "mid": 140
     },
     "Dambulla": {
-     "min": 110,
-     "max": 130,
-     "mid": 120
+     "min": 80,
+     "max": 100,
+     "mid": 90
     },
     "Meegoda": {
      "min": 130,
-     "max": 160,
-     "mid": 145
+     "max": 150,
+     "mid": 140
     },
     "Norochchole": null,
     "Thambuththegama": {
      "min": 80,
-     "max": 120,
-     "mid": 100
+     "max": 110,
+     "mid": 95
     },
     "Keppetipola": {
-     "min": 50,
-     "max": 100,
-     "mid": 75
+     "min": 80,
+     "max": 120,
+     "mid": 100
     },
     "Nuwaraeliya": {
      "min": 80,
      "max": 100,
      "mid": 90
     },
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 90,
+     "max": 110,
+     "mid": 100
+    },
     "Veyangoda": {
      "min": 120,
      "max": 150,
@@ -11020,7 +11047,8 @@
     110,
     115,
     115,
-    100
+    100,
+    125
    ]
   },
   {
@@ -11031,26 +11059,30 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 500,
-     "max": 550,
-     "mid": 525
+     "min": 550,
+     "max": 600,
+     "mid": 575
     },
     "Kandy": {
-     "min": 480,
-     "max": 520,
-     "mid": 500
+     "min": 530,
+     "max": 550,
+     "mid": 540
     },
     "Dambulla": {
      "min": 450,
-     "max": 530,
-     "mid": 490
+     "max": 500,
+     "mid": 475
     },
-    "Meegoda": null,
+    "Meegoda": {
+     "min": 520,
+     "max": 540,
+     "mid": 530
+    },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 460,
-     "max": 530,
-     "mid": 495
+     "min": 450,
+     "max": 500,
+     "mid": 475
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
@@ -12393,7 +12425,8 @@
     525,
     475,
     525,
-    525
+    525,
+    575
    ]
   },
   {
@@ -12404,30 +12437,30 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
+     "min": 380,
+     "max": 400,
+     "mid": 390
+    },
+    "Kandy": {
+     "min": 300,
+     "max": 350,
+     "mid": 325
+    },
+    "Dambulla": {
      "min": 250,
      "max": 300,
      "mid": 275
     },
-    "Kandy": {
-     "min": 280,
-     "max": 300,
-     "mid": 290
-    },
-    "Dambulla": {
-     "min": 200,
-     "max": 250,
-     "mid": 225
-    },
     "Meegoda": {
-     "min": 260,
-     "max": 300,
-     "mid": 280
+     "min": 280,
+     "max": 320,
+     "mid": 300
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 250,
-     "max": 320,
-     "mid": 285
+     "min": 300,
+     "max": 350,
+     "mid": 325
     },
     "Keppetipola": {
      "min": 250,
@@ -12435,15 +12468,19 @@
      "mid": 285
     },
     "Nuwaraeliya": {
+     "min": 260,
+     "max": 300,
+     "mid": 280
+    },
+    "Bandarawela": {
+     "min": 240,
+     "max": 260,
+     "mid": 250
+    },
+    "Veyangoda": {
      "min": 280,
      "max": 320,
      "mid": 300
-    },
-    "Bandarawela": null,
-    "Veyangoda": {
-     "min": 280,
-     "max": 300,
-     "mid": 290
     }
    },
    "series": [
@@ -13782,7 +13819,8 @@
     275,
     225,
     225,
-    275
+    275,
+    390
    ]
   },
   {
@@ -13793,9 +13831,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 180,
-     "max": 230,
-     "mid": 205
+     "min": 200,
+     "max": 250,
+     "mid": 225
     },
     "Kandy": {
      "min": 180,
@@ -13803,24 +13841,28 @@
      "mid": 190
     },
     "Dambulla": {
-     "min": 200,
-     "max": 220,
-     "mid": 210
+     "min": 160,
+     "max": 200,
+     "mid": 180
     },
     "Meegoda": {
-     "min": 210,
-     "max": 230,
-     "mid": 220
+     "min": 220,
+     "max": 250,
+     "mid": 235
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 170,
-     "max": 200,
-     "mid": 185
+     "min": 180,
+     "max": 220,
+     "mid": 200
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 190,
+     "max": 210,
+     "mid": 200
+    },
     "Veyangoda": {
      "min": 220,
      "max": 240,
@@ -15163,7 +15205,8 @@
     125,
     135,
     200,
-    205
+    205,
+    225
    ]
   },
   {
@@ -15174,14 +15217,14 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 450,
-     "max": 600,
-     "mid": 525
+     "min": 600,
+     "max": 700,
+     "mid": 650
     },
     "Kandy": {
-     "min": 500,
+     "min": 520,
      "max": 550,
-     "mid": 525
+     "mid": 535
     },
     "Dambulla": {
      "min": 500,
@@ -15190,14 +15233,14 @@
     },
     "Meegoda": {
      "min": 500,
-     "max": 600,
-     "mid": 550
+     "max": 620,
+     "mid": 560
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 500,
-     "max": 550,
-     "mid": 525
+     "min": 550,
+     "max": 600,
+     "mid": 575
     },
     "Keppetipola": {
      "min": 450,
@@ -15205,11 +15248,15 @@
      "mid": 475
     },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 480,
+     "max": 530,
+     "mid": 505
+    },
     "Veyangoda": {
      "min": 550,
-     "max": 600,
-     "mid": 575
+     "max": 580,
+     "mid": 565
     }
    },
    "series": [
@@ -16548,7 +16595,8 @@
     550,
     550,
     550,
-    525
+    525,
+    650
    ]
   },
   {
@@ -16559,14 +16607,14 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 800,
-     "max": 1000,
-     "mid": 900
+     "min": 1100,
+     "max": 1200,
+     "mid": 1150
     },
     "Kandy": {
      "min": 900,
-     "max": 950,
-     "mid": 925
+     "max": 1000,
+     "mid": 950
     },
     "Dambulla": {
      "min": 900,
@@ -16574,15 +16622,15 @@
      "mid": 1000
     },
     "Meegoda": {
-     "min": 900,
-     "max": 950,
-     "mid": 925
+     "min": 930,
+     "max": 1000,
+     "mid": 965
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 800,
-     "max": 900,
-     "mid": 850
+     "min": 850,
+     "max": 950,
+     "mid": 900
     },
     "Keppetipola": {
      "min": 900,
@@ -16590,15 +16638,19 @@
      "mid": 950
     },
     "Nuwaraeliya": {
-     "min": 1000,
-     "max": 1100,
-     "mid": 1050
+     "min": 950,
+     "max": 1000,
+     "mid": 975
     },
-    "Bandarawela": null,
-    "Veyangoda": {
+    "Bandarawela": {
      "min": 900,
      "max": 1000,
      "mid": 950
+    },
+    "Veyangoda": {
+     "min": 950,
+     "max": 1000,
+     "mid": 975
     }
    },
    "series": [
@@ -17937,7 +17989,8 @@
     950,
     1100,
     950,
-    900
+    900,
+    1150
    ]
   },
   {
@@ -17948,9 +18001,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 100,
-     "max": 120,
-     "mid": 110
+     "min": 80,
+     "max": 100,
+     "mid": 90
     },
     "Kandy": {
      "min": 80,
@@ -17958,9 +18011,9 @@
      "mid": 90
     },
     "Dambulla": {
-     "min": 80,
-     "max": 100,
-     "mid": 90
+     "min": 60,
+     "max": 80,
+     "mid": 70
     },
     "Meegoda": {
      "min": 80,
@@ -17970,8 +18023,8 @@
     "Norochchole": null,
     "Thambuththegama": {
      "min": 60,
-     "max": 90,
-     "mid": 75
+     "max": 80,
+     "mid": 70
     },
     "Keppetipola": {
      "min": 80,
@@ -17979,11 +18032,15 @@
      "mid": 95
     },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 90,
+     "max": 110,
+     "mid": 100
+    },
     "Veyangoda": {
-     "min": 80,
-     "max": 100,
-     "mid": 90
+     "min": 100,
+     "max": 120,
+     "mid": 110
     }
    },
    "series": [
@@ -19322,7 +19379,8 @@
     95,
     90,
     90,
-    110
+    110,
+    90
    ]
   },
   {
@@ -19333,19 +19391,19 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 100,
-     "max": 150,
-     "mid": 125
+     "min": 150,
+     "max": 200,
+     "mid": 175
     },
     "Kandy": {
-     "min": 150,
+     "min": 140,
      "max": 160,
-     "mid": 155
+     "mid": 150
     },
     "Dambulla": {
-     "min": 130,
-     "max": 150,
-     "mid": 140
+     "min": 100,
+     "max": 130,
+     "mid": 115
     },
     "Meegoda": {
      "min": 120,
@@ -19354,21 +19412,25 @@
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 100,
+     "min": 90,
      "max": 120,
-     "mid": 110
+     "mid": 105
     },
     "Keppetipola": {
      "min": 100,
-     "max": 150,
-     "mid": 125
+     "max": 130,
+     "mid": 115
     },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
-    "Veyangoda": {
-     "min": 130,
+    "Bandarawela": {
+     "min": 150,
      "max": 160,
-     "mid": 145
+     "mid": 155
+    },
+    "Veyangoda": {
+     "min": 150,
+     "max": 170,
+     "mid": 160
     }
    },
    "series": [
@@ -20707,7 +20769,8 @@
     165,
     165,
     165,
-    125
+    125,
+    175
    ]
   },
   {
@@ -20718,19 +20781,19 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 500,
+     "min": 450,
      "max": 550,
-     "mid": 525
+     "mid": 500
     },
     "Kandy": {
-     "min": 400,
-     "max": 420,
-     "mid": 410
+     "min": 380,
+     "max": 400,
+     "mid": 390
     },
     "Dambulla": {
-     "min": 450,
-     "max": 500,
-     "mid": 475
+     "min": 350,
+     "max": 450,
+     "mid": 400
     },
     "Meegoda": {
      "min": 470,
@@ -20745,11 +20808,15 @@
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 430,
+     "max": 450,
+     "mid": 440
+    },
     "Veyangoda": {
-     "min": 500,
-     "max": 540,
-     "mid": 520
+     "min": 520,
+     "max": 550,
+     "mid": 535
     }
    },
    "series": [
@@ -22088,7 +22155,8 @@
     475,
     525,
     525,
-    525
+    525,
+    500
    ]
   },
   {
@@ -22104,14 +22172,14 @@
      "mid": 325
     },
     "Kandy": {
-     "min": 280,
-     "max": 300,
-     "mid": 290
+     "min": 260,
+     "max": 280,
+     "mid": 270
     },
     "Dambulla": {
-     "min": 220,
-     "max": 280,
-     "mid": 250
+     "min": 200,
+     "max": 260,
+     "mid": 230
     },
     "Meegoda": {
      "min": 300,
@@ -22120,17 +22188,21 @@
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 200,
-     "max": 250,
-     "mid": 225
+     "min": 230,
+     "max": 270,
+     "mid": 250
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 320,
+     "max": 340,
+     "mid": 330
+    },
     "Veyangoda": {
      "min": 300,
-     "max": 330,
-     "mid": 315
+     "max": 340,
+     "mid": 320
     }
    },
    "series": [
@@ -23469,6 +23541,7 @@
     305,
     325,
     325,
+    325,
     325
    ]
   },
@@ -23491,8 +23564,8 @@
     },
     "Dambulla": {
      "min": 400,
-     "max": 460,
-     "mid": 430
+     "max": 450,
+     "mid": 425
     },
     "Meegoda": {
      "min": 400,
@@ -23501,17 +23574,17 @@
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 380,
-     "max": 430,
-     "mid": 405
+     "min": 350,
+     "max": 420,
+     "mid": 385
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
     "Bandarawela": null,
     "Veyangoda": {
      "min": 430,
-     "max": 450,
-     "mid": 440
+     "max": 460,
+     "mid": 445
     }
    },
    "series": [
@@ -24850,6 +24923,7 @@
     425,
     475,
     475,
+    425,
     425
    ]
   },
@@ -24867,32 +24941,36 @@
     },
     "Kandy": {
      "min": 350,
-     "max": 380,
-     "mid": 365
+     "max": 400,
+     "mid": 375
     },
     "Dambulla": {
      "min": 400,
-     "max": 450,
-     "mid": 425
+     "max": 500,
+     "mid": 450
     },
     "Meegoda": {
-     "min": 370,
-     "max": 400,
-     "mid": 385
+     "min": 400,
+     "max": 430,
+     "mid": 415
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 320,
+     "min": 330,
      "max": 380,
-     "mid": 350
+     "mid": 355
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 450,
+     "max": 460,
+     "mid": 455
+    },
     "Veyangoda": {
-     "min": 380,
-     "max": 420,
-     "mid": 400
+     "min": 420,
+     "max": 450,
+     "mid": 435
     }
    },
    "series": [
@@ -26231,6 +26309,7 @@
     300,
     475,
     475,
+    475,
     475
    ]
   },
@@ -26242,9 +26321,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 200,
+     "min": 220,
      "max": 250,
-     "mid": 225
+     "mid": 235
     },
     "Kandy": {
      "min": 220,
@@ -26253,23 +26332,27 @@
     },
     "Dambulla": {
      "min": 200,
-     "max": 230,
-     "mid": 215
+     "max": 220,
+     "mid": 210
     },
     "Meegoda": {
+     "min": 220,
+     "max": 250,
+     "mid": 235
+    },
+    "Norochchole": null,
+    "Thambuththegama": {
+     "min": 180,
+     "max": 220,
+     "mid": 200
+    },
+    "Keppetipola": null,
+    "Nuwaraeliya": null,
+    "Bandarawela": {
      "min": 220,
      "max": 240,
      "mid": 230
     },
-    "Norochchole": null,
-    "Thambuththegama": {
-     "min": 170,
-     "max": 220,
-     "mid": 195
-    },
-    "Keppetipola": null,
-    "Nuwaraeliya": null,
-    "Bandarawela": null,
     "Veyangoda": {
      "min": 220,
      "max": 240,
@@ -27612,7 +27695,8 @@
     225,
     215,
     215,
-    225
+    225,
+    235
    ]
   },
   {
@@ -27623,42 +27707,46 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 700,
-     "max": 800,
-     "mid": 750
+     "min": 600,
+     "max": 700,
+     "mid": 650
     },
     "Kandy": {
      "min": 800,
-     "max": 900,
-     "mid": 850
-    },
-    "Dambulla": {
-     "min": 750,
-     "max": 900,
+     "max": 850,
      "mid": 825
     },
+    "Dambulla": {
+     "min": 650,
+     "max": 850,
+     "mid": 750
+    },
     "Meegoda": {
-     "min": 850,
-     "max": 950,
-     "mid": 900
+     "min": 870,
+     "max": 900,
+     "mid": 885
     },
     "Norochchole": null,
     "Thambuththegama": {
      "min": 650,
+     "max": 780,
+     "mid": 715
+    },
+    "Keppetipola": {
+     "min": 650,
      "max": 750,
      "mid": 700
     },
-    "Keppetipola": {
-     "min": 700,
-     "max": 800,
-     "mid": 750
-    },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 750,
+     "max": 800,
+     "mid": 775
+    },
     "Veyangoda": {
      "min": 850,
-     "max": 950,
-     "mid": 900
+     "max": 900,
+     "mid": 875
     }
    },
    "series": [
@@ -28997,7 +29085,8 @@
     500,
     750,
     750,
-    750
+    750,
+    650
    ]
   },
   {
@@ -29013,14 +29102,14 @@
      "mid": 375
     },
     "Kandy": {
-     "min": 350,
-     "max": 380,
-     "mid": 365
+     "min": 400,
+     "max": 450,
+     "mid": 425
     },
     "Dambulla": {
-     "min": 250,
+     "min": 300,
      "max": 350,
-     "mid": 300
+     "mid": 325
     },
     "Meegoda": {
      "min": 330,
@@ -29029,13 +29118,17 @@
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 200,
-     "max": 230,
-     "mid": 215
+     "min": 220,
+     "max": 250,
+     "mid": 235
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 350,
+     "max": 400,
+     "mid": 375
+    },
     "Veyangoda": {
      "min": 340,
      "max": 370,
@@ -30378,6 +30471,7 @@
     275,
     275,
     275,
+    375,
     375
    ]
   },
@@ -30394,37 +30488,41 @@
      "mid": 235
     },
     "Kandy": {
-     "min": 220,
-     "max": 240,
-     "mid": 230
+     "min": 230,
+     "max": 250,
+     "mid": 240
     },
     "Dambulla": {
      "min": 160,
-     "max": 220,
-     "mid": 190
+     "max": 200,
+     "mid": 180
     },
     "Meegoda": {
-     "min": 180,
+     "min": 190,
      "max": 200,
-     "mid": 190
+     "mid": 195
     },
     "Norochchole": null,
     "Thambuththegama": {
      "min": 200,
-     "max": 240,
-     "mid": 220
+     "max": 230,
+     "mid": 215
     },
     "Keppetipola": {
      "min": 200,
-     "max": 240,
-     "mid": 220
+     "max": 220,
+     "mid": 210
     },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 220,
+     "max": 230,
+     "mid": 225
+    },
     "Veyangoda": {
-     "min": 190,
+     "min": 200,
      "max": 220,
-     "mid": 205
+     "mid": 210
     }
    },
    "series": [
@@ -31763,6 +31861,7 @@
     235,
     235,
     235,
+    235,
     235
    ]
   },
@@ -31796,13 +31895,13 @@
     "Norochchole": null,
     "Thambuththegama": {
      "min": 80,
-     "max": 100,
-     "mid": 90
+     "max": 110,
+     "mid": 95
     },
     "Keppetipola": {
-     "min": 80,
-     "max": 120,
-     "mid": 100
+     "min": 90,
+     "max": 100,
+     "mid": 95
     },
     "Nuwaraeliya": null,
     "Bandarawela": null,
@@ -33148,6 +33247,7 @@
     115,
     115,
     115,
+    100,
     100
    ]
   },
@@ -33159,14 +33259,14 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 390,
-     "max": 420,
-     "mid": 405
+     "min": 400,
+     "max": 430,
+     "mid": 415
     },
     "Kandy": {
-     "min": 400,
-     "max": 410,
-     "mid": 405
+     "min": 410,
+     "max": 420,
+     "mid": 415
     },
     "Dambulla": {
      "min": 400,
@@ -33175,21 +33275,21 @@
     },
     "Meegoda": {
      "min": 420,
-     "max": 440,
-     "mid": 430
+     "max": 430,
+     "mid": 425
     },
     "Norochchole": null,
     "Thambuththegama": null,
     "Keppetipola": null,
     "Nuwaraeliya": {
-     "min": 370,
-     "max": 380,
-     "mid": 375
+     "min": 380,
+     "max": 390,
+     "mid": 385
     },
     "Bandarawela": null,
     "Veyangoda": {
-     "min": 410,
-     "max": 440,
+     "min": 420,
+     "max": 430,
      "mid": 425
     }
    },
@@ -34529,7 +34629,8 @@
     385,
     380,
     400,
-    405
+    405,
+    415
    ]
   },
   {
@@ -34540,9 +34641,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 130,
-     "max": 150,
-     "mid": 140
+     "min": 120,
+     "max": 170,
+     "mid": 145
     },
     "Kandy": {
      "min": 120,
@@ -35894,7 +35995,8 @@
     120,
     null,
     null,
-    140
+    140,
+    145
    ]
   },
   {
@@ -35906,13 +36008,13 @@
    "markets": {
     "Peliyagoda": {
      "min": 350,
-     "max": 400,
-     "mid": 375
+     "max": 380,
+     "mid": 365
     },
     "Kandy": {
-     "min": 330,
-     "max": 350,
-     "mid": 340
+     "min": 340,
+     "max": 360,
+     "mid": 350
     },
     "Dambulla": null,
     "Meegoda": null,
@@ -37259,7 +37361,8 @@
     360,
     null,
     null,
-    375
+    375,
+    365
    ]
   },
   {
@@ -37270,9 +37373,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 140,
+     "min": 150,
      "max": 180,
-     "mid": 160
+     "mid": 165
     },
     "Kandy": {
      "min": 120,
@@ -38624,7 +38727,8 @@
     165,
     null,
     null,
-    160
+    160,
+    165
    ]
   },
   {
@@ -38635,9 +38739,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 140,
-     "max": 160,
-     "mid": 150
+     "min": 120,
+     "max": 170,
+     "mid": 145
     },
     "Kandy": {
      "min": 140,
@@ -39989,7 +40093,8 @@
     125,
     null,
     null,
-    150
+    150,
+    145
    ]
   },
   {
@@ -40001,8 +40106,8 @@
    "markets": {
     "Peliyagoda": {
      "min": 300,
-     "max": 340,
-     "mid": 320
+     "max": 325,
+     "mid": 312
     },
     "Kandy": null,
     "Dambulla": null,
@@ -41350,7 +41455,8 @@
     325,
     null,
     null,
-    320
+    320,
+    312
    ]
   },
   {
@@ -41361,9 +41467,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 400,
-     "max": 500,
-     "mid": 450
+     "min": 330,
+     "max": 430,
+     "mid": 380
     },
     "Kandy": null,
     "Dambulla": null,
@@ -42711,7 +42817,8 @@
     450,
     null,
     null,
-    450
+    450,
+    380
    ]
   },
   {
@@ -42727,33 +42834,37 @@
      "mid": 325
     },
     "Kandy": {
-     "min": 430,
-     "max": 450,
-     "mid": 440
-    },
-    "Dambulla": {
-     "min": 450,
-     "max": 480,
-     "mid": 465
-    },
-    "Meegoda": {
-     "min": 470,
-     "max": 500,
-     "mid": 485
-    },
-    "Norochchole": null,
-    "Thambuththegama": {
      "min": 400,
      "max": 450,
      "mid": 425
     },
+    "Dambulla": {
+     "min": 480,
+     "max": 520,
+     "mid": 500
+    },
+    "Meegoda": {
+     "min": 500,
+     "max": 550,
+     "mid": 525
+    },
+    "Norochchole": null,
+    "Thambuththegama": {
+     "min": 420,
+     "max": 480,
+     "mid": 450
+    },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 420,
+     "max": 450,
+     "mid": 435
+    },
     "Veyangoda": {
-     "min": 500,
-     "max": 520,
-     "mid": 510
+     "min": 480,
+     "max": 530,
+     "mid": 505
     }
    },
    "series": [
@@ -44092,6 +44203,7 @@
     325,
     325,
     325,
+    325,
     325
    ]
   },
@@ -44104,33 +44216,37 @@
    "markets": {
     "Peliyagoda": null,
     "Kandy": {
-     "min": 540,
-     "max": 550,
-     "mid": 545
+     "min": 570,
+     "max": 580,
+     "mid": 575
     },
     "Dambulla": null,
     "Meegoda": {
-     "min": 560,
-     "max": 600,
-     "mid": 580
+     "min": 550,
+     "max": 620,
+     "mid": 585
     },
     "Norochchole": null,
     "Thambuththegama": null,
     "Keppetipola": {
-     "min": 420,
-     "max": 470,
-     "mid": 445
+     "min": 450,
+     "max": 500,
+     "mid": 475
     },
     "Nuwaraeliya": {
      "min": 520,
      "max": 540,
      "mid": 530
     },
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 450,
+     "max": 500,
+     "mid": 475
+    },
     "Veyangoda": {
-     "min": 530,
-     "max": 580,
-     "mid": 555
+     "min": 480,
+     "max": 550,
+     "mid": 515
     }
    },
    "series": [
@@ -45469,7 +45585,8 @@
     525,
     525,
     525,
-    545
+    545,
+    575
    ]
   },
   {
@@ -46792,6 +46909,7 @@
     650,
     null,
     900,
+    null,
     null,
     null,
     null,
@@ -48187,6 +48305,7 @@
     40,
     null,
     null,
+    38,
     38
    ]
   },
@@ -49544,6 +49663,7 @@
     null,
     null,
     null,
+    null,
     null
    ]
   },
@@ -49556,8 +49676,8 @@
    "markets": {
     "Peliyagoda": {
      "min": 220,
-     "max": 260,
-     "mid": 240
+     "max": 250,
+     "mid": 235
     },
     "Kandy": null,
     "Dambulla": null,
@@ -50905,7 +51025,8 @@
     250,
     null,
     null,
-    240
+    240,
+    235
    ]
   },
   {
@@ -50917,8 +51038,8 @@
    "markets": {
     "Peliyagoda": {
      "min": 180,
-     "max": 210,
-     "mid": 195
+     "max": 200,
+     "mid": 190
     },
     "Kandy": null,
     "Dambulla": null,
@@ -52266,7 +52387,8 @@
     200,
     null,
     null,
-    195
+    195,
+    190
    ]
   },
   {
@@ -53623,6 +53745,7 @@
     null,
     null,
     null,
+    null,
     null
    ]
   },
@@ -53634,9 +53757,9 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 70,
-     "max": 100,
-     "mid": 85
+     "min": 80,
+     "max": 120,
+     "mid": 100
     },
     "Kandy": null,
     "Dambulla": null,
@@ -54984,7 +55107,8 @@
     95,
     null,
     null,
-    85
+    85,
+    100
    ]
   },
   {
@@ -54996,8 +55120,8 @@
    "markets": {
     "Peliyagoda": {
      "min": 20,
-     "max": 30,
-     "mid": 25
+     "max": 26,
+     "mid": 23
     },
     "Kandy": null,
     "Dambulla": null,
@@ -56345,7 +56469,8 @@
     25,
     null,
     null,
-    25
+    25,
+    23
    ]
   },
   {
@@ -56357,8 +56482,8 @@
    "markets": {
     "Peliyagoda": {
      "min": 85,
-     "max": 100,
-     "mid": 92
+     "max": 110,
+     "mid": 98
     },
     "Kandy": null,
     "Dambulla": null,
@@ -57706,7 +57831,8 @@
     92,
     null,
     null,
-    92
+    92,
+    98
    ]
   },
   {
@@ -57727,12 +57853,16 @@
     "Norochchole": null,
     "Thambuththegama": null,
     "Keppetipola": {
-     "min": 380,
-     "max": 420,
-     "mid": 400
+     "min": 350,
+     "max": 400,
+     "mid": 375
     },
     "Nuwaraeliya": null,
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 370,
+     "max": 400,
+     "mid": 385
+    },
     "Veyangoda": null
    },
    "series": [
@@ -59071,6 +59201,7 @@
     null,
     null,
     null,
+    null,
     null
    ]
   },
@@ -59082,19 +59213,19 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 650,
-     "max": 700,
-     "mid": 675
+     "min": 600,
+     "max": 650,
+     "mid": 625
     },
     "Kandy": {
-     "min": 550,
-     "max": 570,
-     "mid": 560
+     "min": 580,
+     "max": 600,
+     "mid": 590
     },
     "Dambulla": {
-     "min": 620,
+     "min": 600,
      "max": 630,
-     "mid": 625
+     "mid": 615
     },
     "Meegoda": null,
     "Norochchole": null,
@@ -59109,7 +59240,11 @@
      "max": 560,
      "mid": 550
     },
-    "Bandarawela": null,
+    "Bandarawela": {
+     "min": 530,
+     "max": 550,
+     "mid": 540
+    },
     "Veyangoda": null
    },
    "series": [
@@ -60448,7 +60583,8 @@
     575,
     575,
     625,
-    675
+    675,
+    625
    ]
   },
   {
@@ -60460,37 +60596,41 @@
    "markets": {
     "Peliyagoda": {
      "min": 290,
-     "max": 340,
-     "mid": 315
+     "max": 320,
+     "mid": 305
     },
     "Kandy": {
-     "min": 265,
+     "min": 300,
      "max": 350,
-     "mid": 308
+     "mid": 325
     },
     "Dambulla": {
-     "min": 260,
-     "max": 300,
-     "mid": 280
+     "min": 300,
+     "max": 330,
+     "mid": 315
     },
     "Meegoda": {
-     "min": 280,
-     "max": 310,
-     "mid": 295
+     "min": 270,
+     "max": 295,
+     "mid": 282
     },
     "Norochchole": null,
     "Thambuththegama": {
-     "min": 250,
-     "max": 280,
-     "mid": 265
+     "min": 275,
+     "max": 295,
+     "mid": 285
     },
     "Keppetipola": null,
     "Nuwaraeliya": null,
-    "Bandarawela": null,
-    "Veyangoda": {
-     "min": 305,
+    "Bandarawela": {
+     "min": 310,
      "max": 320,
-     "mid": 312
+     "mid": 315
+    },
+    "Veyangoda": {
+     "min": 275,
+     "max": 315,
+     "mid": 295
     }
    },
    "series": [
@@ -61829,7 +61969,8 @@
     325,
     null,
     null,
-    315
+    315,
+    305
    ]
   },
   {
@@ -61840,24 +61981,24 @@
    "primaryMarket": "Peliyagoda",
    "markets": {
     "Peliyagoda": {
-     "min": 150,
+     "min": 140,
      "max": 180,
-     "mid": 165
+     "mid": 160
     },
     "Kandy": {
      "min": 170,
-     "max": 205,
-     "mid": 188
+     "max": 190,
+     "mid": 180
     },
     "Dambulla": {
-     "min": 170,
+     "min": 160,
      "max": 180,
-     "mid": 175
+     "mid": 170
     },
     "Meegoda": {
-     "min": 185,
-     "max": 190,
-     "mid": 188
+     "min": 175,
+     "max": 180,
+     "mid": 178
     },
     "Norochchole": null,
     "Thambuththegama": {
@@ -61865,13 +62006,21 @@
      "max": 190,
      "mid": 185
     },
-    "Keppetipola": null,
-    "Nuwaraeliya": null,
-    "Bandarawela": null,
-    "Veyangoda": {
-     "min": 190,
+    "Keppetipola": {
+     "min": 200,
      "max": 200,
-     "mid": 195
+     "mid": 200
+    },
+    "Nuwaraeliya": null,
+    "Bandarawela": {
+     "min": 200,
+     "max": 210,
+     "mid": 205
+    },
+    "Veyangoda": {
+     "min": 180,
+     "max": 190,
+     "mid": 185
     }
    },
    "series": [
@@ -63210,7 +63359,8 @@
     195,
     null,
     null,
-    165
+    165,
+    160
    ]
   }
  ]

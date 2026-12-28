@@ -5,7 +5,7 @@ Downloads TODAY's PDF only — fast! (30 seconds)
 For historical data use harti_backfill.py
 """
 
-import os, re, json, glob, datetime, sys
+import os, re, json, glob, datetime, sys, time
 from urllib.parse import urljoin, unquote, quote
 import requests
 import pdfplumber
@@ -125,27 +125,47 @@ def date_from_filename(path):
     if m: return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
     return None
 
+def get_listing(tries=3, wait=20):
+    """The HARTI list page. A slow or busy site gets 3 tries; a certificate fault will not fix itself."""
+    for n in range(1, tries + 1):
+        try:
+            resp = requests.get(LISTING_URL, headers=HEADERS, timeout=30)
+            resp.raise_for_status()
+            return resp.text
+        except requests.exceptions.SSLError:
+            raise
+        except requests.exceptions.RequestException as e:
+            if n == tries: raise
+            print(f"  try {n} failed ({type(e).__name__}), trying again...")
+            time.sleep(wait)
+
 RECENT_DAYS = 14   # also pick up reports HARTI uploads late (up to 2 weeks)
 
 def download_today():
     """Download every HARTI report from the last RECENT_DAYS days that we don't have yet.
-    (HARTI sometimes uploads 2 days together, or a few days late.)"""
+    (HARTI sometimes uploads 2 days together, or a few days late.)
+    Returns a short message when HARTI could not be read, otherwise None."""
     os.makedirs(PDF_DIR, exist_ok=True)
     today = datetime.date.today()
     since = (today - datetime.timedelta(days=RECENT_DAYS)).isoformat()
     print(f"📥 Checking HARTI for reports since {since}...")
 
     try:
-        resp = requests.get(LISTING_URL, headers=HEADERS, timeout=30)
-        resp.raise_for_status()
-        html = resp.text
+        html = get_listing()
+    except requests.exceptions.SSLError as e:
+        print(f"WARN: {e}")
+        return "harti.gov.lk has a security certificate fault, so no new report could be collected. HARTI must fix this."
     except Exception as e:
-        print(f"WARN: {e}"); return
+        print(f"WARN: {e}")
+        return f"harti.gov.lk could not be opened ({type(e).__name__}), so no new report could be collected."
 
     pdf_links = re.findall(
         r'href=["\']([^"\']*assets/pdf/food_price/daily/eng/[^"\']*\.pdf)["\']',
         html, re.IGNORECASE
     )
+
+    if not pdf_links:
+        return "harti.gov.lk opened, but no price reports were found on the page. The page may have changed."
 
     # dates we already have a PDF for
     have = {date_from_filename(f) for f in glob.glob(os.path.join(PDF_DIR, "*.pdf"))}
@@ -160,6 +180,7 @@ def download_today():
         print("  No new PDF found — using existing data")
         return
 
+    failed = []
     for d, link in sorted(wanted.items()):
         url  = link if link.startswith("http") else urljoin(BASE_URL, link)
         dec  = unquote(url.split("/")[-1])
@@ -173,8 +194,12 @@ def download_today():
             if r.content.startswith(b'%PDF'):
                 with open(path,"wb") as f: f.write(r.content)
                 print(f"  ✅ Downloaded {d}: {safe}")
+            else:
+                print(f"  ❌ {d}: not a PDF"); failed.append(d)
         except Exception as e:
-            print(f"  ❌ {d}: {e}")
+            print(f"  ❌ {d}: {e}"); failed.append(d)
+    if failed:
+        return "HARTI reports listed but not downloaded: " + ", ".join(failed)
 
 MARKET_DATES = {}   # report date -> {market: that market's own price date}
 
@@ -508,9 +533,18 @@ def build():
     print(f"   📅 {len(dates)} dates ({dates[0]} → {dates[-1]})")
     print(f"   🆕 {len(new_days)} new dates added")
 
+def tell_github(problem):
+    """Hands the problem to the workflow. The saved prices are still built and saved first;
+    harti_daily.yml then ends in red, so GitHub sends an email. (daily.yml does not stop.)"""
+    print(f"::warning title=HARTI::{problem}")
+    if os.environ.get("GITHUB_ENV"):
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+            f.write(f"HARTI_PROBLEM={problem}\n")
+
 if __name__=="__main__":
     if "--no-download" not in sys.argv:
-        download_today()
+        problem = download_today()
+        if problem: tell_github(problem)
     build()
     try:
         update_market_series(0 if "--rebuild-series" in sys.argv else SERIES_MAX_PARSE)

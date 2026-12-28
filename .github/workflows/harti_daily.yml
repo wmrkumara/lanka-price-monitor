@@ -45,3 +45,10 @@ jobs:
             git pull --rebase origin main
             git push origin main
           fi
+
+      # Last on purpose: everything above is saved first. Red = GitHub sends an email.
+      - name: Warn if HARTI could not be read
+        if: env.HARTI_PROBLEM != ''
+        run: |
+          echo "::error title=HARTI prices not updated::$HARTI_PROBLEM"
+          exit 1
