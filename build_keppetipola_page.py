@@ -270,7 +270,21 @@ const SITE=''', code)
                     st.append([no, 1 if base in ("Tomato", "Big onion", "Potato") else 0.5])
         code = code.replace(sm.group(0), "const STARTER=" + json.dumps(st) + ";")
     out = head + data + code
+    out = prices_first(out)
+    out = out.replace("කෑප්පෙටිපොළ", "කැප්පෙටිපොළ")   # one spelling, same as the menu
     return out, last, n_today
+
+
+def prices_first(out):
+    """Move the price list (heading, search, cards) above the adverts, summary and basket."""
+    block = re.search(r'<h2 id="tAll"></h2>.*?<div class="grid" id="grid"><div class="loading">[^<]*</div></div>\n', out, re.S)
+    target = next((t for t in ("<!-- Dinapala", "<!-- Price Chatbot promo") if t in out), None)
+    if not block or not target or out.index(target) > block.start():
+        return out      # layout changed: leave the page as it is
+    moved = block.group(0)
+    out = out[:block.start()] + out[block.end():]
+    i = out.rfind("\n", 0, out.index(target)) + 1
+    return out[:i] + moved + out[i:]
 
 
 def page():

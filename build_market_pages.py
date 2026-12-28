@@ -977,11 +977,16 @@ def market_page(market, hm, harti, cats, cbsl):
     else:
         h1 = f'<h1>🧺 {e(si)} එළවළු මිල අද</h1>'
         home_box = ""
+    alt_block = f'''<p class="alt">{e(en)} market price today – vegetable wholesale prices · {e(si)}{" (දබුල්ල)" if market == "Dambulla" else ""}{(" · " + SEARCH_SI[market]) if market in SEARCH_SI else ""} එලවලු මිල<br>{e(en.lower())} elawalu mila ada · {e(en.lower())} market rate today<br>{e(ta)} சந்தை விலை இன்று{("<br>" + ALT_EXTRA[market]) if market in ALT_EXTRA else ""}</p>'''
+    about_line = ""
+    if market == "Peliyagoda":
+        about_line = ('<p class="alt">මෙම පිටුවේ පැලියගොඩ (Manning) වෙළඳපොළ එළවළු හා මාළු තොග මිල ඇත. '
+                      'Peliyagoda vegetable and fish prices, with PDF download. பேலியகோட சந்தை விலை.</p>')
     body = f"""
 <p class="crumb"><a href="../index.html">TopGoviya.lk</a> / <a href="index.html">වෙළඳපොළ මිල</a> / {e(si)}</p>
 {h1}
 {home_box}{peli_answer(rows, last, crow, cd) if market == "Peliyagoda" else ""}
-<p class="alt">{e(en)} market price today – vegetable wholesale prices · {e(si)}{" (දබුල්ල)" if market == "Dambulla" else ""}{(" · " + SEARCH_SI[market]) if market in SEARCH_SI else ""} එලවලු මිල<br>{e(en.lower())} elawalu mila ada · {e(en.lower())} market rate today<br>{e(ta)} சந்தை விலை இன்று{("<br>" + ALT_EXTRA[market]) if market in ALT_EXTRA else ""}</p>
+{"" if market == "Peliyagoda" else alt_block}
 {cbsl_html if cbsl_first else ''}
 {harti_h2 if cbsl_first else ''}
 <p class="asof" style="margin-top:14px"><b>📦 තොග මිල / Wholesale</b> · 📍 {e(si)} ({e(en)}) · {fdate(d_(last),'si') if last else '—'} · {"DEC" if dec_day else "HARTI"}</p>
@@ -1003,6 +1008,7 @@ def market_page(market, hm, harti, cats, cbsl):
 <a class="cta" href="../wholesale.html">වෙළඳපොළ 10ක ප්‍රස්ථාර හා ලාභ ගණකය බලන්න / Charts &amp; calculator →</a>
 <h2>අනෙක් වෙළඳපොළ<span>Other markets</span></h2>
 <div class="rel">{others}</div>
+{about_line}
 """
     dtxt = fdate(d_(last), "en") if last else ""
     # The date in the title follows the newest price data on the page (never hardcoded)
@@ -1046,13 +1052,14 @@ def peli_answer(rows, last, crow, cd):
     bits = []
     if rows and last:
         veg = ", ".join(f"{hsi(r['name'])} රු. {money(r['min'])}–{money(r['max'])}" for r in rows[:5])
-        bits.append(f"HARTI තොග මිල ({fdate(d_(last), 'si')}): {veg}")
+        bits.append((d_(last), f"HARTI තොග මිල ({fdate(d_(last), 'si')}): {veg}"))
     fish = [(c, w) for c, w, r in (crow or []) if c.get("category") == "Fish" and w is not None][:3]
     if fish and cd:
         fl = ", ".join(f"{(CBSL_NAMES.get(c['name']) or {}).get('si', c['name'])} රු. {money(w)}" for c, w in fish)
-        bits.append(f"මාළු තොග මිල ({fdate(cd, 'si')}, මහ බැංකුව): {fl}")
+        bits.append((cd, f"මාළු තොග මිල ({fdate(cd, 'si')}, මහ බැංකුව): {fl}"))
     if not bits:
         return ""
+    bits = [text for _, text in sorted(bits, key=lambda b: b[0], reverse=True)]  # newest date first
     return ('<p style="background:var(--card,#fffdf7);border:1px solid var(--line,#e3d9c4);border-left:4px solid #0e4f4a;'
             'border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:15px;line-height:1.6">📌 <b>පැලියගොඩ (පෑලියගොඩ) වෙළඳපොළ මිල අද</b> — '
             + " · ".join(e(b) for b in bits)
