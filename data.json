@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T23:57:56",
+ "generated": "2026-12-29T16:40:11",
  "source": "Central Bank of Sri Lanka - Daily Price Report",
  "dates": [
   "2023-01-03",
@@ -824,7 +824,8 @@
   "2026-12-21",
   "2026-12-22",
   "2026-12-24",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
  "dateLabels": [
   "3 Jan",
@@ -1649,7 +1650,8 @@
   "21 Dec",
   "22 Dec",
   "24 Dec",
-  "28 Dec"
+  "28 Dec",
+  "29 Dec"
  ],
  "commodities": [
   {
@@ -2480,11 +2482,12 @@
     1055.0,
     1030.0,
     1180.0,
-    705.0
+    705.0,
+    645.0
    ],
    "markets": {
-    "Pettah": 700.0,
-    "Dambulla": 705.0,
+    "Pettah": 800.0,
+    "Dambulla": 645.0,
     "Narahenpita": 1200.0
    },
    "wholesaleMarket": "Dambulla",
@@ -3311,11 +3314,12 @@
     1025.0,
     1000.0,
     1150.0,
-    675.0
+    675.0,
+    615.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 600.0,
-    "Dambulla": 675.0
+    "Pettah": 700.0,
+    "Dambulla": 615.0
    }
   },
   {
@@ -4146,11 +4150,12 @@
     580.0,
     655.0,
     1030.0,
-    980.0
+    980.0,
+    830.0
    ],
    "markets": {
     "Pettah": 900.0,
-    "Dambulla": 980.0,
+    "Dambulla": 830.0,
     "Narahenpita": 1400.0
    },
    "wholesaleMarket": "Dambulla",
@@ -4977,11 +4982,12 @@
     550.0,
     625.0,
     1000.0,
-    950.0
+    950.0,
+    800.0
    ],
    "wholesaleMarkets": {
     "Pettah": 800.0,
-    "Dambulla": 950.0
+    "Dambulla": 800.0
    }
   },
   {
@@ -5812,11 +5818,12 @@
     555.0,
     555.0,
     555.0,
-    305.0
+    305.0,
+    245.0
    ],
    "markets": {
-    "Pettah": 500.0,
-    "Dambulla": 305.0,
+    "Pettah": 350.0,
+    "Dambulla": 245.0,
     "Narahenpita": 800.0
    },
    "wholesaleMarket": "Dambulla",
@@ -6643,11 +6650,12 @@
     525.0,
     525.0,
     525.0,
-    275.0
+    275.0,
+    215.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 400.0,
-    "Dambulla": 275.0
+    "Pettah": 250.0,
+    "Dambulla": 215.0
    }
   },
   {
@@ -7478,11 +7486,12 @@
     295.0,
     290.0,
     315.0,
-    220.0
+    220.0,
+    235.0
    ],
    "markets": {
     "Pettah": 350.0,
-    "Dambulla": 220.0,
+    "Dambulla": 235.0,
     "Narahenpita": 480.0
    },
    "wholesaleMarket": "Dambulla",
@@ -8309,11 +8318,12 @@
     265.0,
     260.0,
     285.0,
-    190.0
+    190.0,
+    205.0
    ],
    "wholesaleMarkets": {
     "Pettah": 250.0,
-    "Dambulla": 190.0
+    "Dambulla": 205.0
    }
   },
   {
@@ -9144,11 +9154,12 @@
     580.0,
     605.0,
     580.0,
-    755.0
+    755.0,
+    605.0
    ],
    "markets": {
     "Pettah": 1000.0,
-    "Dambulla": 755.0,
+    "Dambulla": 605.0,
     "Narahenpita": 1200.0
    },
    "wholesaleMarket": "Dambulla",
@@ -9975,11 +9986,12 @@
     550.0,
     575.0,
     550.0,
-    725.0
+    725.0,
+    575.0
    ],
    "wholesaleMarkets": {
     "Pettah": 900.0,
-    "Dambulla": 725.0
+    "Dambulla": 575.0
    }
   },
   {
@@ -10810,6 +10822,7 @@
     125.0,
     115.0,
     120.0,
+    110.0,
     110.0
    ],
    "markets": {
@@ -11641,10 +11654,11 @@
     95.0,
     85.0,
     90.0,
+    80.0,
     80.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 90.0,
+    "Pettah": 100.0,
     "Dambulla": 80.0
    }
   },
@@ -12476,11 +12490,12 @@
     285.0,
     255.0,
     315.0,
-    270.0
+    270.0,
+    315.0
    ],
    "markets": {
     "Pettah": 400.0,
-    "Dambulla": 270.0,
+    "Dambulla": 315.0,
     "Narahenpita": 600.0
    },
    "wholesaleMarket": "Dambulla",
@@ -13307,11 +13322,12 @@
     255.0,
     225.0,
     285.0,
-    240.0
+    240.0,
+    285.0
    ],
    "wholesaleMarkets": {
     "Pettah": 350.0,
-    "Dambulla": 240.0
+    "Dambulla": 285.0
    }
   },
   {
@@ -14142,11 +14158,12 @@
     880.0,
     855.0,
     805.0,
-    730.0
+    730.0,
+    515.0
    ],
    "markets": {
-    "Pettah": 900.0,
-    "Dambulla": 730.0,
+    "Pettah": 800.0,
+    "Dambulla": 515.0,
     "Narahenpita": 1400.0
    },
    "wholesaleMarket": "Dambulla",
@@ -14973,11 +14990,12 @@
     850.0,
     825.0,
     775.0,
-    700.0
+    700.0,
+    485.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 800.0,
-    "Dambulla": 700.0
+    "Pettah": 700.0,
+    "Dambulla": 485.0
    }
   },
   {
@@ -15808,11 +15826,12 @@
     330.0,
     240.0,
     405.0,
-    255.0
+    255.0,
+    220.0
    ],
    "markets": {
     "Pettah": 300.0,
-    "Dambulla": 255.0,
+    "Dambulla": 220.0,
     "Narahenpita": 1000.0
    },
    "wholesaleMarket": "Dambulla",
@@ -16639,11 +16658,12 @@
     300.0,
     210.0,
     375.0,
-    225.0
+    225.0,
+    190.0
    ],
    "wholesaleMarkets": {
     "Pettah": 200.0,
-    "Dambulla": 225.0
+    "Dambulla": 190.0
    }
   },
   {
@@ -17474,11 +17494,12 @@
     575.0,
     545.0,
     495.0,
-    null
+    null,
+    155.0
    ],
    "markets": {
     "Pettah": null,
-    "Dambulla": null,
+    "Dambulla": 155.0,
     "Narahenpita": null
    },
    "wholesaleMarket": "Dambulla",
@@ -18305,11 +18326,12 @@
     555.0,
     525.0,
     475.0,
-    null
+    null,
+    135.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 450.0,
-    "Dambulla": null
+    "Pettah": null,
+    "Dambulla": 135.0
    }
   },
   {
@@ -19104,6 +19126,7 @@
     500.0,
     500.0,
     500.0,
+    null,
     null,
     null,
     null,
@@ -19937,6 +19960,7 @@
     488.0,
     517.0,
     530.0,
+    null,
     null,
     null,
     null,
@@ -20806,6 +20830,7 @@
     350.0,
     190.0,
     215.0,
+    null,
     null
    ],
    "markets": {
@@ -21637,6 +21662,7 @@
     330.0,
     170.0,
     195.0,
+    null,
     null
    ],
    "wholesaleMarkets": {
@@ -22472,12 +22498,13 @@
     210.0,
     195.0,
     195.0,
-    190.0
+    190.0,
+    185.0
    ],
    "markets": {
-    "Pettah": 205.0,
-    "Dambulla": 190.0,
-    "Narahenpita": 320.0
+    "Pettah": 195.0,
+    "Dambulla": 185.0,
+    "Narahenpita": 280.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -23303,11 +23330,12 @@
     190.0,
     175.0,
     175.0,
-    170.0
+    170.0,
+    165.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 155.0,
-    "Dambulla": 170.0
+    "Pettah": 158.0,
+    "Dambulla": 165.0
    }
   },
   {
@@ -24138,12 +24166,13 @@
     430.0,
     395.0,
     425.0,
-    465.0
+    465.0,
+    345.0
    ],
    "markets": {
     "Pettah": 500.0,
-    "Dambulla": 465.0,
-    "Narahenpita": 600.0
+    "Dambulla": 345.0,
+    "Narahenpita": 660.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -24969,11 +24998,12 @@
     410.0,
     375.0,
     405.0,
-    445.0
+    445.0,
+    325.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 445.0,
-    "Dambulla": 445.0
+    "Pettah": 435.0,
+    "Dambulla": 325.0
    }
   },
   {
@@ -25804,12 +25834,13 @@
     300.0,
     310.0,
     265.0,
-    230.0
+    230.0,
+    255.0
    ],
    "markets": {
-    "Pettah": 342.0,
-    "Dambulla": 230.0,
-    "Narahenpita": 380.0
+    "Pettah": 328.0,
+    "Dambulla": 255.0,
+    "Narahenpita": 320.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -26635,11 +26666,12 @@
     280.0,
     290.0,
     245.0,
-    210.0
+    210.0,
+    235.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 292.0,
-    "Dambulla": 210.0
+    "Pettah": 295.0,
+    "Dambulla": 235.0
    }
   },
   {
@@ -27470,12 +27502,13 @@
     null,
     null,
     null,
-    2585.0
+    2585.0,
+    2545.0
    ],
    "markets": {
-    "Pettah": 2738.0,
-    "Dambulla": 2585.0,
-    "Narahenpita": 2720.0
+    "Pettah": 2725.0,
+    "Dambulla": 2545.0,
+    "Narahenpita": 2700.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -28301,11 +28334,12 @@
     null,
     null,
     null,
-    2555.0
+    2555.0,
+    2525.0
    ],
    "wholesaleMarkets": {
     "Pettah": 2480.0,
-    "Dambulla": 2555.0
+    "Dambulla": 2525.0
    }
   },
   {
@@ -29136,12 +29170,13 @@
     140.0,
     140.0,
     133.0,
+    150.0,
     150.0
    ],
    "markets": {
     "Pettah": 178.0,
     "Dambulla": 150.0,
-    "Narahenpita": 200.0
+    "Narahenpita": 220.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -29967,6 +30002,7 @@
     135.0,
     135.0,
     128.0,
+    145.0,
     145.0
    ],
    "wholesaleMarkets": {
@@ -30802,6 +30838,7 @@
     878.0,
     878.0,
     878.0,
+    878.0,
     878.0
    ],
    "markets": {
@@ -30811,6 +30848,7 @@
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -32465,6 +32503,7 @@
     258.0,
     258.0,
     258.0,
+    257.0,
     257.0
    ],
    "markets": {
@@ -32474,6 +32513,7 @@
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -34128,15 +34168,17 @@
     258.0,
     258.0,
     258.0,
-    257.0
+    257.0,
+    255.0
    ],
    "markets": {
     "Pettah": 239.0,
-    "Dambulla": 257.0,
+    "Dambulla": 255.0,
     "Narahenpita": 260.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -35791,15 +35833,17 @@
     43.0,
     46.0,
     46.0,
-    47.0
+    47.0,
+    48.0
    ],
    "markets": {
-    "Pettah": 47.0,
-    "Dambulla": 47.0,
-    "Narahenpita": 51.0
+    "Pettah": 48.0,
+    "Dambulla": 48.0,
+    "Narahenpita": 50.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -37454,6 +37498,7 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "markets": {
@@ -37610,6 +37655,7 @@
     1700.0,
     1700.0,
     1700.0,
+    null,
     null,
     null,
     null,
@@ -39118,10 +39164,11 @@
     1238.0,
     1238.0,
     1238.0,
-    1238.0
+    1238.0,
+    1250.0
    ],
    "markets": {
-    "Pettah": 1238.0,
+    "Pettah": 1250.0,
     "Narahenpita": 1600.0
    },
    "wholesaleMarket": "Pettah",
@@ -39947,6 +39994,7 @@
     1060.0,
     1070.0,
     1070.0,
+    1100.0,
     1100.0,
     1100.0
    ],
@@ -40782,12 +40830,13 @@
     135.0,
     140.0,
     130.0,
+    175.0,
     175.0
    ],
    "markets": {
     "Pettah": 180.0,
     "Dambulla": 175.0,
-    "Narahenpita": 280.0
+    "Narahenpita": 300.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -41613,6 +41662,7 @@
     105.0,
     110.0,
     100.0,
+    145.0,
     145.0
    ],
    "wholesaleMarkets": {
@@ -42448,12 +42498,13 @@
     135.0,
     155.0,
     130.0,
-    175.0
+    175.0,
+    385.0
    ],
    "markets": {
     "Pettah": 220.0,
-    "Dambulla": 175.0,
-    "Narahenpita": 290.0
+    "Dambulla": 385.0,
+    "Narahenpita": 300.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -43279,11 +43330,12 @@
     105.0,
     125.0,
     100.0,
-    145.0
+    145.0,
+    355.0
    ],
    "wholesaleMarkets": {
     "Pettah": 170.0,
-    "Dambulla": 145.0
+    "Dambulla": 355.0
    }
   },
   {
@@ -44114,12 +44166,13 @@
     265.0,
     190.0,
     295.0,
+    275.0,
     275.0
    ],
    "markets": {
     "Pettah": 275.0,
     "Dambulla": 275.0,
-    "Narahenpita": 350.0
+    "Narahenpita": 400.0
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
@@ -44945,6 +44998,7 @@
     235.0,
     160.0,
     265.0,
+    245.0,
     245.0
    ],
    "wholesaleMarkets": {
@@ -45780,6 +45834,7 @@
     200.0,
     200.0,
     200.0,
+    200.0,
     200.0
    ],
    "markets": {
@@ -45787,6 +45842,7 @@
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -47441,6 +47497,7 @@
     225.0,
     225.0,
     225.0,
+    225.0,
     225.0
    ],
    "markets": {
@@ -47448,6 +47505,7 @@
    },
    "wholesaleMarket": "Dambulla",
    "wholesaleSeries": [
+    null,
     null,
     null,
     null,
@@ -49102,6 +49160,7 @@
     240.0,
     240.0,
     240.0,
+    240.0,
     240.0
    ],
    "markets": {
@@ -49933,11 +49992,12 @@
     224.0,
     220.0,
     210.0,
-    220.0
+    220.0,
+    223.0
    ],
    "wholesaleMarkets": {
     "Pettah": 230.0,
-    "Marandagahamula": 220.0
+    "Marandagahamula": 223.0
    }
   },
   {
@@ -50766,6 +50826,7 @@
     235.0,
     235.0,
     null,
+    230.0,
     230.0,
     230.0,
     230.0
@@ -51599,6 +51660,7 @@
     187.0,
     188.0,
     188.0,
+    190.0,
     190.0
    ],
    "wholesaleMarkets": {
@@ -52434,6 +52496,7 @@
     null,
     190.0,
     190.0,
+    190.0,
     190.0
    ],
    "markets": {
@@ -53265,11 +53328,12 @@
     180.0,
     179.0,
     177.0,
-    180.0
+    180.0,
+    178.0
    ],
    "wholesaleMarkets": {
     "Pettah": 177.0,
-    "Marandagahamula": 180.0
+    "Marandagahamula": 178.0
    }
   },
   {
@@ -54098,6 +54162,7 @@
     225.0,
     225.0,
     null,
+    190.0,
     190.0,
     190.0,
     190.0
@@ -54931,6 +54996,7 @@
     205.0,
     203.0,
     203.0,
+    195.0,
     195.0
    ],
    "wholesaleMarkets": {
@@ -55595,6 +55661,7 @@
     null,
     null,
     null,
+    240.0,
     240.0,
     240.0,
     240.0,
@@ -56596,6 +56663,7 @@
     223.0,
     223.0,
     223.0,
+    223.0,
     223.0
    ],
    "wholesaleMarkets": {
@@ -57431,6 +57499,7 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "markets": {
@@ -57814,6 +57883,7 @@
     null,
     null,
     217.0,
+    null,
     null,
     null,
     null,
@@ -59096,6 +59166,7 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "markets": {
@@ -59492,6 +59563,7 @@
     null,
     220.0,
     220.0,
+    null,
     null,
     null,
     null,
@@ -60761,11 +60833,12 @@
     1680.0,
     1580.0,
     1580.0,
+    1580.0,
     1580.0
    ],
    "markets": {
     "Negombo": 1580.0,
-    "Narahenpita": 2700.0
+    "Narahenpita": 2660.0
    },
    "wholesaleMarket": "Negombo",
    "wholesaleSeries": [
@@ -61590,6 +61663,7 @@
     1100.0,
     1100.0,
     1000.0,
+    1100.0,
     1100.0,
     1100.0
    ],
@@ -62426,6 +62500,7 @@
     2400.0,
     2400.0,
     2400.0,
+    2400.0,
     2400.0
    ],
    "markets": {
@@ -63256,11 +63331,12 @@
     1650.0,
     1700.0,
     1700.0,
-    1700.0
+    1700.0,
+    1750.0
    ],
    "wholesaleMarkets": {
-    "Peliyagoda": 2200.0,
-    "Negombo": 1700.0
+    "Peliyagoda": null,
+    "Negombo": 1750.0
    }
   },
   {
@@ -64091,6 +64167,7 @@
     1440.0,
     1360.0,
     1340.0,
+    1440.0,
     1440.0
    ],
    "markets": {
@@ -64921,6 +64998,7 @@
     900.0,
     1000.0,
     1000.0,
+    1100.0,
     1100.0
    ],
    "wholesaleMarkets": {
@@ -65756,11 +65834,12 @@
     null,
     null,
     2610.0,
+    2550.0,
     2550.0
    ],
    "markets": {
     "Negombo": 2550.0,
-    "Narahenpita": 1500.0
+    "Narahenpita": 1860.0
    },
    "wholesaleMarket": "Peliyagoda",
    "wholesaleSeries": [
@@ -66586,6 +66665,7 @@
     null,
     null,
     1500.0,
+    1200.0,
     1200.0
    ],
    "wholesaleMarkets": {
@@ -67421,6 +67501,7 @@
     760.0,
     780.0,
     620.0,
+    660.0,
     660.0
    ],
    "markets": {
@@ -68251,6 +68332,7 @@
     600.0,
     700.0,
     470.0,
+    500.0,
     500.0
    ],
    "wholesaleMarkets": {
@@ -69086,11 +69168,12 @@
     1180.0,
     1160.0,
     1200.0,
-    1380.0
+    1380.0,
+    1460.0
    ],
    "markets": {
-    "Negombo": 1380.0,
-    "Narahenpita": 1500.0
+    "Negombo": 1460.0,
+    "Narahenpita": null
    },
    "wholesaleMarket": "Negombo",
    "wholesaleSeries": [
@@ -69916,11 +69999,12 @@
     900.0,
     900.0,
     950.0,
-    1100.0
+    1100.0,
+    1200.0
    ],
    "wholesaleMarkets": {
-    "Peliyagoda": 800.0,
-    "Negombo": 1100.0
+    "Peliyagoda": null,
+    "Negombo": 1200.0
    }
   },
   {
@@ -70751,11 +70835,12 @@
     980.0,
     1060.0,
     null,
+    1380.0,
     1380.0
    ],
    "markets": {
     "Negombo": 1380.0,
-    "Narahenpita": 1420.0
+    "Narahenpita": 1380.0
    },
    "wholesaleMarket": "Negombo",
    "wholesaleSeries": [
@@ -71581,6 +71666,7 @@
     800.0,
     850.0,
     null,
+    1100.0,
     1100.0
    ],
    "wholesaleMarkets": {
@@ -72416,10 +72502,11 @@
     2400.0,
     2400.0,
     2400.0,
-    2400.0
+    2400.0,
+    2367.0
    ],
    "markets": {
-    "Pettah": 2400.0,
+    "Pettah": 2367.0,
     "Narahenpita": null
    },
    "wholesaleMarket": "Pettah",
@@ -73246,6 +73333,7 @@
     1988.0,
     1988.0,
     2013.0,
+    1990.0,
     1990.0
    ],
    "wholesaleMarkets": {
@@ -74080,11 +74168,12 @@
     725.0,
     685.0,
     695.0,
-    645.0
+    645.0,
+    570.0
    ],
    "markets": {
-    "Pettah": 825.0,
-    "Dambulla": 645.0,
+    "Pettah": 800.0,
+    "Dambulla": 570.0,
     "Narahenpita": 1000.0
    },
    "wholesaleMarket": "Dambulla",
@@ -74911,11 +75000,12 @@
     705.0,
     665.0,
     675.0,
-    625.0
+    625.0,
+    550.0
    ],
    "wholesaleMarkets": {
-    "Pettah": 675.0,
-    "Dambulla": 625.0
+    "Pettah": 613.0,
+    "Dambulla": 550.0
    }
   }
  ]
