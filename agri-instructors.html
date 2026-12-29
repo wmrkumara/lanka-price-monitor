@@ -38,6 +38,10 @@ dl{margin:0}dl div{padding:8px 0;border-top:1px solid var(--line)}dt{font-size:1
 .msg{display:none;margin:10px 0 0;font-size:14px;color:#8a3b00;font-weight:600}
 ol,ul{margin:6px 0;padding-left:22px}
 .warn{border-left:4px solid var(--gold)}
+label{display:block;font-weight:700;font-size:15px;margin-top:14px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid #cdbf9f;border-radius:10px;background:#fff;color:var(--ink);margin-top:4px}
+label.ok{display:flex;gap:10px;align-items:flex-start;font-weight:400}label.ok input{width:22px;height:22px;flex:0 0 22px;margin:2px 0 0}
+.hint{font-size:13px;color:var(--muted)}
 .foot{margin-top:24px;font-size:14px}.foot a{color:var(--petrol);margin-right:16px}
 </style>
 </head>
@@ -68,10 +72,29 @@ ol,ul{margin:6px 0;padding-left:22px}
 <h2 data-t="howH"></h2>
 <ol><li data-t="how1"></li><li data-t="how2"></li><li data-t="how3"></li></ol>
 
-<section class="card">
+<section class="card" id="join">
   <h2 style="margin-top:0" data-t="joinH"></h2>
   <p class="lead" data-t="joinP"></p>
-  <a class="btn" id="joinBtn" href="#" target="_blank" rel="noopener" data-t="joinB"></a>
+  <form id="reg" novalidate>
+    <label for="f_name" data-t="l_name"></label>
+    <input id="f_name" name="name" maxlength="120" required autocomplete="name">
+    <label for="f_dist" data-t="l_dist"></label>
+    <input id="f_dist" name="dist" maxlength="120" required>
+    <label for="f_crop" data-t="l_crop"></label>
+    <input id="f_crop" name="crop" maxlength="120" required>
+    <label for="f_served" data-t="l_served"></label>
+    <input id="f_served" name="served" maxlength="120" required>
+    <label for="f_years" data-t="l_years"></label>
+    <input id="f_years" name="years" maxlength="120" required inputmode="numeric">
+    <label for="f_lang" data-t="l_lang"></label>
+    <input id="f_lang" name="lang" maxlength="120" required>
+    <label for="f_fee" data-t="l_fee"></label>
+    <input id="f_fee" name="fee" maxlength="120">
+    <label class="ok"><input type="checkbox" id="f_ok" required><span data-t="consent"></span></label>
+    <p class="msg" id="regErr" role="alert" data-t="err"></p>
+    <button type="submit" class="btn" data-t="joinB"></button>
+    <p class="hint" data-t="hint"></p>
+  </form>
 </section>
 
 <section class="card warn"><p class="lead" data-t="warn"></p></section>
@@ -79,26 +102,23 @@ ol,ul{margin:6px 0;padding-left:22px}
 </main>
 <script>
 var T={
-si:{title:"කෘෂිකර්ම උපදේශකයා හමුවන්න",h1:"ඔබේ කෘෂිකර්ම උපදේශකයා හමුවන්න",lead:"අත්දැකීම් ඇති විශ්‍රාමික කෘෂිකර්ම උපදේශකවරුන් WhatsApp හරහා සෘජුවම සම්බන්ධ කරගන්න.",
+si:{l_name:"ඔබේ නම",l_dist:"දිස්ත්‍රික්කය",l_crop:"විශේෂඥ බෝග",l_served:"සේවය කළ ප්‍රදේශ",l_years:"අත්දැකීම් (වසර ගණන)",l_lang:"කතා කළ හැකි භාෂා",l_fee:"ගාස්තුව (අවශ්‍ය නම් පමණක්)",consent:"මගේ නම, ඉහත විස්තර සහ WhatsApp අංකය TopGoviya.lk හි පළ කිරීමට එකඟ වෙමි. ඕනෑම වේලාවක ඉවත් කරන්න කියා ඉල්ලිය හැකියි.",err:"කරුණාකර විස්තර පුරවා එකඟතාව සලකුණු කරන්න.",hint:"බොත්තම එබූ විට ඔබේ WhatsApp විවෘත වේ. එහි \"Send\" ඔබන්න. මෙම වෙබ් අඩවිය කිසිවක් ගබඩා නොකරයි.",head:"TopGoviya – උපදේශක ලියාපදිංචිය",title:"කෘෂිකර්ම උපදේශකයා හමුවන්න",h1:"ඔබේ කෘෂිකර්ම උපදේශකයා හමුවන්න",lead:"අත්දැකීම් ඇති විශ්‍රාමික කෘෂිකර්ම උපදේශකවරුන් WhatsApp හරහා සෘජුවම සම්බන්ධ කරගන්න.",
 sample:"ආදර්ශ පැතිකඩ – සැබෑ පුද්ගලයෙක් නොවේ",name:"උපදේශකගේ නම",role:"විශ්‍රාමික කෘෂිකර්ම උපදේශක",kDist:"දිස්ත්‍රික්කය",vDist:"මාතලේ",kCrop:"විශේෂඥ බෝග",vCrop:"එළවළු, මිරිස්, ලොකු ළූණු",kExp:"අත්දැකීම්",vExp:"වසර 25ක්",kLang:"භාෂා",vLang:"සිංහල, ඉංග්‍රීසි",kFee:"ගාස්තුව",vFee:"උපදේශකයා සමඟ කතා කර තීරණය කරන්න",
-ask:"WhatsApp හරහා අහන්න",sampleMsg:"මෙය ආදර්ශයක් පමණි. තවම මෙහි සැබෑ අංකයක් නැත.",
+ask:"WhatsApp එකෙන් අහන්න",sampleMsg:"මෙය ආදර්ශයක් පමණි. තවම මෙහි සැබෑ අංකයක් නැත.",
 howH:"මෙය ක්‍රියා කරන ආකාරය",how1:"ඔබේ ප්‍රදේශයට සහ බෝගයට ගැළපෙන උපදේශකයෙක් තෝරන්න.",how2:"WhatsApp හරහා ඔබේ ප්‍රශ්නය යවන්න.",how3:"ගාස්තුවක් තිබේ නම් කලින්ම එකඟ වන්න.",
-joinH:"ඔබ විශ්‍රාමික කෘෂිකර්ම උපදේශකවරයෙක්ද?",joinP:"ඔබේ අත්දැකීම් ගොවීන්ට ලබා දෙන්න. ලැයිස්තුගත වීම නොමිලේ. ඔබේ කැමැත්තෙන් තොරව කිසිවක් පළ නොකෙරේ.",joinB:"එක්වීමට WhatsApp කරන්න",
-joinMsg:"ආයුබෝවන්, මම විශ්‍රාමික කෘෂිකර්ම උපදේශකවරයෙක්. TopGoviya හි ලැයිස්තුගත වීමට කැමතියි.",
+joinH:"ඔබ විශ්‍රාමික කෘෂිකර්ම උපදේශකවරයෙක්ද?",joinP:"ඔබේ අත්දැකීම් ගොවීන්ට ලබා දෙන්න. ලැයිස්තුගත වීම නොමිලේ. ඔබේ කැමැත්තෙන් තොරව කිසිවක් පළ නොකෙරේ.",joinB:"WhatsApp එකෙන් යවන්න",
 warn:"TopGoviya.lk ගොවීන් සහ උපදේශකවරුන් හඳුන්වා දීම පමණක් කරයි. අපි බෝග උපදෙස් ලබා නොදෙන අතර කිසිදු උපදෙසක් සහතික නොකරයි. ගාස්තු ගැන උපදේශකයා සමඟ සෘජුවම එකඟ වන්න.",home:"← අද මිල ගණන්",priv:"පෞද්ගලිකත්වය"},
-ta:{title:"உங்கள் விவசாய ஆலோசகரைச் சந்தியுங்கள்",h1:"உங்கள் விவசாய ஆலோசகரைச் சந்தியுங்கள்",lead:"அனுபவமுள்ள ஓய்வுபெற்ற விவசாய ஆலோசகர்களை WhatsApp மூலம் நேரடியாகத் தொடர்பு கொள்ளுங்கள்.",
+ta:{l_name:"உங்கள் பெயர்",l_dist:"மாவட்டம்",l_crop:"சிறப்புப் பயிர்கள்",l_served:"பணியாற்றிய பகுதிகள்",l_years:"அனுபவம் (ஆண்டுகள்)",l_lang:"பேசக்கூடிய மொழிகள்",l_fee:"கட்டணம் (விருப்பம்)",consent:"எனது பெயர், மேலே உள்ள விவரங்கள் மற்றும் WhatsApp எண்ணை TopGoviya.lk இல் வெளியிட சம்மதிக்கிறேன். எப்போது வேண்டுமானாலும் நீக்கக் கேட்கலாம்.",err:"விவரங்களை நிரப்பி சம்மதத்தைக் குறிக்கவும்.",hint:"பொத்தானை அழுத்தியதும் உங்கள் WhatsApp திறக்கும். அங்கே \"Send\" அழுத்துங்கள். இந்த இணையதளம் எதையும் சேமிப்பதில்லை.",head:"TopGoviya – ஆலோசகர் பதிவு",title:"உங்கள் விவசாய ஆலோசகரைச் சந்தியுங்கள்",h1:"உங்கள் விவசாய ஆலோசகரைச் சந்தியுங்கள்",lead:"அனுபவமுள்ள ஓய்வுபெற்ற விவசாய ஆலோசகர்களை WhatsApp மூலம் நேரடியாகத் தொடர்பு கொள்ளுங்கள்.",
 sample:"மாதிரி விவரம் – உண்மையான நபர் அல்ல",name:"ஆலோசகரின் பெயர்",role:"ஓய்வுபெற்ற விவசாய ஆலோசகர்",kDist:"மாவட்டம்",vDist:"மாத்தளை",kCrop:"சிறப்புப் பயிர்கள்",vCrop:"காய்கறிகள், மிளகாய், பெரிய வெங்காயம்",kExp:"அனுபவம்",vExp:"25 ஆண்டுகள்",kLang:"மொழிகள்",vLang:"சிங்களம், ஆங்கிலம்",kFee:"கட்டணம்",vFee:"ஆலோசகருடன் பேசி முடிவு செய்யுங்கள்",
 ask:"WhatsApp மூலம் கேளுங்கள்",sampleMsg:"இது ஒரு மாதிரி மட்டுமே. இங்கே இன்னும் உண்மையான எண் இல்லை.",
 howH:"இது எப்படி வேலை செய்கிறது",how1:"உங்கள் பகுதிக்கும் பயிருக்கும் பொருத்தமான ஆலோசகரைத் தேர்ந்தெடுங்கள்.",how2:"உங்கள் கேள்வியை WhatsApp மூலம் அனுப்புங்கள்.",how3:"கட்டணம் இருந்தால் முன்கூட்டியே ஒப்புக்கொள்ளுங்கள்.",
-joinH:"நீங்கள் ஓய்வுபெற்ற விவசாய ஆலோசகரா?",joinP:"உங்கள் அனுபவத்தை விவசாயிகளுக்கு வழங்குங்கள். பட்டியலில் சேர்வது இலவசம். உங்கள் சம்மதம் இல்லாமல் எதுவும் வெளியிடப்படாது.",joinB:"சேர WhatsApp செய்யுங்கள்",
-joinMsg:"வணக்கம், நான் ஓய்வுபெற்ற விவசாய ஆலோசகர். TopGoviya பட்டியலில் சேர விரும்புகிறேன்.",
+joinH:"நீங்கள் ஓய்வுபெற்ற விவசாய ஆலோசகரா?",joinP:"உங்கள் அனுபவத்தை விவசாயிகளுக்கு வழங்குங்கள். பட்டியலில் சேர்வது இலவசம். உங்கள் சம்மதம் இல்லாமல் எதுவும் வெளியிடப்படாது.",joinB:"WhatsApp மூலம் அனுப்புங்கள்",
 warn:"TopGoviya.lk விவசாயிகளையும் ஆலோசகர்களையும் அறிமுகப்படுத்துவது மட்டுமே செய்கிறது. நாங்கள் பயிர் ஆலோசனை வழங்குவதில்லை, எந்த ஆலோசனைக்கும் உத்தரவாதம் அளிப்பதில்லை. கட்டணத்தை ஆலோசகருடன் நேரடியாக ஒப்புக்கொள்ளுங்கள்.",home:"← இன்றைய விலைகள்",priv:"தனியுரிமை"},
-en:{title:"Meet your agriculture instructor",h1:"Meet your agriculture instructor",lead:"Contact experienced, retired agriculture instructors directly on WhatsApp.",
+en:{l_name:"Your name",l_dist:"District",l_crop:"Crops you know well",l_served:"Areas where you served",l_years:"Experience (years)",l_lang:"Languages you speak",l_fee:"Fee (optional)",consent:"I agree to TopGoviya.lk publishing my name, the details above and my WhatsApp number. I can ask to have them removed at any time.",err:"Please fill in the details and tick the consent box.",hint:"The button opens your WhatsApp. Press \"Send\" there. This website stores nothing.",head:"TopGoviya – instructor registration",title:"Meet your agriculture instructor",h1:"Meet your agriculture instructor",lead:"Contact experienced, retired agriculture instructors directly on WhatsApp.",
 sample:"SAMPLE PROFILE – not a real person",name:"Instructor's name",role:"Retired agriculture instructor",kDist:"District",vDist:"Matale",kCrop:"Crops",vCrop:"Vegetables, chilli, big onion",kExp:"Experience",vExp:"25 years",kLang:"Languages",vLang:"Sinhala, English",kFee:"Fee",vFee:"Agree it with the instructor",
 ask:"Ask on WhatsApp",sampleMsg:"This is only a sample. There is no real number here yet.",
 howH:"How it works",how1:"Choose an instructor who knows your area and crop.",how2:"Send your question on WhatsApp.",how3:"If there is a fee, agree it first.",
-joinH:"Are you a retired agriculture instructor?",joinP:"Share your experience with farmers. Listing is free. Nothing is published without your consent.",joinB:"WhatsApp us to join",
-joinMsg:"Hello, I am a retired agriculture instructor. I would like to be listed on TopGoviya.",
+joinH:"Are you a retired agriculture instructor?",joinP:"Share your experience with farmers. Listing is free. Nothing is published without your consent.",joinB:"Send by WhatsApp",
 warn:"TopGoviya.lk only introduces farmers and instructors. We do not give crop advice and do not guarantee any advice. Agree any fee directly with the instructor.",home:"← Today's prices",priv:"Privacy"}
 };
 (function(){
@@ -108,10 +128,19 @@ if(T[q])lang=q;
 function apply(l){var t=T[l];document.documentElement.lang=l;document.title=t.title+" | TopGoviya.lk";
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.getAttribute("data-t")]});
 document.querySelectorAll(".lang button").forEach(function(b){var on=b.getAttribute("data-lang")===l;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
-document.getElementById("joinBtn").href="https://wa.me/"+WA+"?text="+encodeURIComponent(t.joinMsg);
+lang=l;
 try{localStorage.setItem("tg-contact-lang",l)}catch(e){}}
 document.querySelector(".lang").addEventListener("click",function(e){var b=e.target.closest("button[data-lang]");if(b)apply(b.getAttribute("data-lang"))});
 document.getElementById("sampleBtn").onclick=function(){document.getElementById("sampleMsg").style.display="block"};
+var F=["name","dist","crop","served","years","lang","fee"];
+document.getElementById("reg").addEventListener("submit",function(e){
+e.preventDefault();var t=T[lang],err=document.getElementById("regErr"),bad=null,lines=[t.head,""];
+F.forEach(function(k){var el=document.getElementById("f_"+k),v=el.value.trim();if(!v&&el.required&&!bad)bad=el;if(v)lines.push(t["l_"+k]+": "+v)});
+var ok=document.getElementById("f_ok");if(!bad&&!ok.checked)bad=ok;
+if(bad){err.style.display="block";bad.focus();return}
+err.style.display="none";lines.push("","✔ "+t.consent);
+try{if(window.tgEvent)tgEvent("instructor_apply",{language:lang})}catch(x){}
+window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener")});
 apply(lang);
 })();
 </script>
