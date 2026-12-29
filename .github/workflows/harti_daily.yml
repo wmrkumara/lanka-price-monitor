@@ -47,8 +47,12 @@ jobs:
           fi
 
       # Last on purpose: everything above is saved first. Red = GitHub sends an email.
+      # Red on Mondays (UTC) only; on other days a yellow warning and the run stays green.
       - name: Warn if HARTI could not be read
         if: env.HARTI_PROBLEM != ''
         run: |
-          echo "::error title=HARTI prices not updated::$HARTI_PROBLEM"
-          exit 1
+          if [ "$(date -u +%u)" = "1" ]; then
+            echo "::error title=HARTI prices not updated::$HARTI_PROBLEM"
+            exit 1
+          fi
+          echo "::warning title=HARTI prices not updated::$HARTI_PROBLEM"
