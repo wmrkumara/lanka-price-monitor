@@ -980,13 +980,17 @@ def market_page(market, hm, harti, cats, cbsl):
         home_box = ""
     alt_block = f'''<p class="alt">{e(en)} market price today – vegetable wholesale prices · {e(si)}{" (දබුල්ල)" if market == "Dambulla" else ""}{(" · " + SEARCH_SI[market]) if market in SEARCH_SI else ""} එලවලු මිල<br>{e(en.lower())} elawalu mila ada · {e(en.lower())} market rate today<br>{e(ta)} சந்தை விலை இன்று{("<br>" + ALT_EXTRA[market]) if market in ALT_EXTRA else ""}</p>'''
     about_line = ""
+    fish_link = ""
+    if market == "Peliyagoda" and os.path.exists(os.path.join(OUT_DIR, "peliyagoda-fish.html")):
+        fish_link = ('<a class="cta" style="margin:0 0 12px" href="peliyagoda-fish.html">'
+                     'පෑලියගොඩ මාළු මිල අද / Peliyagoda fish market price today</a>')
     if market == "Peliyagoda":
         about_line = ('<p class="alt">මෙම පිටුවේ පැලියගොඩ (Manning) වෙළඳපොළ එළවළු හා මාළු තොග මිල ඇත. '
                       'Peliyagoda vegetable and fish prices, with PDF download. பேலியகோட சந்தை விலை.</p>')
     body = f"""
 <p class="crumb"><a href="../index.html">TopGoviya.lk</a> / <a href="index.html">වෙළඳපොළ මිල</a> / {e(si)}</p>
 {h1}
-{home_box}{peli_answer(rows, last, crow, cd) if market == "Peliyagoda" else ""}
+{fish_link}{home_box}{peli_answer(rows, last, crow, cd) if market == "Peliyagoda" else ""}
 {"" if market == "Peliyagoda" else alt_block}
 {cbsl_html if cbsl_first else ''}
 {harti_h2 if cbsl_first else ''}
