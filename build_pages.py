@@ -690,6 +690,9 @@ def commodity_page(c, dates, latest_idx, all_items):
                     f'<a href="../wholesale.html">HARTI වෙළඳපොළ 10ක තොග මිල →</a></p>')
     else:
         duo_html = '<p class="asof" style="margin-top:6px"><a href="../wholesale.html">HARTI තොග මිල බලන්න / See HARTI wholesale prices →</a></p>'
+    if name in ("Kelawalla", "Thalapath", "Balaya", "Paraw", "Salaya", "Hurulla", "Linna"):
+        duo_html += ('<p class="asof" style="margin-top:6px">🐟 <a href="../market/peliyagoda-fish.html">පෑලියගොඩ මාළු තොග මිල '
+                     '/ Peliyagoda fish wholesale prices →</a></p>')
     if mkt == "Dambulla" or (wl and wmkt == "Dambulla"):
         duo_html += ('<p class="asof" style="margin-top:6px">📍 <a href="/">දඹුල්ල වෙළඳපොළ අද මිල ගණන් '
                      '/ Dambulla market prices today →</a></p>')

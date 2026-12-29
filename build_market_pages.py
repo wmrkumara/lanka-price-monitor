@@ -290,6 +290,7 @@ DESC_LEAD = {
 }
 ALT_EXTRA = {
     "Keppetipola": "keppetipola economic centre vegetable price list today · PDF download",
+    "Thambuththegama": "Thambuththegama is also spelled Thambuttegama.",
     "Peliyagoda": "peliyagoda &amp; pettah (manning market) vegetable and fish price list today · PDF download",
 }
 
@@ -1064,10 +1065,20 @@ def peli_answer(rows, last, crow, cd):
         bits.append((cd, f"මාළු තොග මිල ({fdate(cd, 'si')}, මහ බැංකුව): {fl}"))
     if not bits:
         return ""
+    # the same prices in English, for people who search "Peliyagoda fish market" / "vegetable market"
+    en_bits = []
+    if fish and cd:
+        fe = ", ".join(f"{c['name']} Rs. {money(w)}" for c, w in fish)
+        en_bits.append(f"Peliyagoda fish market, wholesale ({fdate(cd, 'en')}, Central Bank): {fe}.")
+    if rows and last:
+        ve = ", ".join(f"{r['name']} Rs. {money(r['min'])}–{money(r['max'])}" for r in rows[:3])
+        en_bits.append(f"Peliyagoda (Manning) vegetable market, wholesale ({fdate(d_(last), 'en')}, HARTI): {ve}.")
+    en_line = f'<span lang="en" style="display:block;margin-top:6px">{e(" ".join(en_bits))} Rs. per kg.</span>'
     bits = [text for _, text in sorted(bits, key=lambda b: b[0], reverse=True)]  # newest date first
     return ('<p style="background:var(--card,#fffdf7);border:1px solid var(--line,#e3d9c4);border-left:4px solid #0e4f4a;'
             'border-radius:10px;padding:10px 12px;margin:8px 0 12px;font-size:15px;line-height:1.6">📌 <b>පැලියගොඩ (පෑලියගොඩ) වෙළඳපොළ මිල අද</b> — '
             + " · ".join(e(b) for b in bits)
+            + en_line
             + ' <span style="display:block;margin-top:4px;font-size:12px;color:var(--muted,#6f675a)">කි.ග්‍රෑ. එකක මිල (රු.) · '
               'මූලාශ්‍රය: HARTI, ශ්‍රී ලංකා මහ බැංකුව · Peliyagoda market price today.</span></p>')
 

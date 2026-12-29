@@ -416,7 +416,8 @@ def spice_page(dea, sp):
 
     hi_txt_si = f" (ඉහළම රු. {money(g1h)})" if g1h else ""
     hi_txt_en = f" (highest Rs. {money(g1h)})" if g1h else ""
-    s_si = (f"{fdate(d,'si')} සතියේ DEA වාර්තාව අනුව {main_si} {U_si} එකක ජාතික සාමාන්‍ය ගොවිපළ මිල රු. {money(g1)}{hi_txt_si}.")
+    named_si = main_si if si in main_si else f"{si} ({main_si})"  # say which crop, not only the grade
+    s_si = (f"{fdate(d,'si')} සතියේ DEA වාර්තාව අනුව {named_si} {U_si} එකක ජාතික සාමාන්‍ය ගොවිපළ මිල රු. {money(g1)}{hi_txt_si}.")
     s_en = (f"In the DEA report for the week of {fdate(d,'en')}, the national average farm gate price of {main_en} "
             f"was Rs. {money(g1)} per {U_en}{hi_txt_en}.")
     s_ta = f"{fdate(d,'ta')} வார DEA அறிக்கையின்படி {ta} ({main_en}) தேசிய சராசரி பண்ணை விலை ரூ. {money(g1)} / {U_en}."
@@ -727,6 +728,9 @@ def spice_page_en(dea, sp, cfg, dei):
              + (f"That is {'up' if cls_main == 'up' else 'down' if cls_main == 'down' else 'unchanged'} from Rs. {money(g1p)} "
                 f"in the previous DEA report (week of {fdate(dp,'en')})" + (f" ({t_main})" if cls_main != "flat" else "") + ". " if g1p else "")
              + (f"A year earlier ({fdate(d_(ya['date']),'en')}) it was Rs. {money(yv)}." if yv else ""))
+    alba = N(cur, "Alba") if c == "cinnamon" else None
+    if alba:  # many people search the Alba price by name
+        story += f" The top grade, Alba, averaged Rs. {money(alba)} per kg that week."
 
     faq = [(f"What is the {cfg['name']} price today?",
             f"For the week of {fdate(d,'en')}, {main_name} averaged Rs. {money(g1)} per kg at the farm gate in Sri Lanka "
