@@ -40,7 +40,8 @@
       { h: '/breakeven.html',      i: '🧮', si: 'ලාභ අලාභ',     ta: 'இலாப நட்டம்',      en: 'Break-even' },
       { h: '/loan-calculator.html',i: '🏦', si: 'ණය ගණකය',      ta: 'கடன் கணிப்பான்',   en: 'Loan calculator' },
       { h: '/weather.html',        i: '🌤️', si: 'කාලගුණය',      ta: 'காலநிலை',          en: 'Weather' },
-      { h: '/krushi-pola.html',    i: '🧺', si: 'කෘෂි පොළ',     ta: 'க்ருஷி பொல',       en: 'Krushi Pola' }
+      { h: '/krushi-pola.html',    i: '🧺', si: 'කෘෂි පොළ',     ta: 'க்ருஷி பொல',       en: 'Krushi Pola' },
+      { h: '/agri-instructors.html', i: '👨‍🌾', si: 'කෘෂි උපදේශක', ta: 'விவசாய ஆலோசகர்', en: 'Agri instructors', n: 1 }
     ]},
     { si: 'තොරතුරු', ta: 'தகவல்', en: 'Information', items: [
       { h: '/reports.html',           i: '📄', si: 'මිල වාර්තා',          ta: 'விலை அறிக்கைகள்',      en: 'Price reports' },
