@@ -147,6 +147,7 @@ def seo_today_html(db, last):
     unit = {"kg": "කි.ග්‍රෑ.", "nut": "ගෙඩිය", "bundle": "මිටිය"}
     day = db["days"][last]
     rows = sorted((v["pop"], k) for k, v in names.items() if k in day and day[k])
+    n_items = sum(1 for k in day if day[k] and not names.get(k, {}).get("hide"))
     parts = []
     for _, k in rows[:30]:
         lo, hi = day[k]
@@ -161,10 +162,10 @@ def seo_today_html(db, last):
     en_date = f"{d.day} {d.strftime('%B')} {d.year}"
     en = ('<p lang="en"><b>Dambulla market price today — ' + en_date + "</b> (Dambulla Dedicated Economic Centre wholesale price list, "
           "min–max, today's vegetable prices in Sri Lanka): " + " · ".join(en_parts)
-          + " — full Dambulla market price list of " + str(len(day)) + " items above (tap EN at the top for English)."
+          + " — full Dambulla market price list of " + str(n_items) + " items above (tap EN at the top for English)."
           + ' <a href="en/dambulla-market-price-today.html">Dambulla market price today in English →</a></p>')
     return ("<p><b>දඹුල්ල එලවලු මිල අද — " + si_date(last) + "</b> (දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානය, තොග මිල, අවම–උපරිම): "
-            + " · ".join(parts) + " — භාණ්ඩ " + str(len(day)) + " ක සම්පූර්ණ ලැයිස්තුව ඉහත.</p>" + en
+            + " · ".join(parts) + " — භාණ්ඩ " + str(n_items) + " ක සම්පූර්ණ ලැයිස්තුව ඉහත.</p>" + en
             + '<p>🍍 <a href="dambulla-fruit-price.html">දඹුල්ල පලතුරු මිල අද</a> (Dambulla fruit price today)</p>'
             + (f'<p>📄 <a href="{PDF_URL}?v={last}">දඹුල්ල එලවලු මිල ලැයිස්තුව PDF — {si_date(last)}</a>'
                f' (Dambulla market price list today PDF, Sinhala &amp; English)</p>' if os.path.exists(PDF) else ""))
