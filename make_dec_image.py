@@ -566,7 +566,7 @@ def en_page_html(db, names, last):
     top_txt = ", ".join(f"{names[k]['en']} Rs. {money(day[k][0])}–{money(day[k][1])}" for _, k in top)
     d = date.fromisoformat(last)
     ds = f"{d.day} {d.strftime('%b')} {d.year}"
-    title = f"Dambulla Market Price Today – {ds} | Vegetable Price List Sri Lanka | TopGoviya"
+    title = f"Dambulla Market Price Today ({d.day} {d.strftime('%b')}) – Price List & PDF"
     desc = (f"Dambulla market price today ({en_date(last)}): wholesale prices of {total} vegetables, fruits, roots and grains at the "
             f"Dambulla Dedicated Economic Centre, Sri Lanka — min–max, average and change since the previous report.")
     ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "name": f"Dambulla market price today — {en_date(last)}",
