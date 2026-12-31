@@ -277,12 +277,12 @@ def cbsl_peliyagoda(cbsl):
     return d_(dates[-1]), fish, pettah
 
 # How most people type some market names in Google (used in the title; the page keeps the official name)
-SEARCH_SI = {"Keppetipola": "කැප්පෙටිපොල", "Peliyagoda": "පැලියගොඩ"}   # Peliyagoda: most people type ැ (Search Console, Nov 2026)
+SEARCH_SI = {"Keppetipola": "කැප්පෙටිපොල", "Peliyagoda": "පෑලියගොඩ"}   # Peliyagoda: most people type ෑ (Search Console, Dec 2026)
 
 # Extra English search words people type for some markets (from Search Console, Nov 2026)
 TITLE_EN = {
     "Keppetipola": "Keppetipola Vegetable Market Price List Today Sri Lanka",
-    "Peliyagoda": "පැලියගොඩ මාළු මිල | Peliyagoda Vegetable & Fish Market Price List Today (Manning)",
+    "Peliyagoda": "පෑලියගොඩ මාළු මිල | Peliyagoda Vegetable & Fish Market Price List Today (Manning)",
 }
 DESC_LEAD = {
     "Keppetipola": "Keppetipola economic centre vegetable market price list today",
