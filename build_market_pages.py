@@ -281,7 +281,7 @@ SEARCH_SI = {"Keppetipola": "කැප්පෙටිපොල", "Peliyagoda": "
 
 # Extra English search words people type for some markets (from Search Console, Nov 2026)
 TITLE_EN = {
-    "Keppetipola": "Keppetipola Vegetable Market Price List Today Sri Lanka",
+    "Keppetipola": "Keppetipola Market Price Today",
     "Peliyagoda": "පෑලියගොඩ මාළු මිල | Peliyagoda Vegetable & Fish Market Price List Today (Manning)",
 }
 DESC_LEAD = {
