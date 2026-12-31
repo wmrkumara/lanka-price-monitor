@@ -607,8 +607,9 @@ def commodity_page(c, dates, latest_idx, all_items):
         p_en += f" The CBSL wholesale price at {wm0} was Rs. {money(wp0)}, a retail–wholesale gap of Rs. {money(gap0)}."
         p_ta += f" {m_tr(wm0,'ta')} மொத்த விலை ரூ. {money(wp0)}; சில்லறை–மொத்த இடைவெளி ரூ. {money(gap0)}."
 
+    old = li != latest_idx
     stale = ""
-    if li != latest_idx:
+    if old:
         stale = (f'<p class="stale">⚠ මෙම භාණ්ඩය අවසන් වරට වාර්තා වූයේ {fdate(d,"si")} දිනයි. '
                  f'Last reported on {fdate(d,"en")}.</p>')
 
@@ -705,9 +706,12 @@ def commodity_page(c, dates, latest_idx, all_items):
     if wl:
         a_si += f" {m_tr(wmkt,'si')} තොග මිල රු. {money(wprice)}."
         a_en += f" The wholesale price at {wmkt} was Rs. {money(wprice)}."
-    faq.append((f"{n_si(name)} මිල අද කීයද?", f"What is the {name} price today in Sri Lanka?", a_si, a_en))
+    faq.append((f"{n_si(name)} අවසන් වාර්තා මිල කීයද?" if old else f"{n_si(name)} මිල අද කීයද?",
+                f"What was the last reported {name} price in Sri Lanka?" if old else f"What is the {name} price today in Sri Lanka?", a_si, a_en))
     if dec:
-        faq.append((f"දඹුල්ල {n_si(name)} මිල අද කීයද?", f"What is the {name} price at Dambulla today?",
+        dec_now = dec[0].isoformat() == max(dec_db())
+        faq.append((f"දඹුල්ල {n_si(name)} මිල අද කීයද?" if dec_now else f"දඹුල්ල {n_si(name)} අවසන් වාර්තා මිල කීයද?",
+                    f"What is the {name} price at Dambulla today?" if dec_now else f"What was the last reported {name} price at Dambulla?",
                     f"{fdate(dec[0],'si')} දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ තොග මිල රු. {money(dec[1])} – {money(dec[2])}.",
                     f"On {fdate(dec[0],'en')}, the Dambulla Dedicated Economic Centre wholesale price was Rs. {money(dec[1])} – {money(dec[2])}."))
     if prev:
@@ -728,8 +732,8 @@ def commodity_page(c, dates, latest_idx, all_items):
     ya_ = year_ago(s, dates, li)
     if ya_:
         faq.append((f"වසරකට පෙර {n_si(name)} මිල කීයද?", f"What was the {name} price a year ago?",
-                     f"{fdate(dates[ya_[0]],'si')} දින {m_tr(mkt,'si')} සිල්ලර මිල රු. {money(ya_[1])} විය (අද රු. {money(price)}).",
-                     f"On {fdate(dates[ya_[0]],'en')} it was Rs. {money(ya_[1])} at {mkt} (today Rs. {money(price)})."))
+                     f"{fdate(dates[ya_[0]],'si')} දින {m_tr(mkt,'si')} සිල්ලර මිල රු. {money(ya_[1])} විය ({'අවසන් මිල' if old else 'අද'} රු. {money(price)}).",
+                     f"On {fdate(dates[ya_[0]],'en')} it was Rs. {money(ya_[1])} at {mkt} ({'last reported' if old else 'today'} Rs. {money(price)})."))
     faq.append((f"මෙම මිල ගණන් කොහෙන්ද?", f"Where do these {name} prices come from?",
                  "ශ්‍රී ලංකා මහ බැංකුවේ දෛනික මිල වාර්තාවෙන් (සතියේ දින)" + (" හා දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ දෛනික තොග මිල ලැයිස්තුවෙන්" if dec else "") + ". මිල ගණන් මඟපෙන්වීමක් පමණි.",
                  "From the Central Bank of Sri Lanka daily price report (weekdays)" + (" and the Dambulla Dedicated Economic Centre daily wholesale price list" if dec else "") + ". Prices are indicative only."))
@@ -745,10 +749,15 @@ def commodity_page(c, dates, latest_idx, all_items):
                      f'Official CBSL report. ' if os.path.exists(os.path.join("pdfs", pdf_name)) else "")
                   + 'මිලක් වැරදි යැයි සිතේද? <a href="../contact.html?t=price">අපට දන්වන්න</a> / Spotted a wrong price? Tell us.</p>')
 
+    if old:
+        alt_html = (f'<p class="alt">{e(name)} last reported price: {fdate(d,"en")}<br>{e(n_ta(name))} விலை</p>')
+    else:
+        alt_html = f'<p class="alt">{("දඹුල්ල " + e(n_si(name)) + " මිල අද · ") if dec else ""}{e(name)} price today in Sri Lanka{(" · " + e(sl(name)) + " mila ada · " + e(sl(name)) + " rate today") if sl(name) else ""}<br>{e(n_ta(name))} விலை இன்று</p>'
+
     body = f"""
 <p class="crumb"><a href="/">TopGoviya.lk</a> / <a href="/price/">මිල ගණන්</a> / {e(n_si(name))}</p>
-<h1>{emoji(name)} {e(n_si(name))} මිල අද</h1>
-<p class="alt">{("දඹුල්ල " + e(n_si(name)) + " මිල අද · ") if dec else ""}{e(name)} price today in Sri Lanka{(" · " + e(sl(name)) + " mila ada · " + e(sl(name)) + " rate today") if sl(name) else ""}<br>{e(n_ta(name))} விலை இன்று</p>
+<h1>{emoji(name)} {e(n_si(name))} {"අවසන් වාර්තා මිල" if old else "මිල අද"}</h1>
+{alt_html}
 <div class="hero">
   <div class="big"><span class="rs">රු.</span>{money(price)}<small>{e(u_tr(unit,'si'))}</small></div>
   <span class="chg {direction}">{arrow} {sign}{pct:.1f}%</span>
@@ -774,9 +783,11 @@ def commodity_page(c, dates, latest_idx, all_items):
     url = f"{SITE}/{OUT_DIR}/{slug(name)}.html"
     title = (f"{n_si(name)} මිල අද" + (f" ({sl(name).title()} Mila)" if sl(name) else "")
              + f" – තොග හා සිල්ලර | {name} Price Today Sri Lanka – TopGoviya.lk")
+    if old:
+        title = f"{n_si(name)} අවසන් වාර්තා මිල ({fdate(d,'si')}) | {name} Price, {fdate(d,'en')} – TopGoviya.lk"
     wtxt = f"Wholesale Rs. {money(wprice)} at {wmkt}, retail Rs. {money(price)} at {mkt}" if wl else f"Retail Rs. {money(price)} at {mkt}"
-    dtxt = (f"දඹුල්ල {n_si(name)} මිල අද රු. {money(dec[1])}–{money(dec[2])} ({fdate(dec[0],'en')}). ") if dec else ""
-    desc = (dtxt + f"{name} price today ({fdate(d,'en')}): {wtxt} {per['en']}. "
+    dtxt = (f"දඹුල්ල {n_si(name)} {'මිල අද' if dec and dec[0].isoformat() == max(dec_db()) else 'මිල'} රු. {money(dec[1])}–{money(dec[2])} ({fdate(dec[0],'en')}). ") if dec else ""
+    desc = (dtxt + f"{name} {'last reported price' if old else 'price today'} ({fdate(d,'en')}): {wtxt} {per['en']}. "
             f"Compare markets and the 30-day trend. {n_si(name)} තොග හා සිල්ලර මිල."
             + (f" {n_si(name).replace('ළ', 'ල')} මිල." if 'ළ' in n_si(name) else "")
             + (f" {sl(name)} mila ada, {sl(name)} rate." if sl(name) else ""))
@@ -848,8 +859,9 @@ def dec_block(name, unit):
         ch = (f'<span class="chg {cls}" style="font-size:14px">{"▲" if cls == "up" else "▼" if cls == "down" else "■"} '
               f'{pc:+.1f}%</span> <span style="color:var(--muted);font-size:13px">පෙර වාර්තාවට ({fdate(pd,"si")}) සාපේක්ෂව</span>')
     per = "ගෙඩියට" if unit == "Rs./Nut" else "කි.ග්‍රෑ.යට"
+    when = "මිල අද" if d.isoformat() == max(dec_db()) else "අවසන් වාර්තා මිල"
     html_ = (f'<div style="margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fffdf7)">'
-             f'<p style="margin:0 0 4px;font-weight:700;color:var(--petrol,#0e4f4a)">🥬 දඹුල්ල {e(n_si(name))} මිල අද — තොග මිල පරාසය '
+             f'<p style="margin:0 0 4px;font-weight:700;color:var(--petrol,#0e4f4a)">🥬 දඹුල්ල {e(n_si(name))} {when} — තොග මිල පරාසය '
              f'<span style="color:var(--muted);font-weight:500">/ Dambulla wholesale</span></p>'
              f'<p style="margin:0;font-family:\'JetBrains Mono\',monospace;font-size:26px;font-weight:700">රු. {money(lo)} – {money(hi)} '
              f'<small style="font-size:13px;color:var(--muted)">{per}</small></p>'
