@@ -137,6 +137,10 @@ h1{{font-size:62px;line-height:1.12;margin-top:34px;font-weight:800}}
 </body></html>"""
 
 
+# DEC lists passion fruit twice (43 and 76); the home page hides 76, so do not count it.
+HIDDEN_IDS = {"76"}
+
+
 def seo_today_html(db, last):
     """Plain-text list of today's popular prices for search engines (and readers) — between
     <!--SEO-TODAY--> markers in index.html."""
@@ -147,7 +151,7 @@ def seo_today_html(db, last):
     unit = {"kg": "කි.ග්‍රෑ.", "nut": "ගෙඩිය", "bundle": "මිටිය"}
     day = db["days"][last]
     rows = sorted((v["pop"], k) for k, v in names.items() if k in day and day[k])
-    n_items = sum(1 for k in day if day[k] and not names.get(k, {}).get("hide"))
+    n_items = sum(1 for k in day if day[k] and k not in HIDDEN_IDS and not names.get(k, {}).get("hide"))
     parts = []
     for _, k in rows[:30]:
         lo, hi = day[k]
