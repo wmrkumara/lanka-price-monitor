@@ -136,6 +136,11 @@ FOOT = """<footer><b>🌐 topgoviya.lk</b> · මූලාශ්‍රය: ද�
 """
 
 
+def old_mark(d, latest):
+    """Short date next to a price that is older than the newest report."""
+    return "" if d == latest else f" · ⏳ {d[5:7]}.{d[8:10]}"
+
+
 def item_page(pid, m, days, order, names, latest_by_pid):
     s = slug(m["en"]); url = f"{SITE}/{OUT}/{s}.html"; img = f"{SITE}/{IMG}/{s}.jpg"
     have = [d for d in order if days[d].get(pid)]
@@ -149,17 +154,19 @@ def item_page(pid, m, days, order, names, latest_by_pid):
     u_si, u_en = UNIT_SI.get(m["unit"], "කි.ග්‍රෑ."), UNIT_EN.get(m["unit"], "kg")
     p1, p7 = pct(mid, pmid), pct(mid, wmid)
     ce, csi, cen = CAT.get(m.get("cat"), ("🌿", "භාණ්ඩ", "Items"))
-    title = f"{m['si']} මිල අද {dot_date(last)} | දඹුල්ල {m['si']} තොග මිල | {m['en']} Price Today Dambulla – TopGoviya"
-    desc = (f"{m['si']} මිල අද ({si_date(last)}) — දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ තොග මිල රු. {money(lo)}–{money(hi)} / {u_si}"
-            + (f", පෙර වාර්තාවට {p1:+.1f}%" if p1 is not None else "") + f". {m['en']} wholesale price today at Dambulla, Sri Lanka.")
-    share = (f"{m.get('e', '🌿')} {m['si']} — අද දඹුල්ල තොග මිල ({si_date(last)}): රු. {money(lo)}–{money(hi)} / {u_si}"
+    old = last != order[-1]   # item is missing from the newest report: never call its price "today"
+    when_si = "අවසන් වාර්තා මිල" if old else "මිල අද"
+    title = f"{m['si']} {when_si} {dot_date(last)} | දඹුල්ල {m['si']} තොග මිල | {m['en']} {'Last Reported Price' if old else 'Price Today'} Dambulla – TopGoviya"
+    desc = (f"{m['si']} {when_si} ({si_date(last)}) — දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ තොග මිල රු. {money(lo)}–{money(hi)} / {u_si}"
+            + (f", පෙර වාර්තාවට {p1:+.1f}%" if p1 is not None else "") + f". {m['en']} {'last reported wholesale price' if old else 'wholesale price today'} at Dambulla, Sri Lanka.")
+    share = (f"{m.get('e', '🌿')} {m['si']} — {'අවසන් වාර්තා' if old else 'අද'} දඹුල්ල තොග මිල ({si_date(last)}): රු. {money(lo)}–{money(hi)} / {u_si}"
              + (f" ({p1:+.1f}%)" if p1 is not None else "") + f"\n👉 {url}")
     import urllib.parse
     wa = "https://wa.me/?text=" + urllib.parse.quote(share)
     rows = "".join(f'<tr><td>{e(si_date(d))}</td><td class="n">{money(days[d][pid][0])} – {money(days[d][pid][1])}</td>'
                    f'<td class="n">{money(sum(days[d][pid]) / 2)}</td></tr>' for d in reversed(have[-10:]))
     rel = [(k, x) for k, x in sorted(names.items(), key=lambda kv: kv[1]["pop"]) if x.get("cat") == m.get("cat") and k != pid and k in latest_by_pid][:8]
-    rel_html = "".join(f'<a href="{slug(x["en"])}.html">{x.get("e", "🌿")} {e(x["si"])}<small>{money(latest_by_pid[k][1])}–{money(latest_by_pid[k][2])}</small></a>' for k, x in rel)
+    rel_html = "".join(f'<a href="{slug(x["en"])}.html">{x.get("e", "🌿")} {e(x["si"])}<small>{money(latest_by_pid[k][1])}–{money(latest_by_pid[k][2])}{old_mark(latest_by_pid[k][0], order[-1])}</small></a>' for k, x in rel)
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "TopGoviya.lk", "item": SITE + "/"},
@@ -168,16 +175,16 @@ def item_page(pid, m, days, order, names, latest_by_pid):
         {"@type": "WebPage", "url": url, "name": title, "inLanguage": "si",
          "about": {"@type": "Place", "name": "Dambulla Dedicated Economic Centre"}, "dateModified": last}]}
     stale = ""
-    if last != order[-1]:
+    if old:
         stale = f'<p class="note">⏳ {e(si_date(order[-1]))} වාර්තාවේ {e(m["si"])} මිලක් නැත. පෙන්වන්නේ අවසන් මිලයි ({e(si_date(last))}).</p>'
     body = f"""<main class="w">
 <p class="crumb"><a href="../">TopGoviya.lk</a> › <a href="./">දඹුල්ල මිල</a> › {e(m['si'])}</p>
-<h1>{e(m['si'])} මිල අද</h1>
-<p class="alt">දඹුල්ල {e(m['si'])} තොග මිල · {e(m['en'])} price today Dambulla · {e(m.get('ta', ''))} விலை இன்று</p>
-<div class="card"><div class="hero"><div class="emo">{m.get('e', '🌿')}</div><div>
+<h1>{e(m['si'])} {when_si}</h1>
+<p class="alt">දඹුල්ල {e(m['si'])} තොග මිල · {e(m['en'])} {'last reported price' if old else 'price today'} Dambulla · {e(m.get('ta', ''))} {'கடைசியாகப் பதிவான விலை' if old else 'விலை இன்று'}</p>
+<div class="card">{stale}<div class="hero"><div class="emo">{m.get('e', '🌿')}</div><div>
+<div class="note">📅 {e(si_date(last))}</div>
 <div class="price">රු. {money(lo)} – {money(hi)} <small>/ {u_si}</small></div>
-<div class="note">📅 {e(si_date(last))} · {ce} {e(csi)} · දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානය, තොග මිල</div></div></div>
-{stale}
+<div class="note">{ce} {e(csi)} · දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානය, තොග මිල</div></div></div>
 <div class="stats"><div class="st"><span>සාමාන්‍ය මිල</span><b>{money(mid)}</b></div>
 <div class="st"><span>පෙර වාර්තාවට</span><b>{chg_html(p1)}</b></div>
 <div class="st"><span>සතියට</span><b>{chg_html(p7)}</b></div>
@@ -190,7 +197,7 @@ def item_page(pid, m, days, order, names, latest_by_pid):
 <p class="note">🧮 ගොවි / වෙළෙන්දා ලාභ ගණකය හා දින දර්ශනය: <a href="../">TopGoviya.lk මුල් පිටුව</a></p></div>
 {f'<div class="card"><h2>{ce} තවත් {e(csi)} මිල</h2><div class="rel">{rel_html}</div></div>' if rel_html else ''}
 <div class="card"><h2>{e(m['si'])} මිල ගැන</h2>
-<p><b>දඹුල්ල {e(m['si'])} මිල අද කීයද?</b> {e(si_date(last))} දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ {e(m['si'])} තොග මිල රු. {money(lo)} – {money(hi)} ({u_si}යට). සාමාන්‍ය මිල රු. {money(mid)}.</p>
+<p><b>දඹුල්ල {e(m['si'])} {when_si} කීයද?</b> {e(si_date(last))} දඹුල්ල විශේෂිත ආර්ථික මධ්‍යස්ථානයේ {e(m['si'])} තොග මිල රු. {money(lo)} – {money(hi)} ({u_si}යට). සාමාන්‍ය මිල රු. {money(mid)}.</p>
 <p><b>මේවා සිල්ලර මිලද?</b> නැත — තොග මිල. කඩවල සිල්ලර මිල ප්‍රවාහන හා වෙනත් වියදම් නිසා වැඩි විය හැක.</p>
 <p lang="en">{e(m['en'])} wholesale price at the Dambulla Dedicated Economic Centre on {e(dot_date(last))}: Rs. {money(lo)} – {money(hi)} per {u_en}.</p></div>
 </main>
@@ -209,7 +216,7 @@ def hub_page(names, latest_by_pid, latest):
         if not its:
             continue
         parts.append(f'<div class="card"><h2>{ce} {e(csi)} <span class="note">{e(cen)}</span></h2><div class="rel">' +
-                     "".join(f'<a href="{slug(x["en"])}.html">{x.get("e", "🌿")} {e(x["si"])}<small>{money(latest_by_pid[k][1])}–{money(latest_by_pid[k][2])}</small></a>' for k, x in its) +
+                     "".join(f'<a href="{slug(x["en"])}.html">{x.get("e", "🌿")} {e(x["si"])}<small>{money(latest_by_pid[k][1])}–{money(latest_by_pid[k][2])}{old_mark(latest_by_pid[k][0], latest)}</small></a>' for k, x in its) +
                      "</div></div>")
     body = (f'<main class="w"><p class="crumb"><a href="../">TopGoviya.lk</a> › දඹුල්ල මිල</p><h1>දඹුල්ල එලවලු මිල අද</h1>'
             f'<p class="alt">{e(si_date(latest))} · තොග මිල (රු.) · භාණ්ඩයක් තෝරන්න · Dambulla price list today</p>'

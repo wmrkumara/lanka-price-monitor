@@ -22,7 +22,7 @@ OUT_DIR = "share"
 WIDE = os.path.join(OUT_DIR, "dambulla-wide.png")
 STATE = os.path.join(OUT_DIR, "dambulla-wide.json")
 PAGES = ["index.html"]          # pages whose og:image is refreshed
-STYLE_VERSION = "16"                # change to force a redraw after a design change
+STYLE_VERSION = "17"                # change to force a redraw after a design change
 ROWS = 8
 
 # DEC product id -> (Sinhala name, emoji), in popular order. Coconut is left out
@@ -269,6 +269,8 @@ def pdf_html(db, last):
         if not v or len(v) < 2 or v[0] is None or v[1] is None:
             continue
         nm = names.get(pid)
+        if pid in HIDDEN_IDS or (nm and nm.get("hide")):   # same counting rule as the website
+            continue
         if nm:
             si_n, en_n, cat, unit, order = nm["si"], nm["en"], nm.get("cat", "v"), nm.get("unit", "kg"), nm.get("pop_cat", 999)
         else:
@@ -621,6 +623,7 @@ h2{{color:#0e4f4a;font-size:20px;margin:22px 0 8px}}h2 small{{color:#6f675a;font
 <h1>Dambulla Market Price Today</h1>
 <p class="sub">Dambulla vegetable price list · Sri Lanka wholesale prices · {en_date(last)}</p>
 <span class="pill">Latest report: <b>{en_date(last)}</b></span><span class="pill">{total} items</span><span class="pill">Rs. per kg (coconut per nut)</span>
+<p class="tip" id="stale" data-latest="{last}" hidden></p>
 <p class="ans">📌 On <b>{en_date(last)}</b>, wholesale prices at the Dambulla Dedicated Economic Centre included {top_txt} (Rs. per kg; coconut per nut).</p>
 <div class="tools"><button class="tb" id="sayAll" type="button" hidden>🔊 Listen to today's prices</button><button class="tb" id="sayEvery" type="button" hidden>🔊 Read all</button><button class="tb" id="sayStop" type="button" hidden>⏹ Stop</button>
 <button class="tb" type="button" onclick="window.print()">🖨️ Print</button><button class="tb" type="button" id="pdfBtn">⬇️ Download PDF</button></div>
@@ -638,6 +641,11 @@ h2{{color:#0e4f4a;font-size:20px;margin:22px 0 8px}}h2 small{{color:#6f675a;font
 Prices are indicative only. Decisions are your responsibility. · © TopGoviya.lk</p>
 </main>
 <script>
+(function(){{
+  var st=document.getElementById("stale"),latest=st.dataset.latest,today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+  if(latest<today){{var f=function(d){{return new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}});}};
+    st.textContent="⏳ Today’s ("+f(today)+") Dambulla prices are not out yet · showing the latest report: "+f(latest);st.hidden=false;}}
+}})();
 (function(){{
   var SAY={json.dumps(say, ensure_ascii=False)},HEAD={json.dumps("Dambulla market wholesale prices for " + en_date(last) + ". " + mood_t.split(" ",1)[1] + ".")};
   var U={{kg:"per kilo",nut:"per nut",bundle:"per bundle"}},CN={{v:"Vegetables",l:"Leafy vegetables",r:"Potatoes and roots",g:"Grains and pulses",f:"Fruits"}};
